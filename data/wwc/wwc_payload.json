@@ -1,1 +1,6263 @@
-{"meta":{"generated_utc":"2026-11-17T13:37:47Z","source_qs2":"wwc_app_data.qs2","n_model_teams":203,"n_wwr_teams":232,"n_adv_teams":203},"models":{"poisson":{"intercept":0.47309618,"home_adv":0.12627238,"fallback_lambda":1.25,"teams":{"Afghanistan":{"a":0,"d":0},"Albania":{"a":1.76450398,"d":-1.74705144},"Algeria":{"a":1.63589869,"d":-2.2664572},"American Samoa":{"a":-0.09802856,"d":-0.40424592},"Andorra":{"a":0.45408046,"d":-0.86194959},"Angola":{"a":0.76281796,"d":-1.59067543},"Anguilla":{"a":-0.00170392,"d":-0.2839088},"Antigua and Barbuda":{"a":-1.14772363,"d":-0.53553731},"Argentina":{"a":2.16830233,"d":-3.00066253},"Armenia":{"a":0.77935902,"d":-0.58920973},"Aruba":{"a":0.99790153,"d":-1.02790412},"Australia":{"a":2.7507436,"d":-2.92568402},"Austria":{"a":2.35581322,"d":-2.78669812},"Azerbaijan":{"a":1.14800477,"d":-1.84466782},"Bahrain":{"a":-1.09315619,"d":0.28446394},"Bangladesh":{"a":0.9944458,"d":-1.18476022},"Barbados":{"a":0.57021642,"d":-0.30112232},"Belarus":{"a":1.46810692,"d":-2.3426643},"Belgium":{"a":2.58618567,"d":-2.75308683},"Belize":{"a":0.47364108,"d":-0.73578507},"Benin":{"a":1.28120758,"d":-1.7915315},"Bermuda":{"a":1.01462301,"d":-0.81703571},"Bhutan":{"a":0.73904975,"d":-0.27720759},"Bolivia":{"a":0.76177654,"d":-1.17912137},"Bonaire":{"a":-0.37130743,"d":-0.05518264},"Bosnia and Herzegovina":{"a":1.61684722,"d":-1.83731299},"Botswana":{"a":1.1167409,"d":-1.93077278},"Brazil":{"a":3.09939638,"d":-3.22380358},"British Virgin Islands":{"a":-3.24706969,"d":0.72587645},"Bulgaria":{"a":0.79865742,"d":-1.23757223},"Burkina Faso":{"a":1.50292204,"d":-1.81130795},"Burundi":{"a":0.5039753,"d":-0.87760879},"Cambodia":{"a":0.64969646,"d":-0.59410821},"Cameroon":{"a":1.74213866,"d":-2.69875756},"Canada":{"a":2.84492774,"d":-3.41353558},"Cape Verde":{"a":1.62509606,"d":-1.84998277},"Cayman Islands":{"a":-0.61247632,"d":0.02122793},"Central African Republic":{"a":-0.38409312,"d":-1.53291766},"Chad":{"a":1.22003148,"d":-0.99373084},"Chile":{"a":2.08586471,"d":-2.50908408},"China":{"a":2.21908212,"d":-2.57815716},"Colombia":{"a":2.4321841,"d":-2.9838147},"Comoros":{"a":0.46521718,"d":-0.66054318},"Congo":{"a":0.0774597,"d":-1.06332622},"Cook Islands":{"a":-0.92851419,"d":0.45290038},"Costa Rica":{"a":2.13533774,"d":-2.26764432},"Croatia":{"a":1.3193555,"d":-1.92054565},"Cuba":{"a":0.8569016,"d":-1.41402542},"Curaçao":{"a":0.8041782,"d":-0.38481623},"Cyprus":{"a":0.64243734,"d":-1.05683613},"Czech Republic":{"a":2.36837061,"d":-2.49584353},"Denmark":{"a":2.96066387,"d":-3.12545358},"Djibouti":{"a":-2.48341112,"d":0.39542569},"Dominica":{"a":-1.09284493,"d":0.58363217},"Dominican Republic":{"a":1.34686177,"d":-1.66340244},"DR Congo":{"a":1.55198978,"d":-1.61898168},"Ecuador":{"a":1.97246144,"d":-2.35748717},"Egypt":{"a":1.64129028,"d":-1.07110326},"El Salvador":{"a":2.2097059,"d":-2.59925333},"England":{"a":3.2881482,"d":-3.49345271},"Equatorial Guinea":{"a":1.28221432,"d":-1.25078509},"Estonia":{"a":0.89179996,"d":-1.46346864},"Eswatini":{"a":0.3463165,"d":-0.86361779},"Ethiopia":{"a":1.13867578,"d":-1.85552003},"Faroe Islands":{"a":0.98195903,"d":-1.27961597},"Fiji":{"a":0.61062224,"d":-0.64027082},"Finland":{"a":2.32299656,"d":-2.77965281},"France":{"a":3.11788221,"d":-3.35453059},"Gabon":{"a":0.67095855,"d":-0.54499035},"Gambia":{"a":1.31428996,"d":-0.99594743},"Georgia":{"a":1.03045145,"d":-1.1661811},"Germany":{"a":3.27050496,"d":-3.5143404},"Ghana":{"a":1.92331472,"d":-2.4434501},"Gibraltar":{"a":-0.44113332,"d":-0.07561023},"Gozo":{"a":-10.95864556,"d":-0.51537928},"Greece":{"a":1.58821257,"d":-2.02016491},"Grenada":{"a":0.76879317,"d":-0.67522885},"Guadeloupe":{"a":-0.25206797,"d":0.22851587},"Guam":{"a":-0.07995333,"d":-0.82465721},"Guatemala":{"a":1.75361023,"d":-1.66481812},"Guinea":{"a":1.46661153,"d":-1.04360965},"Guinea-Bissau":{"a":0.61588851,"d":-0.64149064},"Guyana":{"a":0.59532652,"d":-1.45175505},"Haiti":{"a":1.90005308,"d":-2.20520312},"Honduras":{"a":1.1639664,"d":-1.5174565},"Hong Kong":{"a":0.89589498,"d":-1.15755601},"Hungary":{"a":1.9163919,"d":-2.24094508},"Iceland":{"a":2.44485312,"d":-2.97486273},"India":{"a":1.32454909,"d":-1.39320301},"Indonesia":{"a":0.42106522,"d":-0.60263542},"Iran":{"a":1.07672862,"d":-1.81207003},"Iraq":{"a":0.30242197,"d":-0.27932013},"Israel":{"a":1.85393704,"d":-1.59062605},"Italy":{"a":2.81515952,"d":-3.32601722},"Ivory Coast":{"a":1.90648837,"d":-2.21747609},"Jamaica":{"a":1.81299672,"d":-2.09143005},"Japan":{"a":3.10663592,"d":-3.36436607},"Jordan":{"a":1.14846672,"d":-1.23226806},"Kazakhstan":{"a":0.74029333,"d":-1.49744076},"Kenya":{"a":1.46460388,"d":-2.0007442},"Kosovo":{"a":1.46490098,"d":-1.61636469},"Kyrgyzstan":{"a":0.3436173,"d":-0.49991549},"Laos":{"a":-0.63415165,"d":-0.07773007},"Latvia":{"a":1.28323701,"d":-1.53477561},"Lebanon":{"a":0.62943496,"d":-0.69003933},"Lesotho":{"a":0.10521676,"d":-0.95873311},"Liberia":{"a":0.96113048,"d":-1.94294721},"Liechtenstein":{"a":0.35761384,"d":-0.04001306},"Lithuania":{"a":0.95791054,"d":-1.64348133},"Luxembourg":{"a":1.08956803,"d":-1.23780249},"Madagascar":{"a":0.82916412,"d":-1.51986977},"Malawi":{"a":1.71498347,"d":-1.88753357},"Malaysia":{"a":0.30561698,"d":-0.67791146},"Maldives":{"a":-1.98078207,"d":0.59365859},"Mali":{"a":1.56800751,"d":-1.86505056},"Malta":{"a":1.16913768,"d":-1.48042182},"Martinique":{"a":1.49736963,"d":-1.36463319},"Mauritania":{"a":0.30426529,"d":-0.68550836},"Mauritius":{"a":0.14459599,"d":-0.02333104},"Mexico":{"a":2.44526441,"d":-3.28455466},"Moldova":{"a":0.27742566,"d":-1.52794797},"Mongolia":{"a":0.02966246,"d":0.31231853},"Montenegro":{"a":1.72370596,"d":-1.51607032},"Morocco":{"a":2.09505131,"d":-2.47257329},"Mozambique":{"a":0.846774,"d":-2.00810385},"Myanmar":{"a":1.24393829,"d":-1.7258572},"Namibia":{"a":0.85142448,"d":-1.74391876},"Nepal":{"a":1.03597855,"d":-1.36724715},"Netherlands":{"a":2.99170334,"d":-3.04903616},"New Caledonia":{"a":0.32183605,"d":-0.07369009},"New Zealand":{"a":1.53140451,"d":-2.46897446},"Nicaragua":{"a":1.45174427,"d":-1.80972852},"Niger":{"a":-0.26806474,"d":-0.83094195},"Nigeria":{"a":2.26355958,"d":-2.69534094},"North Korea":{"a":2.37191903,"d":-2.86145774},"North Macedonia":{"a":0.86718906,"d":-1.01537603},"Northern Ireland":{"a":1.86003385,"d":-2.12576361},"Northern Mariana Islands":{"a":0.42199573,"d":0.18679846},"Norway":{"a":2.83410116,"d":-3.13424853},"Pakistan":{"a":0.20453821,"d":-0.90687465},"Palestine":{"a":0.26447467,"d":-0.8999696},"Panama":{"a":1.67615907,"d":-2.38382274},"Papua New Guinea":{"a":0.85874971,"d":-1.21290902},"Paraguay":{"a":2.24766475,"d":-2.19513823},"Peru":{"a":1.57089431,"d":-1.771178},"Philippines":{"a":1.54438573,"d":-2.03318958},"Poland":{"a":2.48989831,"d":-2.69910496},"Portugal":{"a":2.43095798,"d":-2.68468377},"Puerto Rico":{"a":1.9025111,"d":-1.89232297},"Republic of Ireland":{"a":2.52940999,"d":-2.82544021},"Romania":{"a":1.37359365,"d":-2.21003923},"Russia":{"a":2.17744135,"d":-2.40866689},"Rwanda":{"a":0.54518757,"d":-1.52646577},"Saint Kitts and Nevis":{"a":0.49935239,"d":-0.46190386},"Saint Lucia":{"a":0.05276341,"d":-0.68594468},"Saint Vincent and the Grenadines":{"a":-0.34051895,"d":-0.32985384},"Samoa":{"a":0.12750628,"d":-0.34422955},"Saudi Arabia":{"a":0.48664342,"d":-1.28455659},"Scotland":{"a":2.45917082,"d":-2.78350575},"Senegal":{"a":1.53751025,"d":-2.2406005},"Serbia":{"a":2.19631167,"d":-2.46932152},"Seychelles":{"a":-1.3233338,"d":0.56474023},"Sierra Leone":{"a":1.03023125,"d":-1.5614118},"Singapore":{"a":0.30931702,"d":-0.36863419},"Slovakia":{"a":1.77251636,"d":-1.91500401},"Slovenia":{"a":2.10133086,"d":-2.51454272},"Solomon Islands":{"a":0.39762395,"d":-0.13065983},"South Africa":{"a":1.77200332,"d":-2.53451146},"South Korea":{"a":2.43273434,"d":-2.45543841},"South Sudan":{"a":0.47805737,"d":-0.65416155},"Spain":{"a":3.52168164,"d":-3.69496797},"Sri Lanka":{"a":-1.66838108,"d":0.25312475},"Suriname":{"a":0.71606018,"d":-0.94116691},"Sweden":{"a":2.91463735,"d":-3.39597059},"Switzerland":{"a":2.56679452,"d":-2.67853171},"Syria":{"a":0.22467838,"d":-0.45053403},"Tahiti":{"a":-0.9032769,"d":-0.11444146},"Taiwan":{"a":1.53892157,"d":-1.98561061},"Tajikistan":{"a":-1.65859053,"d":-0.25105815},"Tanzania":{"a":1.58772188,"d":-1.92363715},"Thailand":{"a":1.45181434,"d":-1.89375382},"Timor-Leste":{"a":-0.74149442,"d":-0.50125439},"Togo":{"a":0.51178209,"d":-1.5021768},"Tonga":{"a":-0.93510355,"d":0.12683318},"Trinidad and Tobago":{"a":1.10842452,"d":-1.55496014},"Tunisia":{"a":0.95516915,"d":-1.70248629},"Turkey":{"a":1.8773838,"d":-2.56976005},"Turkmenistan":{"a":-0.52139201,"d":0.27973767},"Turks and Caicos Islands":{"a":-3.04420091,"d":0.57802472},"U.S. Virgin Islands":{"a":-4.70519821,"d":-0.55595246},"Uganda":{"a":1.28624614,"d":-1.54976538},"Ukraine":{"a":1.93820357,"d":-2.49928822},"United Arab Emirates":{"a":-0.35824598,"d":-0.26616378},"United States":{"a":3.15644573,"d":-4.03038867},"United States Virgin Islands":{"a":0.61626167,"d":-0.33940663},"Uruguay":{"a":2.05208378,"d":-2.41395051},"Uzbekistan":{"a":1.48498041,"d":-1.66689697},"Vanuatu":{"a":-0.04021736,"d":-0.38207325},"Venezuela":{"a":2.35385357,"d":-2.67314143},"Vietnam":{"a":1.5072707,"d":-2.14039543},"Wales":{"a":2.35605299,"d":-2.59366519},"Zambia":{"a":2.08324397,"d":-2.11680184},"Zimbabwe":{"a":1.37283306,"d":-1.5735087}}},"wwr_polr":{"beta":0.01037398,"zeta_away_draw":-0.16426955,"zeta_draw_home":0.62109826,"home_bonus":100,"fallback_rating":1300,"ratings":{"Isle of Wight":1271.305,"Morocco":1431.643,"Guam":1275.084,"Argentina":1440.875,"U.S. Virgin Islands":1189.094,"British Virgin Islands":1240.847,"Gambia":1273.465,"India":1314.8,"Slovakia":1253.421,"Bangladesh":1295.744,"Tahiti":1184.019,"Sierra Leone":1263.992,"Togo":1270.356,"Isle of Man":1399.319,"Portugal":1480.317,"Guernsey":1252.476,"Estonia":1170.353,"Samoa":1277.246,"Brazil":1643.217,"Faroe Islands":1100.361,"Romania":1260.284,"Pakistan":1253.064,"Taiwan":1408.271,"Maldives":1091.066,"Sri Lanka":1175.682,"Comoros":1177.43,"Italy":1573.552,"Jordan":1330.605,"Tonga":1190.325,"South Korea":1473.883,"Gozo":1308.764,"South Africa":1477.095,"Angola":1237.925,"Menorca":1287.963,"Germany":1703.77,"Papua New Guinea":1456.289,"Djibouti":1196.201,"Surrey":1303.985,"Paraguay":1306.882,"Kenya":1370.725,"Jersey":1311.306,"Mali":1356.996,"Malaysia":1214.341,"Ghana":1444.416,"Austria":1422.87,"Lithuania":1162.547,"Ecuador":1256.401,"Seychelles":1230.851,"Hungary":1317.23,"United States Virgin Islands":1242.691,"Costa Rica":1383.34,"Zimbabwe":1340.555,"Turks and Caicos":1260.076,"Saint Lucia":1248.242,"Dominica":1169.274,"Armenia":1004.54,"Serbia":1365.963,"Székely Land":1275.738,"Madagascar":1240.519,"Kyrgyzstan":1170.671,"Czech Republic":1382.926,"Vanuatu":1231.502,"Anguilla":1171.711,"New Zealand":1455.429,"Republic of Ireland":1505.061,"El Salvador":1387.141,"Eritrea":1276.062,"Ivory Coast":1378.45,"England":1703.598,"Niger":1187.406,"Tamil Eelam":1290.502,"Jamaica":1355.894,"Guadeloupe":1220.456,"Iran":1314.188,"Iceland":1466.678,"Botswana":1294.588,"Malta":1097.746,"Iraq":1196.597,"Canada":1625.449,"Wales":1422.702,"Haiti":1434.167,"Finland":1469.969,"Great Britain":1367.923,"Croatia":1260.224,"Switzerland":1462.84,"Mauritania":1267.719,"Mongolia":1108.267,"Nepal":1290.545,"DR Congo":1301.722,"Denmark":1607.618,"Mauritius":1169.013,"Tajikistan":1063.816,"Chile":1321.121,"Chad":1285.051,"Peru":1186.531,"Rwanda":1233.65,"Laos":1169.29,"Central African Republic":1253.653,"United Arab Emirates":1215.754,"Lesotho":1178.748,"Uzbekistan":1339.012,"Scotland":1473.449,"Guinea":1215.473,"Congo":1278.638,"Latvia":1098.861,"Egypt":1256.22,"Sudan":1250.229,"Norway":1559.615,"Uruguay":1289.102,"Suriname":1253.098,"Burkina Faso":1346.988,"Belarus":1292.789,"Palestine":1182.322,"Uganda":1336.775,"Afghanistan":1234.336,"Lebanon":1253.987,"Northern Ireland":1271.589,"Azerbaijan":1249.71,"Curaçao":1252.746,"Sápmi":1362.357,"Panama":1376.472,"Algeria":1402.279,"Bahamas":1252.893,"Greece":1272.706,"Åland":1310.863,"Turks and Caicos Islands":1179.502,"Barbados":1238.803,"South Sudan":1218.798,"North Korea":1542.681,"American Samoa":1249.303,"China":1483.334,"Venezuela":1363.198,"Northern Mariana Islands":1275.345,"Bahrain":1184.511,"Hitra":1220.741,"Netherlands":1594.829,"Spain":1775.397,"Orkney":1256.391,"Ukraine":1358.094,"Luxembourg":1115.187,"Thailand":1374.269,"Ynys Môn":1296.882,"Mexico":1535.277,"Kosovo":1243.596,"Colombia":1519.943,"Montenegro":1157.154,"Eswatini":1174.623,"Slovenia":1359.718,"Cameroon":1408.888,"North Macedonia":1061.523,"Tibet":1272.003,"Myanmar":1367.475,"Cuba":1381.793,"Puerto Rico":1386.237,"Benin":1281.96,"Tunisia":1280.517,"Andorra":1019.911,"Catalonia":1301.352,"Martinique":1276.499,"Libya":1229.597,"Zambia":1456.167,"Japan":1678.758,"Albania":1225.462,"Mozambique":1280.907,"Bhutan":1252.505,"Georgia":1023.988,"Saint Kitts and Nevis":1251.8,"Equatorial Guinea":1233.107,"Belize":1328.277,"Trinidad and Tobago":1275.501,"Bosnia and Herzegovina":1247.924,"Indonesia":1174.228,"Australia":1543.009,"Philippines":1426.673,"Moldova":1076.792,"Senegal":1383.359,"Poland":1401.772,"Cape Verde":1293.777,"Liberia":1307.998,"Hong Kong":1256.976,"Israel":1235.464,"São Tomé and Príncipe":1279.574,"Cook Islands":1212.82,"Namibia":1334.998,"Liechtenstein":1041.416,"Greenland":1280.959,"Guatemala":1284.46,"Russia":1454.726,"Nigeria":1487.168,"Guyana":1342.773,"Fiji":1330.451,"Tanzania":1373.382,"Bermuda":1401.797,"Sweden":1589.496,"Grenada":1257.481,"Solomon Islands":1269.539,"Timor-Leste":1129.484,"Bonaire":1270.749,"Cayman Islands":1184.014,"New Caledonia":1236.501,"Guinea-Bissau":1206.245,"Bolivia":1130.528,"Bulgaria":1082.591,"Gibraltar":991.187,"Aruba":1257.285,"Honduras":1240.317,"Saint Vincent and the Grenadines":1237.111,"France":1656.891,"Belgium":1498.131,"Saudi Arabia":1214.017,"United States":1716.834,"Gabon":1225.501,"Singapore":1123.776,"Gotland":1338.703,"Shetland Islands":1287.054,"Froya":1269.675,"Syria":1207.44,"Cambodia":1204.405,"Dominican Republic":1417.312,"Vietnam":1422.798,"Macau":1243.907,"Western Isles":1387.05,"Turkey":1353.492,"Nicaragua":1295.761,"Antigua and Barbuda":1157.4,"Ethiopia":1353.743,"Malawi":1391.035,"Zanzibar":1230.097,"Kazakhstan":1118.403,"Turkmenistan":1212.312,"Cyprus":1017.485,"Burundi":1267.774}}},"aliases":{"China PR":"China","Korea Republic":"South Korea","Korea DPR":"North Korea","Chinese Taipei":"Taiwan","Czechia":"Czech Republic","Cabo Verde":"Cape Verde","Côte d'Ivoire":"Ivory Coast","Ireland":"Republic of Ireland"},"rankings":{"wwr":[{"rank":1,"team":"Spain","rating":1775.397},{"rank":2,"team":"United States","rating":1716.834},{"rank":3,"team":"Germany","rating":1703.77},{"rank":4,"team":"England","rating":1703.598},{"rank":5,"team":"Japan","rating":1678.758},{"rank":6,"team":"France","rating":1656.891},{"rank":7,"team":"Brazil","rating":1643.217},{"rank":8,"team":"Canada","rating":1625.449},{"rank":9,"team":"Denmark","rating":1607.618},{"rank":10,"team":"Netherlands","rating":1594.829},{"rank":11,"team":"Sweden","rating":1589.496},{"rank":12,"team":"Italy","rating":1573.552},{"rank":13,"team":"Norway","rating":1559.615},{"rank":14,"team":"Australia","rating":1543.009},{"rank":15,"team":"North Korea","rating":1542.681},{"rank":16,"team":"Mexico","rating":1535.277},{"rank":17,"team":"Colombia","rating":1519.943},{"rank":18,"team":"Republic of Ireland","rating":1505.061},{"rank":19,"team":"Belgium","rating":1498.131},{"rank":20,"team":"Nigeria","rating":1487.168},{"rank":21,"team":"China","rating":1483.334},{"rank":22,"team":"Portugal","rating":1480.317},{"rank":23,"team":"South Africa","rating":1477.095},{"rank":24,"team":"South Korea","rating":1473.883},{"rank":25,"team":"Scotland","rating":1473.449},{"rank":26,"team":"Finland","rating":1469.969},{"rank":27,"team":"Iceland","rating":1466.678},{"rank":28,"team":"Switzerland","rating":1462.84},{"rank":29,"team":"Papua New Guinea","rating":1456.289},{"rank":30,"team":"Zambia","rating":1456.167},{"rank":31,"team":"New Zealand","rating":1455.429},{"rank":32,"team":"Russia","rating":1454.726},{"rank":33,"team":"Ghana","rating":1444.416},{"rank":34,"team":"Argentina","rating":1440.875},{"rank":35,"team":"Haiti","rating":1434.167},{"rank":36,"team":"Morocco","rating":1431.643},{"rank":37,"team":"Philippines","rating":1426.673},{"rank":38,"team":"Austria","rating":1422.87},{"rank":39,"team":"Vietnam","rating":1422.798},{"rank":40,"team":"Wales","rating":1422.702},{"rank":41,"team":"Dominican Republic","rating":1417.312},{"rank":42,"team":"Cameroon","rating":1408.888},{"rank":43,"team":"Taiwan","rating":1408.271},{"rank":44,"team":"Algeria","rating":1402.279},{"rank":45,"team":"Bermuda","rating":1401.797},{"rank":46,"team":"Poland","rating":1401.772},{"rank":47,"team":"Isle of Man","rating":1399.319},{"rank":48,"team":"Malawi","rating":1391.035},{"rank":49,"team":"El Salvador","rating":1387.141},{"rank":50,"team":"Western Isles","rating":1387.05},{"rank":51,"team":"Puerto Rico","rating":1386.237},{"rank":52,"team":"Senegal","rating":1383.359},{"rank":53,"team":"Costa Rica","rating":1383.34},{"rank":54,"team":"Czech Republic","rating":1382.926},{"rank":55,"team":"Cuba","rating":1381.793},{"rank":56,"team":"Ivory Coast","rating":1378.45},{"rank":57,"team":"Panama","rating":1376.472},{"rank":58,"team":"Thailand","rating":1374.269},{"rank":59,"team":"Tanzania","rating":1373.382},{"rank":60,"team":"Kenya","rating":1370.725},{"rank":61,"team":"Great Britain","rating":1367.923},{"rank":62,"team":"Myanmar","rating":1367.475},{"rank":63,"team":"Serbia","rating":1365.963},{"rank":64,"team":"Venezuela","rating":1363.198},{"rank":65,"team":"Sápmi","rating":1362.357},{"rank":66,"team":"Slovenia","rating":1359.718},{"rank":67,"team":"Ukraine","rating":1358.094},{"rank":68,"team":"Mali","rating":1356.996},{"rank":69,"team":"Jamaica","rating":1355.894},{"rank":70,"team":"Ethiopia","rating":1353.743},{"rank":71,"team":"Turkey","rating":1353.492},{"rank":72,"team":"Burkina Faso","rating":1346.988},{"rank":73,"team":"Guyana","rating":1342.773},{"rank":74,"team":"Zimbabwe","rating":1340.555},{"rank":75,"team":"Uzbekistan","rating":1339.012},{"rank":76,"team":"Gotland","rating":1338.703},{"rank":77,"team":"Uganda","rating":1336.775},{"rank":78,"team":"Namibia","rating":1334.998},{"rank":79,"team":"Jordan","rating":1330.605},{"rank":80,"team":"Fiji","rating":1330.451},{"rank":81,"team":"Belize","rating":1328.277},{"rank":82,"team":"Chile","rating":1321.121},{"rank":83,"team":"Hungary","rating":1317.23},{"rank":84,"team":"India","rating":1314.8},{"rank":85,"team":"Iran","rating":1314.188},{"rank":86,"team":"Jersey","rating":1311.306},{"rank":87,"team":"Åland","rating":1310.863},{"rank":88,"team":"Gozo","rating":1308.764},{"rank":89,"team":"Liberia","rating":1307.998},{"rank":90,"team":"Paraguay","rating":1306.882},{"rank":91,"team":"Surrey","rating":1303.985},{"rank":92,"team":"DR Congo","rating":1301.722},{"rank":93,"team":"Catalonia","rating":1301.352},{"rank":94,"team":"Ynys Môn","rating":1296.882},{"rank":95,"team":"Nicaragua","rating":1295.761},{"rank":96,"team":"Bangladesh","rating":1295.744},{"rank":97,"team":"Botswana","rating":1294.588},{"rank":98,"team":"Cape Verde","rating":1293.777},{"rank":99,"team":"Belarus","rating":1292.789},{"rank":100,"team":"Nepal","rating":1290.545},{"rank":101,"team":"Tamil Eelam","rating":1290.502},{"rank":102,"team":"Uruguay","rating":1289.102},{"rank":103,"team":"Menorca","rating":1287.963},{"rank":104,"team":"Shetland Islands","rating":1287.054},{"rank":105,"team":"Chad","rating":1285.051},{"rank":106,"team":"Guatemala","rating":1284.46},{"rank":107,"team":"Benin","rating":1281.96},{"rank":108,"team":"Greenland","rating":1280.959},{"rank":109,"team":"Mozambique","rating":1280.907},{"rank":110,"team":"Tunisia","rating":1280.517},{"rank":111,"team":"São Tomé and Príncipe","rating":1279.574},{"rank":112,"team":"Congo","rating":1278.638},{"rank":113,"team":"Samoa","rating":1277.246},{"rank":114,"team":"Martinique","rating":1276.499},{"rank":115,"team":"Eritrea","rating":1276.062},{"rank":116,"team":"Székely Land","rating":1275.738},{"rank":117,"team":"Trinidad and Tobago","rating":1275.501},{"rank":118,"team":"Northern Mariana Islands","rating":1275.345},{"rank":119,"team":"Guam","rating":1275.084},{"rank":120,"team":"Gambia","rating":1273.465},{"rank":121,"team":"Greece","rating":1272.706},{"rank":122,"team":"Tibet","rating":1272.003},{"rank":123,"team":"Northern Ireland","rating":1271.589},{"rank":124,"team":"Isle of Wight","rating":1271.305},{"rank":125,"team":"Bonaire","rating":1270.749},{"rank":126,"team":"Togo","rating":1270.356},{"rank":127,"team":"Froya","rating":1269.675},{"rank":128,"team":"Solomon Islands","rating":1269.539},{"rank":129,"team":"Burundi","rating":1267.774},{"rank":130,"team":"Mauritania","rating":1267.719},{"rank":131,"team":"Sierra Leone","rating":1263.992},{"rank":132,"team":"Romania","rating":1260.284},{"rank":133,"team":"Croatia","rating":1260.224},{"rank":134,"team":"Turks and Caicos","rating":1260.076},{"rank":135,"team":"Grenada","rating":1257.481},{"rank":136,"team":"Aruba","rating":1257.285},{"rank":137,"team":"Hong Kong","rating":1256.976},{"rank":138,"team":"Ecuador","rating":1256.401},{"rank":139,"team":"Orkney","rating":1256.391},{"rank":140,"team":"Egypt","rating":1256.22},{"rank":141,"team":"Lebanon","rating":1253.987},{"rank":142,"team":"Central African Republic","rating":1253.653},{"rank":143,"team":"Slovakia","rating":1253.421},{"rank":144,"team":"Suriname","rating":1253.098},{"rank":145,"team":"Pakistan","rating":1253.064},{"rank":146,"team":"Bahamas","rating":1252.893},{"rank":147,"team":"Curaçao","rating":1252.746},{"rank":148,"team":"Bhutan","rating":1252.505},{"rank":149,"team":"Guernsey","rating":1252.476},{"rank":150,"team":"Saint Kitts and Nevis","rating":1251.8},{"rank":151,"team":"Sudan","rating":1250.229},{"rank":152,"team":"Azerbaijan","rating":1249.71},{"rank":153,"team":"American Samoa","rating":1249.303},{"rank":154,"team":"Saint Lucia","rating":1248.242},{"rank":155,"team":"Bosnia and Herzegovina","rating":1247.924},{"rank":156,"team":"Macau","rating":1243.907},{"rank":157,"team":"Kosovo","rating":1243.596},{"rank":158,"team":"United States Virgin Islands","rating":1242.691},{"rank":159,"team":"British Virgin Islands","rating":1240.847},{"rank":160,"team":"Madagascar","rating":1240.519},{"rank":161,"team":"Honduras","rating":1240.317},{"rank":162,"team":"Barbados","rating":1238.803},{"rank":163,"team":"Angola","rating":1237.925},{"rank":164,"team":"Saint Vincent and the Grenadines","rating":1237.111},{"rank":165,"team":"New Caledonia","rating":1236.501},{"rank":166,"team":"Israel","rating":1235.464},{"rank":167,"team":"Afghanistan","rating":1234.336},{"rank":168,"team":"Rwanda","rating":1233.65},{"rank":169,"team":"Equatorial Guinea","rating":1233.107},{"rank":170,"team":"Vanuatu","rating":1231.502},{"rank":171,"team":"Seychelles","rating":1230.851},{"rank":172,"team":"Zanzibar","rating":1230.097},{"rank":173,"team":"Libya","rating":1229.597},{"rank":174,"team":"Gabon","rating":1225.501},{"rank":175,"team":"Albania","rating":1225.462},{"rank":176,"team":"Hitra","rating":1220.741},{"rank":177,"team":"Guadeloupe","rating":1220.456},{"rank":178,"team":"South Sudan","rating":1218.798},{"rank":179,"team":"United Arab Emirates","rating":1215.754},{"rank":180,"team":"Guinea","rating":1215.473},{"rank":181,"team":"Malaysia","rating":1214.341},{"rank":182,"team":"Saudi Arabia","rating":1214.017},{"rank":183,"team":"Cook Islands","rating":1212.82},{"rank":184,"team":"Turkmenistan","rating":1212.312},{"rank":185,"team":"Syria","rating":1207.44},{"rank":186,"team":"Guinea-Bissau","rating":1206.245},{"rank":187,"team":"Cambodia","rating":1204.405},{"rank":188,"team":"Iraq","rating":1196.597},{"rank":189,"team":"Djibouti","rating":1196.201},{"rank":190,"team":"Tonga","rating":1190.325},{"rank":191,"team":"U.S. Virgin Islands","rating":1189.094},{"rank":192,"team":"Niger","rating":1187.406},{"rank":193,"team":"Peru","rating":1186.531},{"rank":194,"team":"Bahrain","rating":1184.511},{"rank":195,"team":"Tahiti","rating":1184.019},{"rank":196,"team":"Cayman Islands","rating":1184.014},{"rank":197,"team":"Palestine","rating":1182.322},{"rank":198,"team":"Turks and Caicos Islands","rating":1179.502},{"rank":199,"team":"Lesotho","rating":1178.748},{"rank":200,"team":"Comoros","rating":1177.43},{"rank":201,"team":"Sri Lanka","rating":1175.682},{"rank":202,"team":"Eswatini","rating":1174.623},{"rank":203,"team":"Indonesia","rating":1174.228},{"rank":204,"team":"Anguilla","rating":1171.711},{"rank":205,"team":"Kyrgyzstan","rating":1170.671},{"rank":206,"team":"Estonia","rating":1170.353},{"rank":207,"team":"Laos","rating":1169.29},{"rank":208,"team":"Dominica","rating":1169.274},{"rank":209,"team":"Mauritius","rating":1169.013},{"rank":210,"team":"Lithuania","rating":1162.547},{"rank":211,"team":"Antigua and Barbuda","rating":1157.4},{"rank":212,"team":"Montenegro","rating":1157.154},{"rank":213,"team":"Bolivia","rating":1130.528},{"rank":214,"team":"Timor-Leste","rating":1129.484},{"rank":215,"team":"Singapore","rating":1123.776},{"rank":216,"team":"Kazakhstan","rating":1118.403},{"rank":217,"team":"Luxembourg","rating":1115.187},{"rank":218,"team":"Mongolia","rating":1108.267},{"rank":219,"team":"Faroe Islands","rating":1100.361},{"rank":220,"team":"Latvia","rating":1098.861},{"rank":221,"team":"Malta","rating":1097.746},{"rank":222,"team":"Maldives","rating":1091.066},{"rank":223,"team":"Bulgaria","rating":1082.591},{"rank":224,"team":"Moldova","rating":1076.792},{"rank":225,"team":"Tajikistan","rating":1063.816},{"rank":226,"team":"North Macedonia","rating":1061.523},{"rank":227,"team":"Liechtenstein","rating":1041.416},{"rank":228,"team":"Georgia","rating":1023.988},{"rank":229,"team":"Andorra","rating":1019.911},{"rank":230,"team":"Cyprus","rating":1017.485},{"rank":231,"team":"Armenia","rating":1004.54},{"rank":232,"team":"Gibraltar","rating":991.187}],"net_strength":[{"rank":1,"team":"Spain","net_strength":7.21665,"attack":3.52168,"defense":3.69497},{"rank":2,"team":"United States","net_strength":7.18683,"attack":3.15645,"defense":4.03039},{"rank":3,"team":"Germany","net_strength":6.78485,"attack":3.2705,"defense":3.51434},{"rank":4,"team":"England","net_strength":6.7816,"attack":3.28815,"defense":3.49345},{"rank":5,"team":"France","net_strength":6.47241,"attack":3.11788,"defense":3.35453},{"rank":6,"team":"Japan","net_strength":6.471,"attack":3.10664,"defense":3.36437},{"rank":7,"team":"Brazil","net_strength":6.3232,"attack":3.0994,"defense":3.2238},{"rank":8,"team":"Sweden","net_strength":6.31061,"attack":2.91464,"defense":3.39597},{"rank":9,"team":"Canada","net_strength":6.25846,"attack":2.84493,"defense":3.41354},{"rank":10,"team":"Italy","net_strength":6.14118,"attack":2.81516,"defense":3.32602},{"rank":11,"team":"Denmark","net_strength":6.08612,"attack":2.96066,"defense":3.12545},{"rank":12,"team":"Netherlands","net_strength":6.04074,"attack":2.9917,"defense":3.04904},{"rank":13,"team":"Norway","net_strength":5.96835,"attack":2.8341,"defense":3.13425},{"rank":14,"team":"Mexico","net_strength":5.72982,"attack":2.44526,"defense":3.28455},{"rank":15,"team":"Australia","net_strength":5.67643,"attack":2.75074,"defense":2.92568},{"rank":16,"team":"Iceland","net_strength":5.41972,"attack":2.44485,"defense":2.97486},{"rank":17,"team":"Colombia","net_strength":5.416,"attack":2.43218,"defense":2.98381},{"rank":18,"team":"Republic of Ireland","net_strength":5.35485,"attack":2.52941,"defense":2.82544},{"rank":19,"team":"Belgium","net_strength":5.33927,"attack":2.58619,"defense":2.75309},{"rank":20,"team":"Switzerland","net_strength":5.24533,"attack":2.56679,"defense":2.67853},{"rank":21,"team":"Scotland","net_strength":5.24268,"attack":2.45917,"defense":2.78351},{"rank":22,"team":"North Korea","net_strength":5.23338,"attack":2.37192,"defense":2.86146},{"rank":23,"team":"Poland","net_strength":5.189,"attack":2.4899,"defense":2.6991},{"rank":24,"team":"Argentina","net_strength":5.16896,"attack":2.1683,"defense":3.00066},{"rank":25,"team":"Austria","net_strength":5.14251,"attack":2.35581,"defense":2.7867},{"rank":26,"team":"Portugal","net_strength":5.11564,"attack":2.43096,"defense":2.68468},{"rank":27,"team":"Finland","net_strength":5.10265,"attack":2.323,"defense":2.77965},{"rank":28,"team":"Venezuela","net_strength":5.027,"attack":2.35385,"defense":2.67314},{"rank":29,"team":"Nigeria","net_strength":4.9589,"attack":2.26356,"defense":2.69534},{"rank":30,"team":"Wales","net_strength":4.94972,"attack":2.35605,"defense":2.59367},{"rank":31,"team":"South Korea","net_strength":4.88817,"attack":2.43273,"defense":2.45544},{"rank":32,"team":"Czech Republic","net_strength":4.86421,"attack":2.36837,"defense":2.49584},{"rank":33,"team":"El Salvador","net_strength":4.80896,"attack":2.20971,"defense":2.59925},{"rank":34,"team":"China","net_strength":4.79724,"attack":2.21908,"defense":2.57816},{"rank":35,"team":"Serbia","net_strength":4.66563,"attack":2.19631,"defense":2.46932},{"rank":36,"team":"Slovenia","net_strength":4.61587,"attack":2.10133,"defense":2.51454},{"rank":37,"team":"Chile","net_strength":4.59495,"attack":2.08586,"defense":2.50908},{"rank":38,"team":"Russia","net_strength":4.58611,"attack":2.17744,"defense":2.40867},{"rank":39,"team":"Morocco","net_strength":4.56762,"attack":2.09505,"defense":2.47257},{"rank":40,"team":"Uruguay","net_strength":4.46603,"attack":2.05208,"defense":2.41395},{"rank":41,"team":"Turkey","net_strength":4.44714,"attack":1.87738,"defense":2.56976},{"rank":42,"team":"Paraguay","net_strength":4.4428,"attack":2.24766,"defense":2.19514},{"rank":43,"team":"Cameroon","net_strength":4.4409,"attack":1.74214,"defense":2.69876},{"rank":44,"team":"Ukraine","net_strength":4.43749,"attack":1.9382,"defense":2.49929},{"rank":45,"team":"Costa Rica","net_strength":4.40298,"attack":2.13534,"defense":2.26764},{"rank":46,"team":"Ghana","net_strength":4.36676,"attack":1.92331,"defense":2.44345},{"rank":47,"team":"Ecuador","net_strength":4.32995,"attack":1.97246,"defense":2.35749},{"rank":48,"team":"South Africa","net_strength":4.30651,"attack":1.772,"defense":2.53451},{"rank":49,"team":"Zambia","net_strength":4.20005,"attack":2.08324,"defense":2.1168},{"rank":50,"team":"Hungary","net_strength":4.15734,"attack":1.91639,"defense":2.24095},{"rank":51,"team":"Ivory Coast","net_strength":4.12396,"attack":1.90649,"defense":2.21748},{"rank":52,"team":"Haiti","net_strength":4.10526,"attack":1.90005,"defense":2.2052},{"rank":53,"team":"Panama","net_strength":4.05998,"attack":1.67616,"defense":2.38382},{"rank":54,"team":"New Zealand","net_strength":4.00038,"attack":1.5314,"defense":2.46897},{"rank":55,"team":"Northern Ireland","net_strength":3.9858,"attack":1.86003,"defense":2.12576},{"rank":56,"team":"Jamaica","net_strength":3.90443,"attack":1.813,"defense":2.09143},{"rank":57,"team":"Algeria","net_strength":3.90236,"attack":1.6359,"defense":2.26646},{"rank":58,"team":"Belarus","net_strength":3.81077,"attack":1.46811,"defense":2.34266},{"rank":59,"team":"Puerto Rico","net_strength":3.79483,"attack":1.90251,"defense":1.89232},{"rank":60,"team":"Senegal","net_strength":3.77811,"attack":1.53751,"defense":2.2406},{"rank":61,"team":"Slovakia","net_strength":3.68752,"attack":1.77252,"defense":1.915},{"rank":62,"team":"Vietnam","net_strength":3.64767,"attack":1.50727,"defense":2.1404},{"rank":63,"team":"Greece","net_strength":3.60838,"attack":1.58821,"defense":2.02016},{"rank":64,"team":"Malawi","net_strength":3.60252,"attack":1.71498,"defense":1.88753},{"rank":65,"team":"Romania","net_strength":3.58363,"attack":1.37359,"defense":2.21004},{"rank":66,"team":"Philippines","net_strength":3.57758,"attack":1.54439,"defense":2.03319},{"rank":67,"team":"Taiwan","net_strength":3.52453,"attack":1.53892,"defense":1.98561},{"rank":68,"team":"Albania","net_strength":3.51156,"attack":1.7645,"defense":1.74705},{"rank":69,"team":"Tanzania","net_strength":3.51136,"attack":1.58772,"defense":1.92364},{"rank":70,"team":"Cape Verde","net_strength":3.47508,"attack":1.6251,"defense":1.84998},{"rank":71,"team":"Kenya","net_strength":3.46535,"attack":1.4646,"defense":2.00074},{"rank":72,"team":"Bosnia and Herzegovina","net_strength":3.45416,"attack":1.61685,"defense":1.83731},{"rank":73,"team":"Israel","net_strength":3.44456,"attack":1.85394,"defense":1.59063},{"rank":74,"team":"Mali","net_strength":3.43306,"attack":1.56801,"defense":1.86505},{"rank":75,"team":"Guatemala","net_strength":3.41843,"attack":1.75361,"defense":1.66482},{"rank":76,"team":"Thailand","net_strength":3.34557,"attack":1.45181,"defense":1.89375},{"rank":77,"team":"Peru","net_strength":3.34207,"attack":1.57089,"defense":1.77118},{"rank":78,"team":"Burkina Faso","net_strength":3.31423,"attack":1.50292,"defense":1.81131},{"rank":79,"team":"Nicaragua","net_strength":3.26147,"attack":1.45174,"defense":1.80973},{"rank":80,"team":"Croatia","net_strength":3.2399,"attack":1.31936,"defense":1.92055},{"rank":81,"team":"Montenegro","net_strength":3.23978,"attack":1.72371,"defense":1.51607},{"rank":82,"team":"DR Congo","net_strength":3.17097,"attack":1.55199,"defense":1.61898},{"rank":83,"team":"Uzbekistan","net_strength":3.15188,"attack":1.48498,"defense":1.6669},{"rank":84,"team":"Kosovo","net_strength":3.08127,"attack":1.4649,"defense":1.61636},{"rank":85,"team":"Benin","net_strength":3.07274,"attack":1.28121,"defense":1.79153},{"rank":86,"team":"Botswana","net_strength":3.04751,"attack":1.11674,"defense":1.93077},{"rank":87,"team":"Dominican Republic","net_strength":3.01026,"attack":1.34686,"defense":1.6634},{"rank":88,"team":"Ethiopia","net_strength":2.9942,"attack":1.13868,"defense":1.85552},{"rank":89,"team":"Azerbaijan","net_strength":2.99267,"attack":1.148,"defense":1.84467},{"rank":90,"team":"Myanmar","net_strength":2.9698,"attack":1.24394,"defense":1.72586},{"rank":91,"team":"Zimbabwe","net_strength":2.94634,"attack":1.37283,"defense":1.57351},{"rank":92,"team":"Liberia","net_strength":2.90408,"attack":0.96113,"defense":1.94295},{"rank":93,"team":"Iran","net_strength":2.8888,"attack":1.07673,"defense":1.81207},{"rank":94,"team":"Martinique","net_strength":2.862,"attack":1.49737,"defense":1.36463},{"rank":95,"team":"Mozambique","net_strength":2.85488,"attack":0.84677,"defense":2.0081},{"rank":96,"team":"Uganda","net_strength":2.83601,"attack":1.28625,"defense":1.54977},{"rank":97,"team":"Latvia","net_strength":2.81801,"attack":1.28324,"defense":1.53478},{"rank":98,"team":"India","net_strength":2.71775,"attack":1.32455,"defense":1.3932},{"rank":99,"team":"Egypt","net_strength":2.71239,"attack":1.64129,"defense":1.0711},{"rank":100,"team":"Honduras","net_strength":2.68142,"attack":1.16397,"defense":1.51746},{"rank":101,"team":"Trinidad and Tobago","net_strength":2.66338,"attack":1.10842,"defense":1.55496},{"rank":102,"team":"Tunisia","net_strength":2.65766,"attack":0.95517,"defense":1.70249},{"rank":103,"team":"Malta","net_strength":2.64956,"attack":1.16914,"defense":1.48042},{"rank":104,"team":"Lithuania","net_strength":2.60139,"attack":0.95791,"defense":1.64348},{"rank":105,"team":"Namibia","net_strength":2.59534,"attack":0.85142,"defense":1.74392},{"rank":106,"team":"Sierra Leone","net_strength":2.59164,"attack":1.03023,"defense":1.56141},{"rank":107,"team":"Equatorial Guinea","net_strength":2.533,"attack":1.28221,"defense":1.25079},{"rank":108,"team":"Guinea","net_strength":2.51022,"attack":1.46661,"defense":1.04361},{"rank":109,"team":"Nepal","net_strength":2.40323,"attack":1.03598,"defense":1.36725},{"rank":110,"team":"Jordan","net_strength":2.38073,"attack":1.14847,"defense":1.23227},{"rank":111,"team":"Estonia","net_strength":2.35527,"attack":0.8918,"defense":1.46347},{"rank":112,"team":"Angola","net_strength":2.35349,"attack":0.76282,"defense":1.59068},{"rank":113,"team":"Madagascar","net_strength":2.34903,"attack":0.82916,"defense":1.51987},{"rank":114,"team":"Luxembourg","net_strength":2.32737,"attack":1.08957,"defense":1.2378},{"rank":115,"team":"Gambia","net_strength":2.31024,"attack":1.31429,"defense":0.99595},{"rank":116,"team":"Cuba","net_strength":2.27093,"attack":0.8569,"defense":1.41403},{"rank":117,"team":"Faroe Islands","net_strength":2.26157,"attack":0.98196,"defense":1.27962},{"rank":118,"team":"Kazakhstan","net_strength":2.23773,"attack":0.74029,"defense":1.49744},{"rank":119,"team":"Chad","net_strength":2.21376,"attack":1.22003,"defense":0.99373},{"rank":120,"team":"Georgia","net_strength":2.19663,"attack":1.03045,"defense":1.16618},{"rank":121,"team":"Bangladesh","net_strength":2.17921,"attack":0.99445,"defense":1.18476},{"rank":122,"team":"Papua New Guinea","net_strength":2.07166,"attack":0.85875,"defense":1.21291},{"rank":123,"team":"Rwanda","net_strength":2.07165,"attack":0.54519,"defense":1.52647},{"rank":124,"team":"Hong Kong","net_strength":2.05345,"attack":0.89589,"defense":1.15756},{"rank":125,"team":"Guyana","net_strength":2.04708,"attack":0.59533,"defense":1.45176},{"rank":126,"team":"Bulgaria","net_strength":2.03623,"attack":0.79866,"defense":1.23757},{"rank":127,"team":"Aruba","net_strength":2.02581,"attack":0.9979,"defense":1.0279},{"rank":128,"team":"Togo","net_strength":2.01396,"attack":0.51178,"defense":1.50218},{"rank":129,"team":"Bolivia","net_strength":1.9409,"attack":0.76178,"defense":1.17912},{"rank":130,"team":"North Macedonia","net_strength":1.88257,"attack":0.86719,"defense":1.01538},{"rank":131,"team":"Bermuda","net_strength":1.83166,"attack":1.01462,"defense":0.81704},{"rank":132,"team":"Moldova","net_strength":1.80537,"attack":0.27743,"defense":1.52795},{"rank":133,"team":"Saudi Arabia","net_strength":1.7712,"attack":0.48664,"defense":1.28456},{"rank":134,"team":"Cyprus","net_strength":1.69927,"attack":0.64244,"defense":1.05684},{"rank":135,"team":"Suriname","net_strength":1.65723,"attack":0.71606,"defense":0.94117},{"rank":136,"team":"Grenada","net_strength":1.44402,"attack":0.76879,"defense":0.67523},{"rank":137,"team":"Burundi","net_strength":1.38158,"attack":0.50398,"defense":0.87761},{"rank":138,"team":"Armenia","net_strength":1.36857,"attack":0.77936,"defense":0.58921},{"rank":139,"team":"Lebanon","net_strength":1.31947,"attack":0.62943,"defense":0.69004},{"rank":140,"team":"Andorra","net_strength":1.31603,"attack":0.45408,"defense":0.86195},{"rank":141,"team":"Guinea-Bissau","net_strength":1.25738,"attack":0.61589,"defense":0.64149},{"rank":142,"team":"Fiji","net_strength":1.25089,"attack":0.61062,"defense":0.64027},{"rank":143,"team":"Cambodia","net_strength":1.2438,"attack":0.6497,"defense":0.59411},{"rank":144,"team":"Gabon","net_strength":1.21595,"attack":0.67096,"defense":0.54499},{"rank":145,"team":"Eswatini","net_strength":1.20993,"attack":0.34632,"defense":0.86362},{"rank":146,"team":"Belize","net_strength":1.20943,"attack":0.47364,"defense":0.73579},{"rank":147,"team":"Curaçao","net_strength":1.18899,"attack":0.80418,"defense":0.38482},{"rank":148,"team":"Palestine","net_strength":1.16444,"attack":0.26447,"defense":0.89997},{"rank":149,"team":"Central African Republic","net_strength":1.14882,"attack":-0.38409,"defense":1.53292},{"rank":150,"team":"Congo","net_strength":1.14079,"attack":0.07746,"defense":1.06333},{"rank":151,"team":"South Sudan","net_strength":1.13222,"attack":0.47806,"defense":0.65416},{"rank":152,"team":"Comoros","net_strength":1.12576,"attack":0.46522,"defense":0.66054},{"rank":153,"team":"Pakistan","net_strength":1.11141,"attack":0.20454,"defense":0.90687},{"rank":154,"team":"Lesotho","net_strength":1.06395,"attack":0.10522,"defense":0.95873},{"rank":155,"team":"Indonesia","net_strength":1.0237,"attack":0.42107,"defense":0.60264},{"rank":156,"team":"Bhutan","net_strength":1.01626,"attack":0.73905,"defense":0.27721},{"rank":157,"team":"Mauritania","net_strength":0.98977,"attack":0.30427,"defense":0.68551},{"rank":158,"team":"Malaysia","net_strength":0.98353,"attack":0.30562,"defense":0.67791},{"rank":159,"team":"Saint Kitts and Nevis","net_strength":0.96126,"attack":0.49935,"defense":0.4619},{"rank":160,"team":"United States Virgin Islands","net_strength":0.95567,"attack":0.61626,"defense":0.33941},{"rank":161,"team":"Barbados","net_strength":0.87134,"attack":0.57022,"defense":0.30112},{"rank":162,"team":"Kyrgyzstan","net_strength":0.84353,"attack":0.34362,"defense":0.49992},{"rank":163,"team":"Guam","net_strength":0.7447,"attack":-0.07995,"defense":0.82466},{"rank":164,"team":"Saint Lucia","net_strength":0.73871,"attack":0.05276,"defense":0.68594},{"rank":165,"team":"Singapore","net_strength":0.67795,"attack":0.30932,"defense":0.36863},{"rank":166,"team":"Syria","net_strength":0.67521,"attack":0.22468,"defense":0.45053},{"rank":167,"team":"Iraq","net_strength":0.58174,"attack":0.30242,"defense":0.27932},{"rank":168,"team":"Niger","net_strength":0.56288,"attack":-0.26806,"defense":0.83094},{"rank":169,"team":"Solomon Islands","net_strength":0.52828,"attack":0.39762,"defense":0.13066},{"rank":170,"team":"Samoa","net_strength":0.47174,"attack":0.12751,"defense":0.34423},{"rank":171,"team":"Liechtenstein","net_strength":0.39763,"attack":0.35761,"defense":0.04001},{"rank":172,"team":"New Caledonia","net_strength":0.39553,"attack":0.32184,"defense":0.07369},{"rank":173,"team":"Vanuatu","net_strength":0.34186,"attack":-0.04022,"defense":0.38207},{"rank":174,"team":"American Samoa","net_strength":0.30622,"attack":-0.09803,"defense":0.40425},{"rank":175,"team":"Anguilla","net_strength":0.2822,"attack":-0.0017,"defense":0.28391},{"rank":176,"team":"Northern Mariana Islands","net_strength":0.2352,"attack":0.422,"defense":-0.1868},{"rank":177,"team":"Mauritius","net_strength":0.16793,"attack":0.1446,"defense":0.02333},{"rank":178,"team":"Afghanistan","net_strength":0,"attack":0,"defense":-0},{"rank":179,"team":"Saint Vincent and the Grenadines","net_strength":-0.01067,"attack":-0.34052,"defense":0.32985},{"rank":180,"team":"United Arab Emirates","net_strength":-0.09208,"attack":-0.35825,"defense":0.26616},{"rank":181,"team":"Timor-Leste","net_strength":-0.24024,"attack":-0.74149,"defense":0.50125},{"rank":182,"team":"Mongolia","net_strength":-0.28266,"attack":0.02966,"defense":-0.31232},{"rank":183,"team":"Bonaire","net_strength":-0.31612,"attack":-0.37131,"defense":0.05518},{"rank":184,"team":"Gibraltar","net_strength":-0.36552,"attack":-0.44113,"defense":0.07561},{"rank":185,"team":"Guadeloupe","net_strength":-0.48058,"attack":-0.25207,"defense":-0.22852},{"rank":186,"team":"Laos","net_strength":-0.55642,"attack":-0.63415,"defense":0.07773},{"rank":187,"team":"Antigua and Barbuda","net_strength":-0.61219,"attack":-1.14772,"defense":0.53554},{"rank":188,"team":"Cayman Islands","net_strength":-0.6337,"attack":-0.61248,"defense":-0.02123},{"rank":189,"team":"Tahiti","net_strength":-0.78884,"attack":-0.90328,"defense":0.11444},{"rank":190,"team":"Turkmenistan","net_strength":-0.80113,"attack":-0.52139,"defense":-0.27974},{"rank":191,"team":"Tonga","net_strength":-1.06194,"attack":-0.9351,"defense":-0.12683},{"rank":192,"team":"Bahrain","net_strength":-1.37762,"attack":-1.09316,"defense":-0.28446},{"rank":193,"team":"Cook Islands","net_strength":-1.38141,"attack":-0.92851,"defense":-0.4529},{"rank":194,"team":"Tajikistan","net_strength":-1.40753,"attack":-1.65859,"defense":0.25106},{"rank":195,"team":"Dominica","net_strength":-1.67648,"attack":-1.09284,"defense":-0.58363},{"rank":196,"team":"Seychelles","net_strength":-1.88807,"attack":-1.32333,"defense":-0.56474},{"rank":197,"team":"Sri Lanka","net_strength":-1.92151,"attack":-1.66838,"defense":-0.25312},{"rank":198,"team":"Maldives","net_strength":-2.57444,"attack":-1.98078,"defense":-0.59366},{"rank":199,"team":"Djibouti","net_strength":-2.87884,"attack":-2.48341,"defense":-0.39543},{"rank":200,"team":"Turks and Caicos Islands","net_strength":-3.62223,"attack":-3.0442,"defense":-0.57802},{"rank":201,"team":"British Virgin Islands","net_strength":-3.97295,"attack":-3.24707,"defense":-0.72588},{"rank":202,"team":"U.S. Virgin Islands","net_strength":-4.14925,"attack":-4.7052,"defense":0.55595},{"rank":203,"team":"Gozo","net_strength":-10.44327,"attack":-10.95865,"defense":0.51538}]},"uefa_rankings":{"England":1,"Sweden":2,"Netherlands":3,"Norway":4,"Italy":5,"Austria":6,"Iceland":7,"Republic of Ireland":8,"Switzerland":9,"Poland":10,"Scotland":11,"Wales":12,"Serbia":13,"Ukraine":14,"Portugal":15,"Slovenia":16,"Belgium":17,"Czech Republic":18,"Finland":19,"Northern Ireland":20,"Turkey":21,"Slovakia":22,"Israel":23,"Albania":24,"Romania":25,"Greece":26,"Belarus":27,"Hungary":28,"Croatia":29,"Kosovo":30,"Lithuania":31,"Kazakhstan":32},"precomputed_odds":{"playoff_3slots":[{"team":"Venezuela","prob":0.77},{"team":"El Salvador","prob":0.452},{"team":"Ecuador","prob":0.303},{"team":"Belgium","prob":0.139},{"team":"Portugal","prob":0.12},{"team":"Panama","prob":0.119},{"team":"Haiti","prob":0.117},{"team":"Finland","prob":0.116},{"team":"Mexico","prob":0.095},{"team":"Costa Rica","prob":0.076},{"team":"Canada","prob":0.067},{"team":"Taiwan","prob":0.062},{"team":"Switzerland","prob":0.045},{"team":"Republic of Ireland","prob":0.044},{"team":"United States","prob":0.042},{"team":"Turkey","prob":0.042},{"team":"Jamaica","prob":0.038},{"team":"Poland","prob":0.035},{"team":"Wales","prob":0.034},{"team":"Slovenia","prob":0.029},{"team":"Czech Republic","prob":0.028},{"team":"Scotland","prob":0.021},{"team":"Cameroon","prob":0.014},{"team":"Serbia","prob":0.014},{"team":"Algeria","prob":0.014},{"team":"Ghana","prob":0.014},{"team":"Malawi","prob":0.013},{"team":"Senegal","prob":0.012},{"team":"Cape Verde","prob":0.011},{"team":"Mali","prob":0.011},{"team":"Northern Ireland","prob":0.01},{"team":"Zambia","prob":0.01},{"team":"Hungary","prob":0.009},{"team":"Kenya","prob":0.009},{"team":"Tanzania","prob":0.009},{"team":"Burkina Faso","prob":0.008},{"team":"Uzbekistan","prob":0.008},{"team":"Ivory Coast","prob":0.008},{"team":"South Africa","prob":0.007},{"team":"Belarus","prob":0.004},{"team":"Ukraine","prob":0.004},{"team":"Nigeria","prob":0.004},{"team":"Morocco","prob":0.004},{"team":"Romania","prob":0.003},{"team":"Croatia","prob":0.002},{"team":"Albania","prob":0.001},{"team":"Israel","prob":0.001},{"team":"Slovakia","prob":0.001},{"team":"Egypt","prob":0},{"team":"Greece","prob":0},{"team":"Kosovo","prob":0}],"qual_32slots":[],"champions":[{"team":"Spain","win_prob":0.2457},{"team":"United States","win_prob":0.1956},{"team":"Germany","win_prob":0.1121},{"team":"England","win_prob":0.1057},{"team":"Japan","win_prob":0.0548},{"team":"France","win_prob":0.054},{"team":"Brazil","win_prob":0.0389},{"team":"South Korea","win_prob":0.0313},{"team":"North Korea","win_prob":0.0307},{"team":"Canada","win_prob":0.0292},{"team":"Sweden","win_prob":0.028},{"team":"Italy","win_prob":0.0177},{"team":"Denmark","win_prob":0.0163},{"team":"Netherlands","win_prob":0.0118},{"team":"Norway","win_prob":0.0093},{"team":"Mexico","win_prob":0.0062},{"team":"Australia","win_prob":0.0046},{"team":"Taiwan","win_prob":0.0021},{"team":"Colombia","win_prob":0.0017},{"team":"Iceland","win_prob":0.0012},{"team":"Argentina","win_prob":0.0008},{"team":"Republic of Ireland","win_prob":0.0006},{"team":"Switzerland","win_prob":0.0006},{"team":"Belgium","win_prob":0.0004},{"team":"Finland","win_prob":0.0002},{"team":"Venezuela","win_prob":0.0002},{"team":"Austria","win_prob":0.0001},{"team":"Portugal","win_prob":0.0001},{"team":"Scotland","win_prob":0.0001}]},"config":{"schema_version":1,"tournament_title":"2027 Women's World Cup Simulator","as_of_label":"Post-WAFCON 2026 Cycle","host_team":"Brazil","fallback_lambda":1.25,"fallback_wwr":1300,"aliases":{"China PR":"China","South Korea":"Korea Republic","North Korea":"Korea DPR","Taiwan":"Chinese Taipei","Czechia":"Czech Republic","Cabo Verde":"Cape Verde","Côte d'Ivoire":"Ivory Coast","Ireland":"Republic of Ireland"},"confed_teams":{"AFC":["Japan","Australia","China PR","China","South Korea","Korea Republic","North Korea","Korea DPR","Philippines","Taiwan","Chinese Taipei","Uzbekistan"],"CAF":["Morocco","Algeria","Senegal","Kenya","South Africa","Ivory Coast","Burkina Faso","Tanzania","Nigeria","Zambia","Egypt","Malawi","Ghana","Cameroon","Mali","Cape Verde"],"CONCACAF":["United States","El Salvador","Jamaica","Costa Rica","Canada","Panama","Mexico","Haiti"],"CONMEBOL":["Brazil","Colombia","Argentina","Ecuador","Venezuela"],"OFC":["New Zealand","Papua New Guinea"],"UEFA_EXTRA":["Denmark","France","Germany","Spain"]},"direct_qualifiers":{"host":["Brazil"],"afc":["Japan","Australia","China PR","South Korea","North Korea","Philippines"],"ofc":["New Zealand"],"conmebol":["Colombia","Argentina"],"uefa_direct":["Denmark","France","Germany","Spain"]},"caf":{"label":"CAF 2026 WAFCON","window":"July-August 2026","status":"completed","host":"Morocco","note":"Settled at 2026 WAFCON (Morocco): Algeria, Morocco, Cameroon, and Malawi qualified directly; Ghana and South Africa advanced to the Inter-Confederation Play-offs.","direct":["Algeria","Morocco","Cameroon","Malawi"],"playoff":["Ghana","South Africa"],"groups":{"A":["Morocco","Algeria","Senegal","Kenya"],"B":["South Africa","Ivory Coast","Burkina Faso","Tanzania"],"C":["Nigeria","Zambia","Egypt","Malawi"],"D":["Ghana","Cameroon","Mali","Cape Verde"]}},"uefa":{"label":"UEFA Play-offs","window":"October-December 2026","status":"upcoming","two_legged":true,"note":"To update when UEFA ties conclude, set winner/scores inside ties or set direct (7 teams) & playoff (1 team) with status = completed.","direct":null,"playoff":null,"r1_path1":[["Lithuania","Sweden"],["Romania","Norway"],["Greece","England"],["Croatia","Iceland"],["Kazakhstan","Republic of Ireland"],["Kosovo","Austria"],["Hungary","Netherlands"],["Belarus","Italy"]],"r1_path2":[["Albania","Wales"],["Turkey","Slovenia"],["Slovakia","Ukraine"],["Israel","Switzerland"],["Belgium","Poland"],["Czech Republic","Scotland"],["Northern Ireland","Portugal"],["Finland","Serbia"]],"r2_pairings":[[2,2],[7,7],[6,3],[0,1],[3,5],[5,0],[4,4],[1,6]]},"concacaf":{"label":"CONCACAF W Championship","window":"November-December 2026","status":"upcoming","host":"United States","note":"United States receives home-field advantage when active.","direct":null,"playoff":null,"final_winner":null,"qf":[["United States","El Salvador"],["Canada","Panama"],["Mexico","Haiti"],["Jamaica","Costa Rica"]],"sf_pairings":[[0,3],[1,2]],"pi_pairings":[[0,3],[1,2]]},"inter_confed":{"label":"Inter-Confederation Play-offs","window":"Nov-Dec 2026 & Feb 2027","status":"upcoming","afc":["Taiwan","Uzbekistan"],"conmebol":["Ecuador","Venezuela"],"ofc":"Papua New Guinea","prelim_schedule":[[0,2],[0,3],[0,4],[1,2],[1,3],[1,5],[2,5],[3,4],[4,5]],"prelim_advancers":null,"qualifiers":null},"draw_rules":{"groups":["A","B","C","D","E","F","G","H"],"host_group":"A","uefa_max_per_group":2,"non_uefa_max_per_group":1,"max_retries":200},"wwc_final":{"status":"upcoming","pots":null,"groups":null,"knockout_order":[["A1","B2"],["C1","D2"],["E1","F2"],["G1","H2"],["B1","A2"],["D1","C2"],["F1","E2"],["H1","G2"]]}}}
+{
+  "meta": {
+    "generated_utc": "2026-11-29T21:45:06Z",
+    "source_mode": "live_refit",
+    "source_qs2": "martj42+fifa_api_v3",
+    "model_data_max_date": "2026-11-29",
+    "n_intl_matches": 5468,
+    "n_fifa_supplement_matches": 30,
+    "corpus_fingerprint": "5468|2026-11-29|19341|30",
+    "last_results_sync_utc": "2026-11-29T21:43:48Z",
+    "results_source": "FIFA API v3",
+    "n_model_teams": 203,
+    "n_wwr_teams": 231,
+    "n_adv_teams": 203
+  },
+  "models": {
+    "poisson": {
+      "intercept": 0.81361359,
+      "home_adv": 0.12492087,
+      "fallback_lambda": 1.25,
+      "teams": {
+        "Afghanistan": {
+          "a": 0,
+          "d": 0
+        },
+        "Albania": {
+          "a": 1.76824992,
+          "d": -2.09002021
+        },
+        "Algeria": {
+          "a": 1.70807915,
+          "d": -2.62823542
+        },
+        "American Samoa": {
+          "a": -0.03771902,
+          "d": -0.80421587
+        },
+        "Andorra": {
+          "a": 0.48975171,
+          "d": -1.12991592
+        },
+        "Angola": {
+          "a": 0.79534231,
+          "d": -2.19316629
+        },
+        "Anguilla": {
+          "a": -0.04695007,
+          "d": -0.62713
+        },
+        "Antigua and Barbuda": {
+          "a": -1.05068511,
+          "d": -1.01602955
+        },
+        "Argentina": {
+          "a": 2.25708623,
+          "d": -3.28174125
+        },
+        "Armenia": {
+          "a": 0.69809535,
+          "d": -1.0496309
+        },
+        "Aruba": {
+          "a": 1.01405603,
+          "d": -1.36279426
+        },
+        "Australia": {
+          "a": 2.84086388,
+          "d": -3.22017077
+        },
+        "Austria": {
+          "a": 2.30717276,
+          "d": -3.1707615
+        },
+        "Azerbaijan": {
+          "a": 1.12177186,
+          "d": -2.2166793
+        },
+        "Bahrain": {
+          "a": -1.11126605,
+          "d": -0.01419378
+        },
+        "Bangladesh": {
+          "a": 0.9701555,
+          "d": -1.49283763
+        },
+        "Barbados": {
+          "a": 0.5938638,
+          "d": -0.59507362
+        },
+        "Belarus": {
+          "a": 1.52142354,
+          "d": -2.84179278
+        },
+        "Belgium": {
+          "a": 2.61299202,
+          "d": -3.10414827
+        },
+        "Belize": {
+          "a": 0.48026371,
+          "d": -1.06405785
+        },
+        "Benin": {
+          "a": 1.71174698,
+          "d": -1.70976688
+        },
+        "Bermuda": {
+          "a": 0.96004108,
+          "d": -1.07686264
+        },
+        "Bhutan": {
+          "a": 0.52290635,
+          "d": -0.55123542
+        },
+        "Bolivia": {
+          "a": 0.59970165,
+          "d": -1.45295664
+        },
+        "Bonaire": {
+          "a": -0.29208803,
+          "d": -0.47336516
+        },
+        "Bosnia and Herzegovina": {
+          "a": 1.62692316,
+          "d": -2.13036531
+        },
+        "Botswana": {
+          "a": 1.20126678,
+          "d": -1.87665816
+        },
+        "Brazil": {
+          "a": 3.11458094,
+          "d": -3.47905953
+        },
+        "British Virgin Islands": {
+          "a": -3.06637817,
+          "d": 0.67351792
+        },
+        "Bulgaria": {
+          "a": 0.79883024,
+          "d": -1.59200583
+        },
+        "Burkina Faso": {
+          "a": 1.46631406,
+          "d": -2.04145838
+        },
+        "Burundi": {
+          "a": 0.57415207,
+          "d": -1.24316013
+        },
+        "Cambodia": {
+          "a": 0.6409918,
+          "d": -0.88350228
+        },
+        "Cameroon": {
+          "a": 1.71430513,
+          "d": -2.94344674
+        },
+        "Canada": {
+          "a": 2.84942184,
+          "d": -3.62814234
+        },
+        "Cape Verde": {
+          "a": 1.5543288,
+          "d": -2.18626925
+        },
+        "Cayman Islands": {
+          "a": -0.67174482,
+          "d": -0.23035654
+        },
+        "Central African Republic": {
+          "a": -0.46030025,
+          "d": -0.87933164
+        },
+        "Chad": {
+          "a": 0.70503245,
+          "d": -1.3635033
+        },
+        "Chile": {
+          "a": 2.13712951,
+          "d": -2.99812163
+        },
+        "China": {
+          "a": 2.25808078,
+          "d": -2.9992636
+        },
+        "Colombia": {
+          "a": 2.42954006,
+          "d": -3.29665377
+        },
+        "Comoros": {
+          "a": 0.85454383,
+          "d": -1.4079494
+        },
+        "Congo": {
+          "a": 0.99859664,
+          "d": -0.03380624
+        },
+        "Cook Islands": {
+          "a": -0.86766038,
+          "d": 0.05337422
+        },
+        "Costa Rica": {
+          "a": 1.99823337,
+          "d": -2.52923638
+        },
+        "Croatia": {
+          "a": 1.2939867,
+          "d": -2.1704173
+        },
+        "Cuba": {
+          "a": 0.83588152,
+          "d": -1.7491735
+        },
+        "Curaçao": {
+          "a": 0.78088226,
+          "d": -0.70610346
+        },
+        "Cyprus": {
+          "a": 0.76000351,
+          "d": -1.38309712
+        },
+        "Czech Republic": {
+          "a": 2.37516659,
+          "d": -2.78425972
+        },
+        "Denmark": {
+          "a": 3.05367261,
+          "d": -3.41949115
+        },
+        "Djibouti": {
+          "a": -0.8701839,
+          "d": -0.12707473
+        },
+        "Dominica": {
+          "a": -1.03360329,
+          "d": 0.13148939
+        },
+        "Dominican Republic": {
+          "a": 1.20464255,
+          "d": -1.89822857
+        },
+        "DR Congo": {
+          "a": 1.46883267,
+          "d": -1.81426248
+        },
+        "Ecuador": {
+          "a": 1.97366943,
+          "d": -2.70795225
+        },
+        "Egypt": {
+          "a": 1.50741488,
+          "d": -1.47577625
+        },
+        "El Salvador": {
+          "a": 2.16373282,
+          "d": -2.3200505
+        },
+        "England": {
+          "a": 3.27966373,
+          "d": -3.83479663
+        },
+        "Equatorial Guinea": {
+          "a": 1.14562088,
+          "d": -1.64866527
+        },
+        "Estonia": {
+          "a": 0.8856611,
+          "d": -1.82833242
+        },
+        "Eswatini": {
+          "a": 0.26325866,
+          "d": -1.15936262
+        },
+        "Ethiopia": {
+          "a": 1.37826326,
+          "d": -2.26418713
+        },
+        "Faroe Islands": {
+          "a": 1.10881589,
+          "d": -1.61926643
+        },
+        "Fiji": {
+          "a": 0.40100895,
+          "d": -0.98829767
+        },
+        "Finland": {
+          "a": 2.42380162,
+          "d": -3.15156867
+        },
+        "France": {
+          "a": 3.17077232,
+          "d": -3.66589978
+        },
+        "Gabon": {
+          "a": -0.01267006,
+          "d": -0.46894156
+        },
+        "Gambia": {
+          "a": 1.29469344,
+          "d": -1.22131393
+        },
+        "Georgia": {
+          "a": 0.97290226,
+          "d": -1.58083901
+        },
+        "Germany": {
+          "a": 3.31244458,
+          "d": -3.81979787
+        },
+        "Ghana": {
+          "a": 1.86859475,
+          "d": -2.90502575
+        },
+        "Gibraltar": {
+          "a": -0.77019437,
+          "d": -0.41594592
+        },
+        "Gozo": {
+          "a": -11.03933604,
+          "d": -0.79996325
+        },
+        "Greece": {
+          "a": 1.67647165,
+          "d": -2.58804821
+        },
+        "Grenada": {
+          "a": 0.72344359,
+          "d": -0.91427095
+        },
+        "Guadeloupe": {
+          "a": -0.25629672,
+          "d": -0.11927707
+        },
+        "Guam": {
+          "a": -0.12454183,
+          "d": -1.12323113
+        },
+        "Guatemala": {
+          "a": 1.67118102,
+          "d": -1.98038766
+        },
+        "Guinea": {
+          "a": 1.4170384,
+          "d": -1.29530385
+        },
+        "Guinea-Bissau": {
+          "a": 0.58003351,
+          "d": -1.10408681
+        },
+        "Guyana": {
+          "a": 0.70104723,
+          "d": -1.93706616
+        },
+        "Haiti": {
+          "a": 1.96892435,
+          "d": -2.27064621
+        },
+        "Honduras": {
+          "a": 1.07044178,
+          "d": -1.79749306
+        },
+        "Hong Kong": {
+          "a": 0.92005486,
+          "d": -1.38386343
+        },
+        "Hungary": {
+          "a": 1.87473572,
+          "d": -2.47488621
+        },
+        "Iceland": {
+          "a": 2.54671587,
+          "d": -3.35829377
+        },
+        "India": {
+          "a": 1.25422266,
+          "d": -1.61582113
+        },
+        "Indonesia": {
+          "a": 0.25191513,
+          "d": -1.06164334
+        },
+        "Iran": {
+          "a": 1.03156195,
+          "d": -2.14641202
+        },
+        "Iraq": {
+          "a": 0.25880836,
+          "d": -0.54936481
+        },
+        "Israel": {
+          "a": 1.94410202,
+          "d": -1.94223913
+        },
+        "Italy": {
+          "a": 2.75462498,
+          "d": -3.67310464
+        },
+        "Ivory Coast": {
+          "a": 1.91307793,
+          "d": -2.53854853
+        },
+        "Jamaica": {
+          "a": 2.05023095,
+          "d": -2.47870938
+        },
+        "Japan": {
+          "a": 3.07770926,
+          "d": -3.64056025
+        },
+        "Jordan": {
+          "a": 0.94989177,
+          "d": -1.51379797
+        },
+        "Kazakhstan": {
+          "a": 0.76641613,
+          "d": -1.75928926
+        },
+        "Kenya": {
+          "a": 1.33734875,
+          "d": -2.34009596
+        },
+        "Kosovo": {
+          "a": 1.48399503,
+          "d": -1.95164219
+        },
+        "Kyrgyzstan": {
+          "a": 0.31130838,
+          "d": -0.83360681
+        },
+        "Laos": {
+          "a": -0.49476962,
+          "d": -0.23661813
+        },
+        "Latvia": {
+          "a": 1.29783422,
+          "d": -1.92398431
+        },
+        "Lebanon": {
+          "a": 0.5809123,
+          "d": -0.9534709
+        },
+        "Lesotho": {
+          "a": -0.06982992,
+          "d": -1.26427986
+        },
+        "Liberia": {
+          "a": 0.9794639,
+          "d": -2.2930598
+        },
+        "Liechtenstein": {
+          "a": 0.41316447,
+          "d": -0.38186443
+        },
+        "Lithuania": {
+          "a": 0.949326,
+          "d": -1.90257753
+        },
+        "Luxembourg": {
+          "a": 0.98648322,
+          "d": -1.57491072
+        },
+        "Madagascar": {
+          "a": 0.49117231,
+          "d": -1.60269824
+        },
+        "Malawi": {
+          "a": 1.87765458,
+          "d": -2.12715064
+        },
+        "Malaysia": {
+          "a": 0.21556713,
+          "d": -1.00500898
+        },
+        "Maldives": {
+          "a": -2.03212562,
+          "d": 0.31024516
+        },
+        "Mali": {
+          "a": 1.62115341,
+          "d": -2.05325768
+        },
+        "Malta": {
+          "a": 1.1606417,
+          "d": -1.82987714
+        },
+        "Martinique": {
+          "a": 1.34304211,
+          "d": -1.68064434
+        },
+        "Mauritania": {
+          "a": 0.6738419,
+          "d": -1.09918359
+        },
+        "Mauritius": {
+          "a": -0.39913777,
+          "d": -0.90429139
+        },
+        "Mexico": {
+          "a": 2.48720789,
+          "d": -3.23279542
+        },
+        "Moldova": {
+          "a": 0.24839183,
+          "d": -1.93178814
+        },
+        "Mongolia": {
+          "a": -0.02426571,
+          "d": -0.00067903
+        },
+        "Montenegro": {
+          "a": 1.82775597,
+          "d": -1.88619393
+        },
+        "Morocco": {
+          "a": 2.00075536,
+          "d": -2.79858096
+        },
+        "Mozambique": {
+          "a": 0.85215969,
+          "d": -2.28795676
+        },
+        "Myanmar": {
+          "a": 1.19928799,
+          "d": -2.0305201
+        },
+        "Namibia": {
+          "a": 0.75260337,
+          "d": -1.73144696
+        },
+        "Nepal": {
+          "a": 0.98098366,
+          "d": -1.65197507
+        },
+        "Netherlands": {
+          "a": 3.08083083,
+          "d": -3.4641605
+        },
+        "New Caledonia": {
+          "a": -0.10459511,
+          "d": -0.39322225
+        },
+        "New Zealand": {
+          "a": 1.63504161,
+          "d": -2.84893503
+        },
+        "Nicaragua": {
+          "a": 1.51385453,
+          "d": -2.13875511
+        },
+        "Niger": {
+          "a": -0.37915921,
+          "d": -1.15208766
+        },
+        "Nigeria": {
+          "a": 2.0731483,
+          "d": -3.08021589
+        },
+        "North Korea": {
+          "a": 2.35833142,
+          "d": -3.23741363
+        },
+        "North Macedonia": {
+          "a": 0.86422664,
+          "d": -1.38796958
+        },
+        "Northern Ireland": {
+          "a": 1.74559673,
+          "d": -2.3790485
+        },
+        "Northern Mariana Islands": {
+          "a": 0.3802257,
+          "d": -0.13853824
+        },
+        "Norway": {
+          "a": 2.85640849,
+          "d": -3.53164361
+        },
+        "Pakistan": {
+          "a": 0.62617734,
+          "d": -1.2753721
+        },
+        "Palestine": {
+          "a": 0.20238729,
+          "d": -1.14351177
+        },
+        "Panama": {
+          "a": 1.66568121,
+          "d": -2.69049667
+        },
+        "Papua New Guinea": {
+          "a": 0.96680793,
+          "d": -1.48996528
+        },
+        "Paraguay": {
+          "a": 2.38329355,
+          "d": -2.57253536
+        },
+        "Peru": {
+          "a": 1.51613401,
+          "d": -2.19844649
+        },
+        "Philippines": {
+          "a": 1.52047624,
+          "d": -2.30309307
+        },
+        "Poland": {
+          "a": 2.51006159,
+          "d": -3.08181775
+        },
+        "Portugal": {
+          "a": 2.49608586,
+          "d": -3.05449406
+        },
+        "Puerto Rico": {
+          "a": 1.88103699,
+          "d": -2.27505626
+        },
+        "Republic of Ireland": {
+          "a": 2.58847007,
+          "d": -3.22257373
+        },
+        "Romania": {
+          "a": 1.34958285,
+          "d": -2.4785454
+        },
+        "Russia": {
+          "a": 2.31249433,
+          "d": -2.86742363
+        },
+        "Rwanda": {
+          "a": 0.65934074,
+          "d": -2.07722747
+        },
+        "Saint Kitts and Nevis": {
+          "a": 0.49058301,
+          "d": -0.76655278
+        },
+        "Saint Lucia": {
+          "a": 0.10421863,
+          "d": -1.02262505
+        },
+        "Saint Vincent and the Grenadines": {
+          "a": -0.31464679,
+          "d": -0.72538359
+        },
+        "Samoa": {
+          "a": 0.2193945,
+          "d": -0.72506074
+        },
+        "Saudi Arabia": {
+          "a": 0.49375949,
+          "d": -1.58291642
+        },
+        "Scotland": {
+          "a": 2.50268732,
+          "d": -3.16428072
+        },
+        "Senegal": {
+          "a": 1.3742744,
+          "d": -2.46103446
+        },
+        "Serbia": {
+          "a": 2.2121326,
+          "d": -2.74774571
+        },
+        "Seychelles": {
+          "a": -1.76645413,
+          "d": 0.19749473
+        },
+        "Sierra Leone": {
+          "a": 0.86042994,
+          "d": -1.95120941
+        },
+        "Singapore": {
+          "a": 0.30669554,
+          "d": -0.6360364
+        },
+        "Slovakia": {
+          "a": 1.76358633,
+          "d": -2.27219963
+        },
+        "Slovenia": {
+          "a": 2.2422084,
+          "d": -2.83374732
+        },
+        "Solomon Islands": {
+          "a": 0.3626566,
+          "d": -0.64800469
+        },
+        "South Africa": {
+          "a": 1.75391001,
+          "d": -2.9056037
+        },
+        "South Korea": {
+          "a": 2.40778574,
+          "d": -2.80864985
+        },
+        "South Sudan": {
+          "a": 0.34241295,
+          "d": -1.09146916
+        },
+        "Spain": {
+          "a": 3.52750163,
+          "d": -4.08545825
+        },
+        "Sri Lanka": {
+          "a": -1.7464559,
+          "d": -0.04426536
+        },
+        "Sudan": {
+          "a": -2.67465938,
+          "d": 0.90337655
+        },
+        "Suriname": {
+          "a": 0.73615305,
+          "d": -1.28729471
+        },
+        "Sweden": {
+          "a": 2.94579266,
+          "d": -3.77379667
+        },
+        "Switzerland": {
+          "a": 2.54768966,
+          "d": -2.98780366
+        },
+        "Syria": {
+          "a": 0.14842156,
+          "d": -0.72393653
+        },
+        "Tahiti": {
+          "a": -0.81789043,
+          "d": -0.58454593
+        },
+        "Taiwan": {
+          "a": 1.49640442,
+          "d": -2.34489875
+        },
+        "Tajikistan": {
+          "a": -1.70098939,
+          "d": -0.57876461
+        },
+        "Tanzania": {
+          "a": 1.69702448,
+          "d": -2.36425111
+        },
+        "Thailand": {
+          "a": 1.40826134,
+          "d": -2.17303656
+        },
+        "Timor-Leste": {
+          "a": -0.81317009,
+          "d": -0.79883644
+        },
+        "Togo": {
+          "a": 0.61519534,
+          "d": -1.81727418
+        },
+        "Tonga": {
+          "a": -0.82400412,
+          "d": -0.25396662
+        },
+        "Trinidad and Tobago": {
+          "a": 1.06388823,
+          "d": -1.89980825
+        },
+        "Tunisia": {
+          "a": 0.77374858,
+          "d": -1.97627273
+        },
+        "Turkey": {
+          "a": 1.93136991,
+          "d": -2.75053847
+        },
+        "Turkmenistan": {
+          "a": -0.55604962,
+          "d": -0.02243814
+        },
+        "Turks and Caicos Islands": {
+          "a": -1.05944493,
+          "d": 0.11463295
+        },
+        "Uganda": {
+          "a": 1.48171181,
+          "d": -1.92851893
+        },
+        "Ukraine": {
+          "a": 1.97545039,
+          "d": -2.8807735
+        },
+        "United Arab Emirates": {
+          "a": -0.40710831,
+          "d": -0.57258751
+        },
+        "United States": {
+          "a": 3.19947135,
+          "d": -4.24726884
+        },
+        "United States Virgin Islands": {
+          "a": 0.21848081,
+          "d": -0.87950796
+        },
+        "Uruguay": {
+          "a": 2.239275,
+          "d": -2.81081397
+        },
+        "Uzbekistan": {
+          "a": 1.44254315,
+          "d": -2.08316435
+        },
+        "Vanuatu": {
+          "a": 0.24550008,
+          "d": -1.02564522
+        },
+        "Venezuela": {
+          "a": 2.37250878,
+          "d": -2.98717602
+        },
+        "Vietnam": {
+          "a": 1.47837639,
+          "d": -2.42826667
+        },
+        "Wales": {
+          "a": 2.28720689,
+          "d": -3.02797094
+        },
+        "Zambia": {
+          "a": 1.97840986,
+          "d": -2.41939503
+        },
+        "Zimbabwe": {
+          "a": 1.07899099,
+          "d": -1.58899386
+        }
+      }
+    },
+    "wwr_polr": {
+      "beta": 0.01029592,
+      "zeta_away_draw": -0.17562149,
+      "zeta_draw_home": 0.61304012,
+      "home_bonus": 100,
+      "fallback_rating": 1300,
+      "ratings": {
+        "Isle of Wight": 1271.612,
+        "Morocco": 1440.865,
+        "Guam": 1266.44,
+        "Argentina": 1447.997,
+        "British Virgin Islands": 1216.889,
+        "Gambia": 1268.228,
+        "India": 1318.559,
+        "Slovakia": 1215.822,
+        "Bangladesh": 1306.446,
+        "Tahiti": 1184.748,
+        "Sierra Leone": 1252.423,
+        "Togo": 1284.329,
+        "Isle of Man": 1399.789,
+        "Portugal": 1512.839,
+        "Guernsey": 1252.484,
+        "Estonia": 1159.795,
+        "Samoa": 1277.954,
+        "Brazil": 1655.536,
+        "Faroe Islands": 1092.04,
+        "Romania": 1243.892,
+        "Pakistan": 1251.978,
+        "Taiwan": 1410.96,
+        "Maldives": 1076.415,
+        "Sri Lanka": 1157.554,
+        "Comoros": 1233.661,
+        "Italy": 1567.17,
+        "Jordan": 1319.194,
+        "Tonga": 1190.695,
+        "South Korea": 1485.167,
+        "Gozo": 1309.069,
+        "South Africa": 1510.74,
+        "Angola": 1256.651,
+        "Menorca": 1287.971,
+        "Germany": 1717.901,
+        "Papua New Guinea": 1439.626,
+        "Djibouti": 1160.909,
+        "Surrey": 1303.975,
+        "Paraguay": 1326.406,
+        "Kenya": 1402.071,
+        "Jersey": 1311.797,
+        "Mali": 1349.85,
+        "Malaysia": 1219.004,
+        "Ghana": 1482.329,
+        "Austria": 1445.469,
+        "Lithuania": 1142.239,
+        "Ecuador": 1256.429,
+        "Seychelles": 1204.146,
+        "Hungary": 1293.073,
+        "United States Virgin Islands": 1149.788,
+        "Costa Rica": 1388.423,
+        "Zimbabwe": 1301.288,
+        "Saint Lucia": 1225.414,
+        "San Marino": 1287.886,
+        "Dominica": 1139.809,
+        "Armenia": 1010.772,
+        "Serbia": 1343.877,
+        "Székely Land": 1275.738,
+        "Madagascar": 1259.892,
+        "Kyrgyzstan": 1162.794,
+        "Czech Republic": 1362.604,
+        "Vanuatu": 1278.422,
+        "Anguilla": 1130.515,
+        "New Zealand": 1469.293,
+        "Republic of Ireland": 1518.945,
+        "El Salvador": 1403.257,
+        "Eritrea": 1265.132,
+        "Ivory Coast": 1422.838,
+        "England": 1718.866,
+        "Niger": 1168.935,
+        "Tamil Eelam": 1290.502,
+        "Jamaica": 1420.777,
+        "Guadeloupe": 1188.42,
+        "Iran": 1330.272,
+        "Iceland": 1506.78,
+        "Botswana": 1265.807,
+        "Malta": 1090.097,
+        "Iraq": 1176.641,
+        "Canada": 1639.627,
+        "Wales": 1450.458,
+        "Haiti": 1439.378,
+        "Finland": 1513.376,
+        "Great Britain": 1369.436,
+        "Croatia": 1234.364,
+        "Switzerland": 1479.856,
+        "Mauritania": 1253.09,
+        "Mongolia": 1078.57,
+        "Nepal": 1301.917,
+        "DR Congo": 1268.322,
+        "Denmark": 1633.383,
+        "Mauritius": 1174.398,
+        "Tajikistan": 1043.19,
+        "Chile": 1328.148,
+        "Chad": 1291.853,
+        "Peru": 1214.519,
+        "Rwanda": 1229.854,
+        "Laos": 1156.612,
+        "Central African Republic": 1238.26,
+        "United Arab Emirates": 1212.919,
+        "Lesotho": 1180.327,
+        "Uzbekistan": 1387.431,
+        "Scotland": 1506.63,
+        "Guinea": 1210.259,
+        "Congo": 1283.794,
+        "Latvia": 1104.176,
+        "Egypt": 1247.871,
+        "Sudan": 1181.759,
+        "Norway": 1585.003,
+        "Uruguay": 1298.573,
+        "Suriname": 1252.665,
+        "Burkina Faso": 1371.316,
+        "Belarus": 1316.754,
+        "Palestine": 1177.177,
+        "Uganda": 1348.353,
+        "Afghanistan": 1233.701,
+        "Lebanon": 1255.367,
+        "Northern Ireland": 1245.934,
+        "Azerbaijan": 1232.223,
+        "Curaçao": 1243.749,
+        "Sápmi": 1362.357,
+        "Panama": 1412.495,
+        "Algeria": 1448.961,
+        "Bahamas": 1219.076,
+        "Greece": 1275.854,
+        "Åland": 1311.072,
+        "Turks and Caicos Islands": 1108.696,
+        "Barbados": 1205.028,
+        "South Sudan": 1176.178,
+        "North Korea": 1560.033,
+        "American Samoa": 1245.293,
+        "China": 1499.123,
+        "Venezuela": 1367.481,
+        "Northern Mariana Islands": 1271.613,
+        "Bahrain": 1176.489,
+        "Hitra": 1220.941,
+        "Netherlands": 1618.377,
+        "Spain": 1794.485,
+        "Orkney": 1256.411,
+        "Ukraine": 1407.811,
+        "Luxembourg": 1097.366,
+        "Shetland": 1287.368,
+        "Thailand": 1371.438,
+        "Ynys Môn": 1296.927,
+        "Mexico": 1569.882,
+        "Kosovo": 1209.916,
+        "Colombia": 1529.146,
+        "Montenegro": 1162.835,
+        "Eswatini": 1159.993,
+        "Slovenia": 1388.818,
+        "Cameroon": 1414.19,
+        "North Macedonia": 1047.076,
+        "Tibet": 1272.003,
+        "Myanmar": 1373.048,
+        "Cuba": 1395.398,
+        "Puerto Rico": 1407.842,
+        "Benin": 1298.185,
+        "Tunisia": 1258.949,
+        "Andorra": 988.476,
+        "Catalonia": 1303.219,
+        "Martinique": 1272.246,
+        "Libya": 1220.064,
+        "Zambia": 1452.788,
+        "Japan": 1685.769,
+        "Albania": 1208.909,
+        "Mozambique": 1276.477,
+        "Bhutan": 1244.672,
+        "Georgia": 1016.76,
+        "Saint Kitts and Nevis": 1228.004,
+        "Equatorial Guinea": 1244.304,
+        "Belize": 1340.736,
+        "Trinidad and Tobago": 1283.343,
+        "Bosnia and Herzegovina": 1241.86,
+        "Indonesia": 1179.319,
+        "Australia": 1561.291,
+        "Philippines": 1431.333,
+        "Moldova": 1053.736,
+        "Senegal": 1420.514,
+        "Poland": 1424.611,
+        "Cape Verde": 1300.49,
+        "Liberia": 1299.577,
+        "Hong Kong": 1271.702,
+        "Israel": 1216.978,
+        "São Tomé and Príncipe": 1254.541,
+        "Cook Islands": 1212.213,
+        "Namibia": 1308.596,
+        "Liechtenstein": 1053.139,
+        "Greenland": 1280.959,
+        "Guatemala": 1301.991,
+        "Russia": 1482.987,
+        "Nigeria": 1498.645,
+        "Guyana": 1355.026,
+        "Fiji": 1285.747,
+        "Tanzania": 1418.81,
+        "Bermuda": 1394.524,
+        "Sweden": 1609.786,
+        "Grenada": 1240.434,
+        "Solomon Islands": 1286.252,
+        "Timor-Leste": 1129.429,
+        "Bonaire": 1254.578,
+        "Cayman Islands": 1143.849,
+        "New Caledonia": 1207.077,
+        "Guinea-Bissau": 1203.685,
+        "Bolivia": 1126.424,
+        "Bulgaria": 1074.45,
+        "Gibraltar": 981.198,
+        "Aruba": 1263.859,
+        "Honduras": 1235.791,
+        "Saint Vincent and the Grenadines": 1223.207,
+        "France": 1667.045,
+        "Belgium": 1487.904,
+        "Saudi Arabia": 1218.539,
+        "United States": 1727.932,
+        "Gabon": 1195.556,
+        "Singapore": 1112.352,
+        "Gotland": 1338.703,
+        "Froya": 1269.682,
+        "Syria": 1189.218,
+        "Cambodia": 1202.783,
+        "Dominican Republic": 1424.664,
+        "Vietnam": 1429.371,
+        "Macau": 1224.151,
+        "Western Isles": 1387.24,
+        "Turkey": 1329.294,
+        "Nicaragua": 1305.182,
+        "Antigua and Barbuda": 1123.105,
+        "Ethiopia": 1350.553,
+        "Malawi": 1433.837,
+        "Zanzibar": 1229.38,
+        "Kazakhstan": 1099.558,
+        "Turkmenistan": 1205.585,
+        "Cyprus": 990.17,
+        "Burundi": 1270.053
+      }
+    }
+  },
+  "aliases": {
+    "China PR": "China",
+    "Korea Republic": "South Korea",
+    "Korea DPR": "North Korea",
+    "Chinese Taipei": "Taiwan",
+    "Czechia": "Czech Republic",
+    "Cabo Verde": "Cape Verde",
+    "Côte d'Ivoire": "Ivory Coast",
+    "Ireland": "Republic of Ireland",
+    "Türkiye": "Turkey"
+  },
+  "rankings": {
+    "wwr": [
+      {
+        "rank": 1,
+        "team": "Spain",
+        "rating": 1794.485
+      },
+      {
+        "rank": 2,
+        "team": "United States",
+        "rating": 1727.932
+      },
+      {
+        "rank": 3,
+        "team": "England",
+        "rating": 1718.866
+      },
+      {
+        "rank": 4,
+        "team": "Germany",
+        "rating": 1717.901
+      },
+      {
+        "rank": 5,
+        "team": "Japan",
+        "rating": 1685.769
+      },
+      {
+        "rank": 6,
+        "team": "France",
+        "rating": 1667.045
+      },
+      {
+        "rank": 7,
+        "team": "Brazil",
+        "rating": 1655.536
+      },
+      {
+        "rank": 8,
+        "team": "Canada",
+        "rating": 1639.627
+      },
+      {
+        "rank": 9,
+        "team": "Denmark",
+        "rating": 1633.383
+      },
+      {
+        "rank": 10,
+        "team": "Netherlands",
+        "rating": 1618.377
+      },
+      {
+        "rank": 11,
+        "team": "Sweden",
+        "rating": 1609.786
+      },
+      {
+        "rank": 12,
+        "team": "Norway",
+        "rating": 1585.003
+      },
+      {
+        "rank": 13,
+        "team": "Mexico",
+        "rating": 1569.882
+      },
+      {
+        "rank": 14,
+        "team": "Italy",
+        "rating": 1567.17
+      },
+      {
+        "rank": 15,
+        "team": "Australia",
+        "rating": 1561.291
+      },
+      {
+        "rank": 16,
+        "team": "North Korea",
+        "rating": 1560.033
+      },
+      {
+        "rank": 17,
+        "team": "Colombia",
+        "rating": 1529.146
+      },
+      {
+        "rank": 18,
+        "team": "Republic of Ireland",
+        "rating": 1518.945
+      },
+      {
+        "rank": 19,
+        "team": "Finland",
+        "rating": 1513.376
+      },
+      {
+        "rank": 20,
+        "team": "Portugal",
+        "rating": 1512.839
+      },
+      {
+        "rank": 21,
+        "team": "South Africa",
+        "rating": 1510.74
+      },
+      {
+        "rank": 22,
+        "team": "Iceland",
+        "rating": 1506.78
+      },
+      {
+        "rank": 23,
+        "team": "Scotland",
+        "rating": 1506.63
+      },
+      {
+        "rank": 24,
+        "team": "China",
+        "rating": 1499.123
+      },
+      {
+        "rank": 25,
+        "team": "Nigeria",
+        "rating": 1498.645
+      },
+      {
+        "rank": 26,
+        "team": "Belgium",
+        "rating": 1487.904
+      },
+      {
+        "rank": 27,
+        "team": "South Korea",
+        "rating": 1485.167
+      },
+      {
+        "rank": 28,
+        "team": "Russia",
+        "rating": 1482.987
+      },
+      {
+        "rank": 29,
+        "team": "Ghana",
+        "rating": 1482.329
+      },
+      {
+        "rank": 30,
+        "team": "Switzerland",
+        "rating": 1479.856
+      },
+      {
+        "rank": 31,
+        "team": "New Zealand",
+        "rating": 1469.293
+      },
+      {
+        "rank": 32,
+        "team": "Zambia",
+        "rating": 1452.788
+      },
+      {
+        "rank": 33,
+        "team": "Wales",
+        "rating": 1450.458
+      },
+      {
+        "rank": 34,
+        "team": "Algeria",
+        "rating": 1448.961
+      },
+      {
+        "rank": 35,
+        "team": "Argentina",
+        "rating": 1447.997
+      },
+      {
+        "rank": 36,
+        "team": "Austria",
+        "rating": 1445.469
+      },
+      {
+        "rank": 37,
+        "team": "Morocco",
+        "rating": 1440.865
+      },
+      {
+        "rank": 38,
+        "team": "Papua New Guinea",
+        "rating": 1439.626
+      },
+      {
+        "rank": 39,
+        "team": "Haiti",
+        "rating": 1439.378
+      },
+      {
+        "rank": 40,
+        "team": "Malawi",
+        "rating": 1433.837
+      },
+      {
+        "rank": 41,
+        "team": "Philippines",
+        "rating": 1431.333
+      },
+      {
+        "rank": 42,
+        "team": "Vietnam",
+        "rating": 1429.371
+      },
+      {
+        "rank": 43,
+        "team": "Dominican Republic",
+        "rating": 1424.664
+      },
+      {
+        "rank": 44,
+        "team": "Poland",
+        "rating": 1424.611
+      },
+      {
+        "rank": 45,
+        "team": "Ivory Coast",
+        "rating": 1422.838
+      },
+      {
+        "rank": 46,
+        "team": "Jamaica",
+        "rating": 1420.777
+      },
+      {
+        "rank": 47,
+        "team": "Senegal",
+        "rating": 1420.514
+      },
+      {
+        "rank": 48,
+        "team": "Tanzania",
+        "rating": 1418.81
+      },
+      {
+        "rank": 49,
+        "team": "Cameroon",
+        "rating": 1414.19
+      },
+      {
+        "rank": 50,
+        "team": "Panama",
+        "rating": 1412.495
+      },
+      {
+        "rank": 51,
+        "team": "Taiwan",
+        "rating": 1410.96
+      },
+      {
+        "rank": 52,
+        "team": "Puerto Rico",
+        "rating": 1407.842
+      },
+      {
+        "rank": 53,
+        "team": "Ukraine",
+        "rating": 1407.811
+      },
+      {
+        "rank": 54,
+        "team": "El Salvador",
+        "rating": 1403.257
+      },
+      {
+        "rank": 55,
+        "team": "Kenya",
+        "rating": 1402.071
+      },
+      {
+        "rank": 56,
+        "team": "Isle of Man",
+        "rating": 1399.789
+      },
+      {
+        "rank": 57,
+        "team": "Cuba",
+        "rating": 1395.398
+      },
+      {
+        "rank": 58,
+        "team": "Bermuda",
+        "rating": 1394.524
+      },
+      {
+        "rank": 59,
+        "team": "Slovenia",
+        "rating": 1388.818
+      },
+      {
+        "rank": 60,
+        "team": "Costa Rica",
+        "rating": 1388.423
+      },
+      {
+        "rank": 61,
+        "team": "Uzbekistan",
+        "rating": 1387.431
+      },
+      {
+        "rank": 62,
+        "team": "Western Isles",
+        "rating": 1387.24
+      },
+      {
+        "rank": 63,
+        "team": "Myanmar",
+        "rating": 1373.048
+      },
+      {
+        "rank": 64,
+        "team": "Thailand",
+        "rating": 1371.438
+      },
+      {
+        "rank": 65,
+        "team": "Burkina Faso",
+        "rating": 1371.316
+      },
+      {
+        "rank": 66,
+        "team": "Great Britain",
+        "rating": 1369.436
+      },
+      {
+        "rank": 67,
+        "team": "Venezuela",
+        "rating": 1367.481
+      },
+      {
+        "rank": 68,
+        "team": "Czech Republic",
+        "rating": 1362.604
+      },
+      {
+        "rank": 69,
+        "team": "Sápmi",
+        "rating": 1362.357
+      },
+      {
+        "rank": 70,
+        "team": "Guyana",
+        "rating": 1355.026
+      },
+      {
+        "rank": 71,
+        "team": "Ethiopia",
+        "rating": 1350.553
+      },
+      {
+        "rank": 72,
+        "team": "Mali",
+        "rating": 1349.85
+      },
+      {
+        "rank": 73,
+        "team": "Uganda",
+        "rating": 1348.353
+      },
+      {
+        "rank": 74,
+        "team": "Serbia",
+        "rating": 1343.877
+      },
+      {
+        "rank": 75,
+        "team": "Belize",
+        "rating": 1340.736
+      },
+      {
+        "rank": 76,
+        "team": "Gotland",
+        "rating": 1338.703
+      },
+      {
+        "rank": 77,
+        "team": "Iran",
+        "rating": 1330.272
+      },
+      {
+        "rank": 78,
+        "team": "Turkey",
+        "rating": 1329.294
+      },
+      {
+        "rank": 79,
+        "team": "Chile",
+        "rating": 1328.148
+      },
+      {
+        "rank": 80,
+        "team": "Paraguay",
+        "rating": 1326.406
+      },
+      {
+        "rank": 81,
+        "team": "Jordan",
+        "rating": 1319.194
+      },
+      {
+        "rank": 82,
+        "team": "India",
+        "rating": 1318.559
+      },
+      {
+        "rank": 83,
+        "team": "Belarus",
+        "rating": 1316.754
+      },
+      {
+        "rank": 84,
+        "team": "Jersey",
+        "rating": 1311.797
+      },
+      {
+        "rank": 85,
+        "team": "Åland",
+        "rating": 1311.072
+      },
+      {
+        "rank": 86,
+        "team": "Gozo",
+        "rating": 1309.069
+      },
+      {
+        "rank": 87,
+        "team": "Namibia",
+        "rating": 1308.596
+      },
+      {
+        "rank": 88,
+        "team": "Bangladesh",
+        "rating": 1306.446
+      },
+      {
+        "rank": 89,
+        "team": "Nicaragua",
+        "rating": 1305.182
+      },
+      {
+        "rank": 90,
+        "team": "Surrey",
+        "rating": 1303.975
+      },
+      {
+        "rank": 91,
+        "team": "Catalonia",
+        "rating": 1303.219
+      },
+      {
+        "rank": 92,
+        "team": "Guatemala",
+        "rating": 1301.991
+      },
+      {
+        "rank": 93,
+        "team": "Nepal",
+        "rating": 1301.917
+      },
+      {
+        "rank": 94,
+        "team": "Zimbabwe",
+        "rating": 1301.288
+      },
+      {
+        "rank": 95,
+        "team": "Cape Verde",
+        "rating": 1300.49
+      },
+      {
+        "rank": 96,
+        "team": "Liberia",
+        "rating": 1299.577
+      },
+      {
+        "rank": 97,
+        "team": "Uruguay",
+        "rating": 1298.573
+      },
+      {
+        "rank": 98,
+        "team": "Benin",
+        "rating": 1298.185
+      },
+      {
+        "rank": 99,
+        "team": "Ynys Môn",
+        "rating": 1296.927
+      },
+      {
+        "rank": 100,
+        "team": "Hungary",
+        "rating": 1293.073
+      },
+      {
+        "rank": 101,
+        "team": "Chad",
+        "rating": 1291.853
+      },
+      {
+        "rank": 102,
+        "team": "Tamil Eelam",
+        "rating": 1290.502
+      },
+      {
+        "rank": 103,
+        "team": "Menorca",
+        "rating": 1287.971
+      },
+      {
+        "rank": 104,
+        "team": "San Marino",
+        "rating": 1287.886
+      },
+      {
+        "rank": 105,
+        "team": "Shetland",
+        "rating": 1287.368
+      },
+      {
+        "rank": 106,
+        "team": "Solomon Islands",
+        "rating": 1286.252
+      },
+      {
+        "rank": 107,
+        "team": "Fiji",
+        "rating": 1285.747
+      },
+      {
+        "rank": 108,
+        "team": "Togo",
+        "rating": 1284.329
+      },
+      {
+        "rank": 109,
+        "team": "Congo",
+        "rating": 1283.794
+      },
+      {
+        "rank": 110,
+        "team": "Trinidad and Tobago",
+        "rating": 1283.343
+      },
+      {
+        "rank": 111,
+        "team": "Greenland",
+        "rating": 1280.959
+      },
+      {
+        "rank": 112,
+        "team": "Vanuatu",
+        "rating": 1278.422
+      },
+      {
+        "rank": 113,
+        "team": "Samoa",
+        "rating": 1277.954
+      },
+      {
+        "rank": 114,
+        "team": "Mozambique",
+        "rating": 1276.477
+      },
+      {
+        "rank": 115,
+        "team": "Greece",
+        "rating": 1275.854
+      },
+      {
+        "rank": 116,
+        "team": "Székely Land",
+        "rating": 1275.738
+      },
+      {
+        "rank": 117,
+        "team": "Martinique",
+        "rating": 1272.246
+      },
+      {
+        "rank": 118,
+        "team": "Tibet",
+        "rating": 1272.003
+      },
+      {
+        "rank": 119,
+        "team": "Hong Kong",
+        "rating": 1271.702
+      },
+      {
+        "rank": 120,
+        "team": "Northern Mariana Islands",
+        "rating": 1271.613
+      },
+      {
+        "rank": 121,
+        "team": "Isle of Wight",
+        "rating": 1271.612
+      },
+      {
+        "rank": 122,
+        "team": "Burundi",
+        "rating": 1270.053
+      },
+      {
+        "rank": 123,
+        "team": "Froya",
+        "rating": 1269.682
+      },
+      {
+        "rank": 124,
+        "team": "DR Congo",
+        "rating": 1268.322
+      },
+      {
+        "rank": 125,
+        "team": "Gambia",
+        "rating": 1268.228
+      },
+      {
+        "rank": 126,
+        "team": "Guam",
+        "rating": 1266.44
+      },
+      {
+        "rank": 127,
+        "team": "Botswana",
+        "rating": 1265.807
+      },
+      {
+        "rank": 128,
+        "team": "Eritrea",
+        "rating": 1265.132
+      },
+      {
+        "rank": 129,
+        "team": "Aruba",
+        "rating": 1263.859
+      },
+      {
+        "rank": 130,
+        "team": "Madagascar",
+        "rating": 1259.892
+      },
+      {
+        "rank": 131,
+        "team": "Tunisia",
+        "rating": 1258.949
+      },
+      {
+        "rank": 132,
+        "team": "Angola",
+        "rating": 1256.651
+      },
+      {
+        "rank": 133,
+        "team": "Ecuador",
+        "rating": 1256.429
+      },
+      {
+        "rank": 134,
+        "team": "Orkney",
+        "rating": 1256.411
+      },
+      {
+        "rank": 135,
+        "team": "Lebanon",
+        "rating": 1255.367
+      },
+      {
+        "rank": 136,
+        "team": "Bonaire",
+        "rating": 1254.578
+      },
+      {
+        "rank": 137,
+        "team": "São Tomé and Príncipe",
+        "rating": 1254.541
+      },
+      {
+        "rank": 138,
+        "team": "Mauritania",
+        "rating": 1253.09
+      },
+      {
+        "rank": 139,
+        "team": "Suriname",
+        "rating": 1252.665
+      },
+      {
+        "rank": 140,
+        "team": "Guernsey",
+        "rating": 1252.484
+      },
+      {
+        "rank": 141,
+        "team": "Sierra Leone",
+        "rating": 1252.423
+      },
+      {
+        "rank": 142,
+        "team": "Pakistan",
+        "rating": 1251.978
+      },
+      {
+        "rank": 143,
+        "team": "Egypt",
+        "rating": 1247.871
+      },
+      {
+        "rank": 144,
+        "team": "Northern Ireland",
+        "rating": 1245.934
+      },
+      {
+        "rank": 145,
+        "team": "American Samoa",
+        "rating": 1245.293
+      },
+      {
+        "rank": 146,
+        "team": "Bhutan",
+        "rating": 1244.672
+      },
+      {
+        "rank": 147,
+        "team": "Equatorial Guinea",
+        "rating": 1244.304
+      },
+      {
+        "rank": 148,
+        "team": "Romania",
+        "rating": 1243.892
+      },
+      {
+        "rank": 149,
+        "team": "Curaçao",
+        "rating": 1243.749
+      },
+      {
+        "rank": 150,
+        "team": "Bosnia and Herzegovina",
+        "rating": 1241.86
+      },
+      {
+        "rank": 151,
+        "team": "Grenada",
+        "rating": 1240.434
+      },
+      {
+        "rank": 152,
+        "team": "Central African Republic",
+        "rating": 1238.26
+      },
+      {
+        "rank": 153,
+        "team": "Honduras",
+        "rating": 1235.791
+      },
+      {
+        "rank": 154,
+        "team": "Croatia",
+        "rating": 1234.364
+      },
+      {
+        "rank": 155,
+        "team": "Afghanistan",
+        "rating": 1233.701
+      },
+      {
+        "rank": 156,
+        "team": "Comoros",
+        "rating": 1233.661
+      },
+      {
+        "rank": 157,
+        "team": "Azerbaijan",
+        "rating": 1232.223
+      },
+      {
+        "rank": 158,
+        "team": "Rwanda",
+        "rating": 1229.854
+      },
+      {
+        "rank": 159,
+        "team": "Zanzibar",
+        "rating": 1229.38
+      },
+      {
+        "rank": 160,
+        "team": "Saint Kitts and Nevis",
+        "rating": 1228.004
+      },
+      {
+        "rank": 161,
+        "team": "Saint Lucia",
+        "rating": 1225.414
+      },
+      {
+        "rank": 162,
+        "team": "Macau",
+        "rating": 1224.151
+      },
+      {
+        "rank": 163,
+        "team": "Saint Vincent and the Grenadines",
+        "rating": 1223.207
+      },
+      {
+        "rank": 164,
+        "team": "Hitra",
+        "rating": 1220.941
+      },
+      {
+        "rank": 165,
+        "team": "Libya",
+        "rating": 1220.064
+      },
+      {
+        "rank": 166,
+        "team": "Bahamas",
+        "rating": 1219.076
+      },
+      {
+        "rank": 167,
+        "team": "Malaysia",
+        "rating": 1219.004
+      },
+      {
+        "rank": 168,
+        "team": "Saudi Arabia",
+        "rating": 1218.539
+      },
+      {
+        "rank": 169,
+        "team": "Israel",
+        "rating": 1216.978
+      },
+      {
+        "rank": 170,
+        "team": "British Virgin Islands",
+        "rating": 1216.889
+      },
+      {
+        "rank": 171,
+        "team": "Slovakia",
+        "rating": 1215.822
+      },
+      {
+        "rank": 172,
+        "team": "Peru",
+        "rating": 1214.519
+      },
+      {
+        "rank": 173,
+        "team": "United Arab Emirates",
+        "rating": 1212.919
+      },
+      {
+        "rank": 174,
+        "team": "Cook Islands",
+        "rating": 1212.213
+      },
+      {
+        "rank": 175,
+        "team": "Guinea",
+        "rating": 1210.259
+      },
+      {
+        "rank": 176,
+        "team": "Kosovo",
+        "rating": 1209.916
+      },
+      {
+        "rank": 177,
+        "team": "Albania",
+        "rating": 1208.909
+      },
+      {
+        "rank": 178,
+        "team": "New Caledonia",
+        "rating": 1207.077
+      },
+      {
+        "rank": 179,
+        "team": "Turkmenistan",
+        "rating": 1205.585
+      },
+      {
+        "rank": 180,
+        "team": "Barbados",
+        "rating": 1205.028
+      },
+      {
+        "rank": 181,
+        "team": "Seychelles",
+        "rating": 1204.146
+      },
+      {
+        "rank": 182,
+        "team": "Guinea-Bissau",
+        "rating": 1203.685
+      },
+      {
+        "rank": 183,
+        "team": "Cambodia",
+        "rating": 1202.783
+      },
+      {
+        "rank": 184,
+        "team": "Gabon",
+        "rating": 1195.556
+      },
+      {
+        "rank": 185,
+        "team": "Tonga",
+        "rating": 1190.695
+      },
+      {
+        "rank": 186,
+        "team": "Syria",
+        "rating": 1189.218
+      },
+      {
+        "rank": 187,
+        "team": "Guadeloupe",
+        "rating": 1188.42
+      },
+      {
+        "rank": 188,
+        "team": "Tahiti",
+        "rating": 1184.748
+      },
+      {
+        "rank": 189,
+        "team": "Sudan",
+        "rating": 1181.759
+      },
+      {
+        "rank": 190,
+        "team": "Lesotho",
+        "rating": 1180.327
+      },
+      {
+        "rank": 191,
+        "team": "Indonesia",
+        "rating": 1179.319
+      },
+      {
+        "rank": 192,
+        "team": "Palestine",
+        "rating": 1177.177
+      },
+      {
+        "rank": 193,
+        "team": "Iraq",
+        "rating": 1176.641
+      },
+      {
+        "rank": 194,
+        "team": "Bahrain",
+        "rating": 1176.489
+      },
+      {
+        "rank": 195,
+        "team": "South Sudan",
+        "rating": 1176.178
+      },
+      {
+        "rank": 196,
+        "team": "Mauritius",
+        "rating": 1174.398
+      },
+      {
+        "rank": 197,
+        "team": "Niger",
+        "rating": 1168.935
+      },
+      {
+        "rank": 198,
+        "team": "Montenegro",
+        "rating": 1162.835
+      },
+      {
+        "rank": 199,
+        "team": "Kyrgyzstan",
+        "rating": 1162.794
+      },
+      {
+        "rank": 200,
+        "team": "Djibouti",
+        "rating": 1160.909
+      },
+      {
+        "rank": 201,
+        "team": "Eswatini",
+        "rating": 1159.993
+      },
+      {
+        "rank": 202,
+        "team": "Estonia",
+        "rating": 1159.795
+      },
+      {
+        "rank": 203,
+        "team": "Sri Lanka",
+        "rating": 1157.554
+      },
+      {
+        "rank": 204,
+        "team": "Laos",
+        "rating": 1156.612
+      },
+      {
+        "rank": 205,
+        "team": "United States Virgin Islands",
+        "rating": 1149.788
+      },
+      {
+        "rank": 206,
+        "team": "Cayman Islands",
+        "rating": 1143.849
+      },
+      {
+        "rank": 207,
+        "team": "Lithuania",
+        "rating": 1142.239
+      },
+      {
+        "rank": 208,
+        "team": "Dominica",
+        "rating": 1139.809
+      },
+      {
+        "rank": 209,
+        "team": "Anguilla",
+        "rating": 1130.515
+      },
+      {
+        "rank": 210,
+        "team": "Timor-Leste",
+        "rating": 1129.429
+      },
+      {
+        "rank": 211,
+        "team": "Bolivia",
+        "rating": 1126.424
+      },
+      {
+        "rank": 212,
+        "team": "Antigua and Barbuda",
+        "rating": 1123.105
+      },
+      {
+        "rank": 213,
+        "team": "Singapore",
+        "rating": 1112.352
+      },
+      {
+        "rank": 214,
+        "team": "Turks and Caicos Islands",
+        "rating": 1108.696
+      },
+      {
+        "rank": 215,
+        "team": "Latvia",
+        "rating": 1104.176
+      },
+      {
+        "rank": 216,
+        "team": "Kazakhstan",
+        "rating": 1099.558
+      },
+      {
+        "rank": 217,
+        "team": "Luxembourg",
+        "rating": 1097.366
+      },
+      {
+        "rank": 218,
+        "team": "Faroe Islands",
+        "rating": 1092.04
+      },
+      {
+        "rank": 219,
+        "team": "Malta",
+        "rating": 1090.097
+      },
+      {
+        "rank": 220,
+        "team": "Mongolia",
+        "rating": 1078.57
+      },
+      {
+        "rank": 221,
+        "team": "Maldives",
+        "rating": 1076.415
+      },
+      {
+        "rank": 222,
+        "team": "Bulgaria",
+        "rating": 1074.45
+      },
+      {
+        "rank": 223,
+        "team": "Moldova",
+        "rating": 1053.736
+      },
+      {
+        "rank": 224,
+        "team": "Liechtenstein",
+        "rating": 1053.139
+      },
+      {
+        "rank": 225,
+        "team": "North Macedonia",
+        "rating": 1047.076
+      },
+      {
+        "rank": 226,
+        "team": "Tajikistan",
+        "rating": 1043.19
+      },
+      {
+        "rank": 227,
+        "team": "Georgia",
+        "rating": 1016.76
+      },
+      {
+        "rank": 228,
+        "team": "Armenia",
+        "rating": 1010.772
+      },
+      {
+        "rank": 229,
+        "team": "Cyprus",
+        "rating": 990.17
+      },
+      {
+        "rank": 230,
+        "team": "Andorra",
+        "rating": 988.476
+      },
+      {
+        "rank": 231,
+        "team": "Gibraltar",
+        "rating": 981.198
+      }
+    ],
+    "net_strength": [
+      {
+        "rank": 1,
+        "team": "Spain",
+        "net_strength": 7.61296,
+        "attack": 3.5275,
+        "defense": 4.08546
+      },
+      {
+        "rank": 2,
+        "team": "United States",
+        "net_strength": 7.44674,
+        "attack": 3.19947,
+        "defense": 4.24727
+      },
+      {
+        "rank": 3,
+        "team": "Germany",
+        "net_strength": 7.13224,
+        "attack": 3.31244,
+        "defense": 3.8198
+      },
+      {
+        "rank": 4,
+        "team": "England",
+        "net_strength": 7.11446,
+        "attack": 3.27966,
+        "defense": 3.8348
+      },
+      {
+        "rank": 5,
+        "team": "France",
+        "net_strength": 6.83667,
+        "attack": 3.17077,
+        "defense": 3.6659
+      },
+      {
+        "rank": 6,
+        "team": "Sweden",
+        "net_strength": 6.71959,
+        "attack": 2.94579,
+        "defense": 3.7738
+      },
+      {
+        "rank": 7,
+        "team": "Japan",
+        "net_strength": 6.71827,
+        "attack": 3.07771,
+        "defense": 3.64056
+      },
+      {
+        "rank": 8,
+        "team": "Brazil",
+        "net_strength": 6.59364,
+        "attack": 3.11458,
+        "defense": 3.47906
+      },
+      {
+        "rank": 9,
+        "team": "Netherlands",
+        "net_strength": 6.54499,
+        "attack": 3.08083,
+        "defense": 3.46416
+      },
+      {
+        "rank": 10,
+        "team": "Canada",
+        "net_strength": 6.47756,
+        "attack": 2.84942,
+        "defense": 3.62814
+      },
+      {
+        "rank": 11,
+        "team": "Denmark",
+        "net_strength": 6.47316,
+        "attack": 3.05367,
+        "defense": 3.41949
+      },
+      {
+        "rank": 12,
+        "team": "Italy",
+        "net_strength": 6.42773,
+        "attack": 2.75462,
+        "defense": 3.6731
+      },
+      {
+        "rank": 13,
+        "team": "Norway",
+        "net_strength": 6.38805,
+        "attack": 2.85641,
+        "defense": 3.53164
+      },
+      {
+        "rank": 14,
+        "team": "Australia",
+        "net_strength": 6.06103,
+        "attack": 2.84086,
+        "defense": 3.22017
+      },
+      {
+        "rank": 15,
+        "team": "Iceland",
+        "net_strength": 5.90501,
+        "attack": 2.54672,
+        "defense": 3.35829
+      },
+      {
+        "rank": 16,
+        "team": "Republic of Ireland",
+        "net_strength": 5.81104,
+        "attack": 2.58847,
+        "defense": 3.22257
+      },
+      {
+        "rank": 17,
+        "team": "Colombia",
+        "net_strength": 5.72619,
+        "attack": 2.42954,
+        "defense": 3.29665
+      },
+      {
+        "rank": 18,
+        "team": "Mexico",
+        "net_strength": 5.72,
+        "attack": 2.48721,
+        "defense": 3.2328
+      },
+      {
+        "rank": 19,
+        "team": "Belgium",
+        "net_strength": 5.71714,
+        "attack": 2.61299,
+        "defense": 3.10415
+      },
+      {
+        "rank": 20,
+        "team": "Scotland",
+        "net_strength": 5.66697,
+        "attack": 2.50269,
+        "defense": 3.16428
+      },
+      {
+        "rank": 21,
+        "team": "North Korea",
+        "net_strength": 5.59575,
+        "attack": 2.35833,
+        "defense": 3.23741
+      },
+      {
+        "rank": 22,
+        "team": "Poland",
+        "net_strength": 5.59188,
+        "attack": 2.51006,
+        "defense": 3.08182
+      },
+      {
+        "rank": 23,
+        "team": "Finland",
+        "net_strength": 5.57537,
+        "attack": 2.4238,
+        "defense": 3.15157
+      },
+      {
+        "rank": 24,
+        "team": "Portugal",
+        "net_strength": 5.55058,
+        "attack": 2.49609,
+        "defense": 3.05449
+      },
+      {
+        "rank": 25,
+        "team": "Argentina",
+        "net_strength": 5.53883,
+        "attack": 2.25709,
+        "defense": 3.28174
+      },
+      {
+        "rank": 26,
+        "team": "Switzerland",
+        "net_strength": 5.53549,
+        "attack": 2.54769,
+        "defense": 2.9878
+      },
+      {
+        "rank": 27,
+        "team": "Austria",
+        "net_strength": 5.47793,
+        "attack": 2.30717,
+        "defense": 3.17076
+      },
+      {
+        "rank": 28,
+        "team": "Venezuela",
+        "net_strength": 5.35968,
+        "attack": 2.37251,
+        "defense": 2.98718
+      },
+      {
+        "rank": 29,
+        "team": "Wales",
+        "net_strength": 5.31518,
+        "attack": 2.28721,
+        "defense": 3.02797
+      },
+      {
+        "rank": 30,
+        "team": "China",
+        "net_strength": 5.25734,
+        "attack": 2.25808,
+        "defense": 2.99926
+      },
+      {
+        "rank": 31,
+        "team": "South Korea",
+        "net_strength": 5.21644,
+        "attack": 2.40779,
+        "defense": 2.80865
+      },
+      {
+        "rank": 32,
+        "team": "Russia",
+        "net_strength": 5.17992,
+        "attack": 2.31249,
+        "defense": 2.86742
+      },
+      {
+        "rank": 33,
+        "team": "Czech Republic",
+        "net_strength": 5.15943,
+        "attack": 2.37517,
+        "defense": 2.78426
+      },
+      {
+        "rank": 34,
+        "team": "Nigeria",
+        "net_strength": 5.15336,
+        "attack": 2.07315,
+        "defense": 3.08022
+      },
+      {
+        "rank": 35,
+        "team": "Chile",
+        "net_strength": 5.13525,
+        "attack": 2.13713,
+        "defense": 2.99812
+      },
+      {
+        "rank": 36,
+        "team": "Slovenia",
+        "net_strength": 5.07596,
+        "attack": 2.24221,
+        "defense": 2.83375
+      },
+      {
+        "rank": 37,
+        "team": "Uruguay",
+        "net_strength": 5.05009,
+        "attack": 2.23928,
+        "defense": 2.81081
+      },
+      {
+        "rank": 38,
+        "team": "Serbia",
+        "net_strength": 4.95988,
+        "attack": 2.21213,
+        "defense": 2.74775
+      },
+      {
+        "rank": 39,
+        "team": "Paraguay",
+        "net_strength": 4.95583,
+        "attack": 2.38329,
+        "defense": 2.57254
+      },
+      {
+        "rank": 40,
+        "team": "Ukraine",
+        "net_strength": 4.85622,
+        "attack": 1.97545,
+        "defense": 2.88077
+      },
+      {
+        "rank": 41,
+        "team": "Morocco",
+        "net_strength": 4.79934,
+        "attack": 2.00076,
+        "defense": 2.79858
+      },
+      {
+        "rank": 42,
+        "team": "Ghana",
+        "net_strength": 4.77362,
+        "attack": 1.86859,
+        "defense": 2.90503
+      },
+      {
+        "rank": 43,
+        "team": "Turkey",
+        "net_strength": 4.68191,
+        "attack": 1.93137,
+        "defense": 2.75054
+      },
+      {
+        "rank": 44,
+        "team": "Ecuador",
+        "net_strength": 4.68162,
+        "attack": 1.97367,
+        "defense": 2.70795
+      },
+      {
+        "rank": 45,
+        "team": "South Africa",
+        "net_strength": 4.65951,
+        "attack": 1.75391,
+        "defense": 2.9056
+      },
+      {
+        "rank": 46,
+        "team": "Cameroon",
+        "net_strength": 4.65775,
+        "attack": 1.71431,
+        "defense": 2.94345
+      },
+      {
+        "rank": 47,
+        "team": "Jamaica",
+        "net_strength": 4.52894,
+        "attack": 2.05023,
+        "defense": 2.47871
+      },
+      {
+        "rank": 48,
+        "team": "Costa Rica",
+        "net_strength": 4.52747,
+        "attack": 1.99823,
+        "defense": 2.52924
+      },
+      {
+        "rank": 49,
+        "team": "New Zealand",
+        "net_strength": 4.48398,
+        "attack": 1.63504,
+        "defense": 2.84894
+      },
+      {
+        "rank": 50,
+        "team": "El Salvador",
+        "net_strength": 4.48378,
+        "attack": 2.16373,
+        "defense": 2.32005
+      },
+      {
+        "rank": 51,
+        "team": "Ivory Coast",
+        "net_strength": 4.45163,
+        "attack": 1.91308,
+        "defense": 2.53855
+      },
+      {
+        "rank": 52,
+        "team": "Zambia",
+        "net_strength": 4.3978,
+        "attack": 1.97841,
+        "defense": 2.4194
+      },
+      {
+        "rank": 53,
+        "team": "Belarus",
+        "net_strength": 4.36322,
+        "attack": 1.52142,
+        "defense": 2.84179
+      },
+      {
+        "rank": 54,
+        "team": "Panama",
+        "net_strength": 4.35618,
+        "attack": 1.66568,
+        "defense": 2.6905
+      },
+      {
+        "rank": 55,
+        "team": "Hungary",
+        "net_strength": 4.34962,
+        "attack": 1.87474,
+        "defense": 2.47489
+      },
+      {
+        "rank": 56,
+        "team": "Algeria",
+        "net_strength": 4.33631,
+        "attack": 1.70808,
+        "defense": 2.62824
+      },
+      {
+        "rank": 57,
+        "team": "Greece",
+        "net_strength": 4.26452,
+        "attack": 1.67647,
+        "defense": 2.58805
+      },
+      {
+        "rank": 58,
+        "team": "Haiti",
+        "net_strength": 4.23957,
+        "attack": 1.96892,
+        "defense": 2.27065
+      },
+      {
+        "rank": 59,
+        "team": "Puerto Rico",
+        "net_strength": 4.15609,
+        "attack": 1.88104,
+        "defense": 2.27506
+      },
+      {
+        "rank": 60,
+        "team": "Northern Ireland",
+        "net_strength": 4.12465,
+        "attack": 1.7456,
+        "defense": 2.37905
+      },
+      {
+        "rank": 61,
+        "team": "Tanzania",
+        "net_strength": 4.06128,
+        "attack": 1.69702,
+        "defense": 2.36425
+      },
+      {
+        "rank": 62,
+        "team": "Slovakia",
+        "net_strength": 4.03579,
+        "attack": 1.76359,
+        "defense": 2.2722
+      },
+      {
+        "rank": 63,
+        "team": "Malawi",
+        "net_strength": 4.00481,
+        "attack": 1.87765,
+        "defense": 2.12715
+      },
+      {
+        "rank": 64,
+        "team": "Vietnam",
+        "net_strength": 3.90664,
+        "attack": 1.47838,
+        "defense": 2.42827
+      },
+      {
+        "rank": 65,
+        "team": "Israel",
+        "net_strength": 3.88634,
+        "attack": 1.9441,
+        "defense": 1.94224
+      },
+      {
+        "rank": 66,
+        "team": "Albania",
+        "net_strength": 3.85827,
+        "attack": 1.76825,
+        "defense": 2.09002
+      },
+      {
+        "rank": 67,
+        "team": "Taiwan",
+        "net_strength": 3.8413,
+        "attack": 1.4964,
+        "defense": 2.3449
+      },
+      {
+        "rank": 68,
+        "team": "Senegal",
+        "net_strength": 3.83531,
+        "attack": 1.37427,
+        "defense": 2.46103
+      },
+      {
+        "rank": 69,
+        "team": "Romania",
+        "net_strength": 3.82813,
+        "attack": 1.34958,
+        "defense": 2.47855
+      },
+      {
+        "rank": 70,
+        "team": "Philippines",
+        "net_strength": 3.82357,
+        "attack": 1.52048,
+        "defense": 2.30309
+      },
+      {
+        "rank": 71,
+        "team": "Bosnia and Herzegovina",
+        "net_strength": 3.75729,
+        "attack": 1.62692,
+        "defense": 2.13037
+      },
+      {
+        "rank": 72,
+        "team": "Cape Verde",
+        "net_strength": 3.7406,
+        "attack": 1.55433,
+        "defense": 2.18627
+      },
+      {
+        "rank": 73,
+        "team": "Peru",
+        "net_strength": 3.71458,
+        "attack": 1.51613,
+        "defense": 2.19845
+      },
+      {
+        "rank": 74,
+        "team": "Montenegro",
+        "net_strength": 3.71395,
+        "attack": 1.82776,
+        "defense": 1.88619
+      },
+      {
+        "rank": 75,
+        "team": "Kenya",
+        "net_strength": 3.67744,
+        "attack": 1.33735,
+        "defense": 2.3401
+      },
+      {
+        "rank": 76,
+        "team": "Mali",
+        "net_strength": 3.67441,
+        "attack": 1.62115,
+        "defense": 2.05326
+      },
+      {
+        "rank": 77,
+        "team": "Nicaragua",
+        "net_strength": 3.65261,
+        "attack": 1.51385,
+        "defense": 2.13876
+      },
+      {
+        "rank": 78,
+        "team": "Guatemala",
+        "net_strength": 3.65157,
+        "attack": 1.67118,
+        "defense": 1.98039
+      },
+      {
+        "rank": 79,
+        "team": "Ethiopia",
+        "net_strength": 3.64245,
+        "attack": 1.37826,
+        "defense": 2.26419
+      },
+      {
+        "rank": 80,
+        "team": "Thailand",
+        "net_strength": 3.5813,
+        "attack": 1.40826,
+        "defense": 2.17304
+      },
+      {
+        "rank": 81,
+        "team": "Uzbekistan",
+        "net_strength": 3.52571,
+        "attack": 1.44254,
+        "defense": 2.08316
+      },
+      {
+        "rank": 82,
+        "team": "Burkina Faso",
+        "net_strength": 3.50777,
+        "attack": 1.46631,
+        "defense": 2.04146
+      },
+      {
+        "rank": 83,
+        "team": "Croatia",
+        "net_strength": 3.4644,
+        "attack": 1.29399,
+        "defense": 2.17042
+      },
+      {
+        "rank": 84,
+        "team": "Kosovo",
+        "net_strength": 3.43564,
+        "attack": 1.484,
+        "defense": 1.95164
+      },
+      {
+        "rank": 85,
+        "team": "Benin",
+        "net_strength": 3.42151,
+        "attack": 1.71175,
+        "defense": 1.70977
+      },
+      {
+        "rank": 86,
+        "team": "Uganda",
+        "net_strength": 3.41023,
+        "attack": 1.48171,
+        "defense": 1.92852
+      },
+      {
+        "rank": 87,
+        "team": "Azerbaijan",
+        "net_strength": 3.33845,
+        "attack": 1.12177,
+        "defense": 2.21668
+      },
+      {
+        "rank": 88,
+        "team": "DR Congo",
+        "net_strength": 3.2831,
+        "attack": 1.46883,
+        "defense": 1.81426
+      },
+      {
+        "rank": 89,
+        "team": "Liberia",
+        "net_strength": 3.27252,
+        "attack": 0.97946,
+        "defense": 2.29306
+      },
+      {
+        "rank": 90,
+        "team": "Myanmar",
+        "net_strength": 3.22981,
+        "attack": 1.19929,
+        "defense": 2.03052
+      },
+      {
+        "rank": 91,
+        "team": "Latvia",
+        "net_strength": 3.22182,
+        "attack": 1.29783,
+        "defense": 1.92398
+      },
+      {
+        "rank": 92,
+        "team": "Iran",
+        "net_strength": 3.17797,
+        "attack": 1.03156,
+        "defense": 2.14641
+      },
+      {
+        "rank": 93,
+        "team": "Mozambique",
+        "net_strength": 3.14012,
+        "attack": 0.85216,
+        "defense": 2.28796
+      },
+      {
+        "rank": 94,
+        "team": "Dominican Republic",
+        "net_strength": 3.10287,
+        "attack": 1.20464,
+        "defense": 1.89823
+      },
+      {
+        "rank": 95,
+        "team": "Botswana",
+        "net_strength": 3.07792,
+        "attack": 1.20127,
+        "defense": 1.87666
+      },
+      {
+        "rank": 96,
+        "team": "Martinique",
+        "net_strength": 3.02369,
+        "attack": 1.34304,
+        "defense": 1.68064
+      },
+      {
+        "rank": 97,
+        "team": "Malta",
+        "net_strength": 2.99052,
+        "attack": 1.16064,
+        "defense": 1.82988
+      },
+      {
+        "rank": 98,
+        "team": "Angola",
+        "net_strength": 2.98851,
+        "attack": 0.79534,
+        "defense": 2.19317
+      },
+      {
+        "rank": 99,
+        "team": "Egypt",
+        "net_strength": 2.98319,
+        "attack": 1.50741,
+        "defense": 1.47578
+      },
+      {
+        "rank": 100,
+        "team": "Trinidad and Tobago",
+        "net_strength": 2.9637,
+        "attack": 1.06389,
+        "defense": 1.89981
+      },
+      {
+        "rank": 101,
+        "team": "India",
+        "net_strength": 2.87004,
+        "attack": 1.25422,
+        "defense": 1.61582
+      },
+      {
+        "rank": 102,
+        "team": "Honduras",
+        "net_strength": 2.86793,
+        "attack": 1.07044,
+        "defense": 1.79749
+      },
+      {
+        "rank": 103,
+        "team": "Lithuania",
+        "net_strength": 2.8519,
+        "attack": 0.94933,
+        "defense": 1.90258
+      },
+      {
+        "rank": 104,
+        "team": "Sierra Leone",
+        "net_strength": 2.81164,
+        "attack": 0.86043,
+        "defense": 1.95121
+      },
+      {
+        "rank": 105,
+        "team": "Equatorial Guinea",
+        "net_strength": 2.79429,
+        "attack": 1.14562,
+        "defense": 1.64867
+      },
+      {
+        "rank": 106,
+        "team": "Tunisia",
+        "net_strength": 2.75002,
+        "attack": 0.77375,
+        "defense": 1.97627
+      },
+      {
+        "rank": 107,
+        "team": "Rwanda",
+        "net_strength": 2.73657,
+        "attack": 0.65934,
+        "defense": 2.07723
+      },
+      {
+        "rank": 108,
+        "team": "Faroe Islands",
+        "net_strength": 2.72808,
+        "attack": 1.10882,
+        "defense": 1.61927
+      },
+      {
+        "rank": 109,
+        "team": "Estonia",
+        "net_strength": 2.71399,
+        "attack": 0.88566,
+        "defense": 1.82833
+      },
+      {
+        "rank": 110,
+        "team": "Guinea",
+        "net_strength": 2.71234,
+        "attack": 1.41704,
+        "defense": 1.2953
+      },
+      {
+        "rank": 111,
+        "team": "Zimbabwe",
+        "net_strength": 2.66798,
+        "attack": 1.07899,
+        "defense": 1.58899
+      },
+      {
+        "rank": 112,
+        "team": "Guyana",
+        "net_strength": 2.63811,
+        "attack": 0.70105,
+        "defense": 1.93707
+      },
+      {
+        "rank": 113,
+        "team": "Nepal",
+        "net_strength": 2.63296,
+        "attack": 0.98098,
+        "defense": 1.65198
+      },
+      {
+        "rank": 114,
+        "team": "Cuba",
+        "net_strength": 2.58506,
+        "attack": 0.83588,
+        "defense": 1.74917
+      },
+      {
+        "rank": 115,
+        "team": "Luxembourg",
+        "net_strength": 2.56139,
+        "attack": 0.98648,
+        "defense": 1.57491
+      },
+      {
+        "rank": 116,
+        "team": "Georgia",
+        "net_strength": 2.55374,
+        "attack": 0.9729,
+        "defense": 1.58084
+      },
+      {
+        "rank": 117,
+        "team": "Kazakhstan",
+        "net_strength": 2.52571,
+        "attack": 0.76642,
+        "defense": 1.75929
+      },
+      {
+        "rank": 118,
+        "team": "Gambia",
+        "net_strength": 2.51601,
+        "attack": 1.29469,
+        "defense": 1.22131
+      },
+      {
+        "rank": 119,
+        "team": "Namibia",
+        "net_strength": 2.48405,
+        "attack": 0.7526,
+        "defense": 1.73145
+      },
+      {
+        "rank": 120,
+        "team": "Jordan",
+        "net_strength": 2.46369,
+        "attack": 0.94989,
+        "defense": 1.5138
+      },
+      {
+        "rank": 121,
+        "team": "Bangladesh",
+        "net_strength": 2.46299,
+        "attack": 0.97016,
+        "defense": 1.49284
+      },
+      {
+        "rank": 122,
+        "team": "Papua New Guinea",
+        "net_strength": 2.45677,
+        "attack": 0.96681,
+        "defense": 1.48997
+      },
+      {
+        "rank": 123,
+        "team": "Togo",
+        "net_strength": 2.43247,
+        "attack": 0.6152,
+        "defense": 1.81727
+      },
+      {
+        "rank": 124,
+        "team": "Bulgaria",
+        "net_strength": 2.39084,
+        "attack": 0.79883,
+        "defense": 1.59201
+      },
+      {
+        "rank": 125,
+        "team": "Aruba",
+        "net_strength": 2.37685,
+        "attack": 1.01406,
+        "defense": 1.36279
+      },
+      {
+        "rank": 126,
+        "team": "Hong Kong",
+        "net_strength": 2.30392,
+        "attack": 0.92005,
+        "defense": 1.38386
+      },
+      {
+        "rank": 127,
+        "team": "Comoros",
+        "net_strength": 2.26249,
+        "attack": 0.85454,
+        "defense": 1.40795
+      },
+      {
+        "rank": 128,
+        "team": "North Macedonia",
+        "net_strength": 2.2522,
+        "attack": 0.86423,
+        "defense": 1.38797
+      },
+      {
+        "rank": 129,
+        "team": "Moldova",
+        "net_strength": 2.18018,
+        "attack": 0.24839,
+        "defense": 1.93179
+      },
+      {
+        "rank": 130,
+        "team": "Cyprus",
+        "net_strength": 2.1431,
+        "attack": 0.76,
+        "defense": 1.3831
+      },
+      {
+        "rank": 131,
+        "team": "Madagascar",
+        "net_strength": 2.09387,
+        "attack": 0.49117,
+        "defense": 1.6027
+      },
+      {
+        "rank": 132,
+        "team": "Saudi Arabia",
+        "net_strength": 2.07668,
+        "attack": 0.49376,
+        "defense": 1.58292
+      },
+      {
+        "rank": 133,
+        "team": "Chad",
+        "net_strength": 2.06854,
+        "attack": 0.70503,
+        "defense": 1.3635
+      },
+      {
+        "rank": 134,
+        "team": "Bolivia",
+        "net_strength": 2.05266,
+        "attack": 0.5997,
+        "defense": 1.45296
+      },
+      {
+        "rank": 135,
+        "team": "Bermuda",
+        "net_strength": 2.0369,
+        "attack": 0.96004,
+        "defense": 1.07686
+      },
+      {
+        "rank": 136,
+        "team": "Suriname",
+        "net_strength": 2.02345,
+        "attack": 0.73615,
+        "defense": 1.28729
+      },
+      {
+        "rank": 137,
+        "team": "Pakistan",
+        "net_strength": 1.90155,
+        "attack": 0.62618,
+        "defense": 1.27537
+      },
+      {
+        "rank": 138,
+        "team": "Burundi",
+        "net_strength": 1.81731,
+        "attack": 0.57415,
+        "defense": 1.24316
+      },
+      {
+        "rank": 139,
+        "team": "Mauritania",
+        "net_strength": 1.77303,
+        "attack": 0.67384,
+        "defense": 1.09918
+      },
+      {
+        "rank": 140,
+        "team": "Armenia",
+        "net_strength": 1.74773,
+        "attack": 0.6981,
+        "defense": 1.04963
+      },
+      {
+        "rank": 141,
+        "team": "Guinea-Bissau",
+        "net_strength": 1.68412,
+        "attack": 0.58003,
+        "defense": 1.10409
+      },
+      {
+        "rank": 142,
+        "team": "Grenada",
+        "net_strength": 1.63771,
+        "attack": 0.72344,
+        "defense": 0.91427
+      },
+      {
+        "rank": 143,
+        "team": "Andorra",
+        "net_strength": 1.61967,
+        "attack": 0.48975,
+        "defense": 1.12992
+      },
+      {
+        "rank": 144,
+        "team": "Belize",
+        "net_strength": 1.54432,
+        "attack": 0.48026,
+        "defense": 1.06406
+      },
+      {
+        "rank": 145,
+        "team": "Lebanon",
+        "net_strength": 1.53438,
+        "attack": 0.58091,
+        "defense": 0.95347
+      },
+      {
+        "rank": 146,
+        "team": "Cambodia",
+        "net_strength": 1.52449,
+        "attack": 0.64099,
+        "defense": 0.8835
+      },
+      {
+        "rank": 147,
+        "team": "Curaçao",
+        "net_strength": 1.48699,
+        "attack": 0.78088,
+        "defense": 0.7061
+      },
+      {
+        "rank": 148,
+        "team": "South Sudan",
+        "net_strength": 1.43388,
+        "attack": 0.34241,
+        "defense": 1.09147
+      },
+      {
+        "rank": 149,
+        "team": "Eswatini",
+        "net_strength": 1.42262,
+        "attack": 0.26326,
+        "defense": 1.15936
+      },
+      {
+        "rank": 150,
+        "team": "Fiji",
+        "net_strength": 1.38931,
+        "attack": 0.40101,
+        "defense": 0.9883
+      },
+      {
+        "rank": 151,
+        "team": "Palestine",
+        "net_strength": 1.3459,
+        "attack": 0.20239,
+        "defense": 1.14351
+      },
+      {
+        "rank": 152,
+        "team": "Indonesia",
+        "net_strength": 1.31356,
+        "attack": 0.25192,
+        "defense": 1.06164
+      },
+      {
+        "rank": 153,
+        "team": "Vanuatu",
+        "net_strength": 1.27115,
+        "attack": 0.2455,
+        "defense": 1.02565
+      },
+      {
+        "rank": 154,
+        "team": "Saint Kitts and Nevis",
+        "net_strength": 1.25714,
+        "attack": 0.49058,
+        "defense": 0.76655
+      },
+      {
+        "rank": 155,
+        "team": "Malaysia",
+        "net_strength": 1.22058,
+        "attack": 0.21557,
+        "defense": 1.00501
+      },
+      {
+        "rank": 156,
+        "team": "Lesotho",
+        "net_strength": 1.19445,
+        "attack": -0.06983,
+        "defense": 1.26428
+      },
+      {
+        "rank": 157,
+        "team": "Barbados",
+        "net_strength": 1.18894,
+        "attack": 0.59386,
+        "defense": 0.59507
+      },
+      {
+        "rank": 158,
+        "team": "Kyrgyzstan",
+        "net_strength": 1.14492,
+        "attack": 0.31131,
+        "defense": 0.83361
+      },
+      {
+        "rank": 159,
+        "team": "Saint Lucia",
+        "net_strength": 1.12684,
+        "attack": 0.10422,
+        "defense": 1.02263
+      },
+      {
+        "rank": 160,
+        "team": "United States Virgin Islands",
+        "net_strength": 1.09799,
+        "attack": 0.21848,
+        "defense": 0.87951
+      },
+      {
+        "rank": 161,
+        "team": "Bhutan",
+        "net_strength": 1.07414,
+        "attack": 0.52291,
+        "defense": 0.55124
+      },
+      {
+        "rank": 162,
+        "team": "Congo",
+        "net_strength": 1.0324,
+        "attack": 0.9986,
+        "defense": 0.03381
+      },
+      {
+        "rank": 163,
+        "team": "Solomon Islands",
+        "net_strength": 1.01066,
+        "attack": 0.36266,
+        "defense": 0.648
+      },
+      {
+        "rank": 164,
+        "team": "Guam",
+        "net_strength": 0.99869,
+        "attack": -0.12454,
+        "defense": 1.12323
+      },
+      {
+        "rank": 165,
+        "team": "Samoa",
+        "net_strength": 0.94446,
+        "attack": 0.21939,
+        "defense": 0.72506
+      },
+      {
+        "rank": 166,
+        "team": "Singapore",
+        "net_strength": 0.94273,
+        "attack": 0.3067,
+        "defense": 0.63604
+      },
+      {
+        "rank": 167,
+        "team": "Syria",
+        "net_strength": 0.87236,
+        "attack": 0.14842,
+        "defense": 0.72394
+      },
+      {
+        "rank": 168,
+        "team": "Iraq",
+        "net_strength": 0.80817,
+        "attack": 0.25881,
+        "defense": 0.54936
+      },
+      {
+        "rank": 169,
+        "team": "Liechtenstein",
+        "net_strength": 0.79503,
+        "attack": 0.41316,
+        "defense": 0.38186
+      },
+      {
+        "rank": 170,
+        "team": "Niger",
+        "net_strength": 0.77293,
+        "attack": -0.37916,
+        "defense": 1.15209
+      },
+      {
+        "rank": 171,
+        "team": "American Samoa",
+        "net_strength": 0.7665,
+        "attack": -0.03772,
+        "defense": 0.80422
+      },
+      {
+        "rank": 172,
+        "team": "Anguilla",
+        "net_strength": 0.58018,
+        "attack": -0.04695,
+        "defense": 0.62713
+      },
+      {
+        "rank": 173,
+        "team": "Northern Mariana Islands",
+        "net_strength": 0.51876,
+        "attack": 0.38023,
+        "defense": 0.13854
+      },
+      {
+        "rank": 174,
+        "team": "Mauritius",
+        "net_strength": 0.50515,
+        "attack": -0.39914,
+        "defense": 0.90429
+      },
+      {
+        "rank": 175,
+        "team": "Gabon",
+        "net_strength": 0.45627,
+        "attack": -0.01267,
+        "defense": 0.46894
+      },
+      {
+        "rank": 176,
+        "team": "Central African Republic",
+        "net_strength": 0.41903,
+        "attack": -0.4603,
+        "defense": 0.87933
+      },
+      {
+        "rank": 177,
+        "team": "Saint Vincent and the Grenadines",
+        "net_strength": 0.41074,
+        "attack": -0.31465,
+        "defense": 0.72538
+      },
+      {
+        "rank": 178,
+        "team": "New Caledonia",
+        "net_strength": 0.28863,
+        "attack": -0.1046,
+        "defense": 0.39322
+      },
+      {
+        "rank": 179,
+        "team": "Bonaire",
+        "net_strength": 0.18128,
+        "attack": -0.29209,
+        "defense": 0.47337
+      },
+      {
+        "rank": 180,
+        "team": "United Arab Emirates",
+        "net_strength": 0.16548,
+        "attack": -0.40711,
+        "defense": 0.57259
+      },
+      {
+        "rank": 181,
+        "team": "Afghanistan",
+        "net_strength": 0,
+        "attack": 0,
+        "defense": 0
+      },
+      {
+        "rank": 182,
+        "team": "Timor-Leste",
+        "net_strength": -0.01433,
+        "attack": -0.81317,
+        "defense": 0.79884
+      },
+      {
+        "rank": 183,
+        "team": "Mongolia",
+        "net_strength": -0.02359,
+        "attack": -0.02427,
+        "defense": 0.00068
+      },
+      {
+        "rank": 184,
+        "team": "Antigua and Barbuda",
+        "net_strength": -0.03466,
+        "attack": -1.05069,
+        "defense": 1.01603
+      },
+      {
+        "rank": 185,
+        "team": "Guadeloupe",
+        "net_strength": -0.13702,
+        "attack": -0.2563,
+        "defense": 0.11928
+      },
+      {
+        "rank": 186,
+        "team": "Tahiti",
+        "net_strength": -0.23334,
+        "attack": -0.81789,
+        "defense": 0.58455
+      },
+      {
+        "rank": 187,
+        "team": "Laos",
+        "net_strength": -0.25815,
+        "attack": -0.49477,
+        "defense": 0.23662
+      },
+      {
+        "rank": 188,
+        "team": "Gibraltar",
+        "net_strength": -0.35425,
+        "attack": -0.77019,
+        "defense": 0.41595
+      },
+      {
+        "rank": 189,
+        "team": "Cayman Islands",
+        "net_strength": -0.44139,
+        "attack": -0.67174,
+        "defense": 0.23036
+      },
+      {
+        "rank": 190,
+        "team": "Turkmenistan",
+        "net_strength": -0.53361,
+        "attack": -0.55605,
+        "defense": 0.02244
+      },
+      {
+        "rank": 191,
+        "team": "Tonga",
+        "net_strength": -0.57004,
+        "attack": -0.824,
+        "defense": 0.25397
+      },
+      {
+        "rank": 192,
+        "team": "Djibouti",
+        "net_strength": -0.74311,
+        "attack": -0.87018,
+        "defense": 0.12707
+      },
+      {
+        "rank": 193,
+        "team": "Cook Islands",
+        "net_strength": -0.92103,
+        "attack": -0.86766,
+        "defense": -0.05337
+      },
+      {
+        "rank": 194,
+        "team": "Bahrain",
+        "net_strength": -1.09707,
+        "attack": -1.11127,
+        "defense": 0.01419
+      },
+      {
+        "rank": 195,
+        "team": "Tajikistan",
+        "net_strength": -1.12222,
+        "attack": -1.70099,
+        "defense": 0.57876
+      },
+      {
+        "rank": 196,
+        "team": "Dominica",
+        "net_strength": -1.16509,
+        "attack": -1.0336,
+        "defense": -0.13149
+      },
+      {
+        "rank": 197,
+        "team": "Turks and Caicos Islands",
+        "net_strength": -1.17408,
+        "attack": -1.05944,
+        "defense": -0.11463
+      },
+      {
+        "rank": 198,
+        "team": "Sri Lanka",
+        "net_strength": -1.70219,
+        "attack": -1.74646,
+        "defense": 0.04427
+      },
+      {
+        "rank": 199,
+        "team": "Seychelles",
+        "net_strength": -1.96395,
+        "attack": -1.76645,
+        "defense": -0.19749
+      },
+      {
+        "rank": 200,
+        "team": "Maldives",
+        "net_strength": -2.34237,
+        "attack": -2.03213,
+        "defense": -0.31025
+      },
+      {
+        "rank": 201,
+        "team": "Sudan",
+        "net_strength": -3.57804,
+        "attack": -2.67466,
+        "defense": -0.90338
+      },
+      {
+        "rank": 202,
+        "team": "British Virgin Islands",
+        "net_strength": -3.7399,
+        "attack": -3.06638,
+        "defense": -0.67352
+      },
+      {
+        "rank": 203,
+        "team": "Gozo",
+        "net_strength": -10.23937,
+        "attack": -11.03934,
+        "defense": 0.79996
+      }
+    ]
+  },
+  "uefa_rankings": {
+    "England": 1,
+    "Sweden": 2,
+    "Netherlands": 3,
+    "Norway": 4,
+    "Italy": 5,
+    "Austria": 6,
+    "Iceland": 7,
+    "Republic of Ireland": 8,
+    "Switzerland": 9,
+    "Poland": 10,
+    "Scotland": 11,
+    "Wales": 12,
+    "Serbia": 13,
+    "Ukraine": 14,
+    "Portugal": 15,
+    "Slovenia": 16,
+    "Belgium": 17,
+    "Czech Republic": 18,
+    "Finland": 19,
+    "Northern Ireland": 20,
+    "Turkey": 21,
+    "Slovakia": 22,
+    "Israel": 23,
+    "Albania": 24,
+    "Romania": 25,
+    "Greece": 26,
+    "Belarus": 27,
+    "Hungary": 28,
+    "Croatia": 29,
+    "Kosovo": 30,
+    "Lithuania": 31,
+    "Kazakhstan": 32
+  },
+  "precomputed_odds": {
+    "generated_utc": "2026-11-29T21:45:23Z",
+    "iterations": 10000,
+    "as_of_label": "Live Sync · 2026-11-29 (22/32 Qualified)",
+    "playoff_3slots": [
+      {
+        "team": "Venezuela",
+        "prob": 1
+      },
+      {
+        "team": "Ghana",
+        "prob": 1
+      },
+      {
+        "team": "South Africa",
+        "prob": 1
+      },
+      {
+        "team": "Ecuador",
+        "prob": 1
+      },
+      {
+        "team": "Uzbekistan",
+        "prob": 1
+      },
+      {
+        "team": "Chinese Taipei",
+        "prob": 1
+      },
+      {
+        "team": "Papua New Guinea",
+        "prob": 1
+      },
+      {
+        "team": "Panama",
+        "prob": 0.5276
+      },
+      {
+        "team": "Costa Rica",
+        "prob": 0.5162
+      },
+      {
+        "team": "El Salvador",
+        "prob": 0.4838
+      },
+      {
+        "team": "Haiti",
+        "prob": 0.4724
+      },
+      {
+        "team": "Portugal",
+        "prob": 0.2764
+      },
+      {
+        "team": "Finland",
+        "prob": 0.1998
+      },
+      {
+        "team": "Poland",
+        "prob": 0.1471
+      },
+      {
+        "team": "Switzerland",
+        "prob": 0.1164
+      },
+      {
+        "team": "Republic of Ireland",
+        "prob": 0.1056
+      },
+      {
+        "team": "Wales",
+        "prob": 0.0638
+      },
+      {
+        "team": "Scotland",
+        "prob": 0.0595
+      },
+      {
+        "team": "Slovenia",
+        "prob": 0.0288
+      },
+      {
+        "team": "Ukraine",
+        "prob": 0.0026
+      }
+    ],
+    "qual_32slots": [
+      {
+        "team": "Spain",
+        "prob": 1
+      },
+      {
+        "team": "United States",
+        "prob": 1
+      },
+      {
+        "team": "Germany",
+        "prob": 1
+      },
+      {
+        "team": "France",
+        "prob": 1
+      },
+      {
+        "team": "Japan",
+        "prob": 1
+      },
+      {
+        "team": "Brazil",
+        "prob": 1
+      },
+      {
+        "team": "Canada",
+        "prob": 1
+      },
+      {
+        "team": "Denmark",
+        "prob": 1
+      },
+      {
+        "team": "Australia",
+        "prob": 1
+      },
+      {
+        "team": "Colombia",
+        "prob": 1
+      },
+      {
+        "team": "Mexico",
+        "prob": 1
+      },
+      {
+        "team": "North Korea",
+        "prob": 1
+      },
+      {
+        "team": "Argentina",
+        "prob": 1
+      },
+      {
+        "team": "China PR",
+        "prob": 1
+      },
+      {
+        "team": "Algeria",
+        "prob": 1
+      },
+      {
+        "team": "Cameroon",
+        "prob": 1
+      },
+      {
+        "team": "Jamaica",
+        "prob": 1
+      },
+      {
+        "team": "Malawi",
+        "prob": 1
+      },
+      {
+        "team": "Morocco",
+        "prob": 1
+      },
+      {
+        "team": "New Zealand",
+        "prob": 1
+      },
+      {
+        "team": "Philippines",
+        "prob": 1
+      },
+      {
+        "team": "South Korea",
+        "prob": 1
+      },
+      {
+        "team": "England",
+        "prob": 0.9936
+      },
+      {
+        "team": "Netherlands",
+        "prob": 0.9634
+      },
+      {
+        "team": "Norway",
+        "prob": 0.8737
+      },
+      {
+        "team": "Sweden",
+        "prob": 0.8653
+      },
+      {
+        "team": "Italy",
+        "prob": 0.8002
+      },
+      {
+        "team": "Venezuela",
+        "prob": 0.7516
+      },
+      {
+        "team": "Iceland",
+        "prob": 0.6406
+      },
+      {
+        "team": "Republic of Ireland",
+        "prob": 0.5853
+      },
+      {
+        "team": "Ghana",
+        "prob": 0.5448
+      },
+      {
+        "team": "Switzerland",
+        "prob": 0.5039
+      },
+      {
+        "team": "Austria",
+        "prob": 0.4704
+      },
+      {
+        "team": "Poland",
+        "prob": 0.3691
+      },
+      {
+        "team": "Portugal",
+        "prob": 0.3043
+      },
+      {
+        "team": "South Africa",
+        "prob": 0.2221
+      },
+      {
+        "team": "Costa Rica",
+        "prob": 0.1666
+      },
+      {
+        "team": "Panama",
+        "prob": 0.164
+      },
+      {
+        "team": "Finland",
+        "prob": 0.157
+      },
+      {
+        "team": "El Salvador",
+        "prob": 0.1434
+      },
+      {
+        "team": "Scotland",
+        "prob": 0.1224
+      },
+      {
+        "team": "Haiti",
+        "prob": 0.1154
+      },
+      {
+        "team": "Wales",
+        "prob": 0.109
+      },
+      {
+        "team": "Ecuador",
+        "prob": 0.0728
+      },
+      {
+        "team": "Slovenia",
+        "prob": 0.0278
+      },
+      {
+        "team": "Uzbekistan",
+        "prob": 0.0251
+      },
+      {
+        "team": "Ukraine",
+        "prob": 0.0047
+      },
+      {
+        "team": "Chinese Taipei",
+        "prob": 0.0034
+      },
+      {
+        "team": "Papua New Guinea",
+        "prob": 0.0001
+      }
+    ],
+    "champions": [
+      {
+        "team": "Spain",
+        "win_prob": 0.3035
+      },
+      {
+        "team": "United States",
+        "win_prob": 0.1948
+      },
+      {
+        "team": "Germany",
+        "win_prob": 0.1233
+      },
+      {
+        "team": "England",
+        "win_prob": 0.1177
+      },
+      {
+        "team": "France",
+        "win_prob": 0.0598
+      },
+      {
+        "team": "Japan",
+        "win_prob": 0.0415
+      },
+      {
+        "team": "Sweden",
+        "win_prob": 0.0358
+      },
+      {
+        "team": "Brazil",
+        "win_prob": 0.0302
+      },
+      {
+        "team": "Netherlands",
+        "win_prob": 0.0228
+      },
+      {
+        "team": "Canada",
+        "win_prob": 0.0184
+      },
+      {
+        "team": "Italy",
+        "win_prob": 0.0166
+      },
+      {
+        "team": "Denmark",
+        "win_prob": 0.0159
+      },
+      {
+        "team": "Norway",
+        "win_prob": 0.0123
+      },
+      {
+        "team": "Australia",
+        "win_prob": 0.0037
+      },
+      {
+        "team": "Iceland",
+        "win_prob": 0.001
+      },
+      {
+        "team": "Republic of Ireland",
+        "win_prob": 0.0007
+      },
+      {
+        "team": "Colombia",
+        "win_prob": 0.0006
+      },
+      {
+        "team": "Mexico",
+        "win_prob": 0.0005
+      },
+      {
+        "team": "North Korea",
+        "win_prob": 0.0002
+      },
+      {
+        "team": "Scotland",
+        "win_prob": 0.0002
+      },
+      {
+        "team": "Argentina",
+        "win_prob": 0.0001
+      },
+      {
+        "team": "China PR",
+        "win_prob": 0.0001
+      },
+      {
+        "team": "Switzerland",
+        "win_prob": 0.0001
+      },
+      {
+        "team": "Poland",
+        "win_prob": 0.0001
+      },
+      {
+        "team": "Finland",
+        "win_prob": 0.0001
+      }
+    ],
+    "conditioned_table": [
+      {
+        "team": "Spain",
+        "confed": "UEFA",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 99.48,
+        "qfPct": 82.6,
+        "sfPct": 61.17,
+        "finPct": 43.33,
+        "champPct": 30.35
+      },
+      {
+        "team": "United States",
+        "confed": "CONCACAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 98.41,
+        "qfPct": 75.91,
+        "sfPct": 51.75,
+        "finPct": 32.64,
+        "champPct": 19.48
+      },
+      {
+        "team": "Germany",
+        "confed": "UEFA",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 97.61,
+        "qfPct": 70.72,
+        "sfPct": 42.73,
+        "finPct": 23.81,
+        "champPct": 12.33
+      },
+      {
+        "team": "England",
+        "confed": "UEFA",
+        "qualPct": 99.36,
+        "playoffPct": 0,
+        "r16Pct": 96.92,
+        "qfPct": 68.95,
+        "sfPct": 41.87,
+        "finPct": 23.24,
+        "champPct": 11.77
+      },
+      {
+        "team": "France",
+        "confed": "UEFA",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 95.2,
+        "qfPct": 58.63,
+        "sfPct": 30.43,
+        "finPct": 14.05,
+        "champPct": 5.98
+      },
+      {
+        "team": "Japan",
+        "confed": "AFC",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 93.14,
+        "qfPct": 54.61,
+        "sfPct": 26.33,
+        "finPct": 11.23,
+        "champPct": 4.15
+      },
+      {
+        "team": "Sweden",
+        "confed": "UEFA",
+        "qualPct": 86.53,
+        "playoffPct": 0,
+        "r16Pct": 80.53,
+        "qfPct": 46.72,
+        "sfPct": 21.29,
+        "finPct": 9.66,
+        "champPct": 3.58
+      },
+      {
+        "team": "Brazil",
+        "confed": "CONMEBOL",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 92.84,
+        "qfPct": 50.49,
+        "sfPct": 21.52,
+        "finPct": 8.43,
+        "champPct": 3.02
+      },
+      {
+        "team": "Netherlands",
+        "confed": "UEFA",
+        "qualPct": 96.34,
+        "playoffPct": 0,
+        "r16Pct": 85.65,
+        "qfPct": 42.78,
+        "sfPct": 18.75,
+        "finPct": 7.25,
+        "champPct": 2.28
+      },
+      {
+        "team": "Canada",
+        "confed": "CONCACAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 84.96,
+        "qfPct": 40.58,
+        "sfPct": 16.9,
+        "finPct": 6.25,
+        "champPct": 1.84
+      },
+      {
+        "team": "Italy",
+        "confed": "UEFA",
+        "qualPct": 80.02,
+        "playoffPct": 0,
+        "r16Pct": 66.55,
+        "qfPct": 29.92,
+        "sfPct": 12.36,
+        "finPct": 4.85,
+        "champPct": 1.66
+      },
+      {
+        "team": "Denmark",
+        "confed": "UEFA",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 87.02,
+        "qfPct": 39.98,
+        "sfPct": 16.49,
+        "finPct": 5.6,
+        "champPct": 1.59
+      },
+      {
+        "team": "Norway",
+        "confed": "UEFA",
+        "qualPct": 87.37,
+        "playoffPct": 0,
+        "r16Pct": 72.45,
+        "qfPct": 31.59,
+        "sfPct": 12.45,
+        "finPct": 4.43,
+        "champPct": 1.23
+      },
+      {
+        "team": "Australia",
+        "confed": "AFC",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 71.95,
+        "qfPct": 23.22,
+        "sfPct": 6.91,
+        "finPct": 1.77,
+        "champPct": 0.37
+      },
+      {
+        "team": "Iceland",
+        "confed": "UEFA",
+        "qualPct": 64.06,
+        "playoffPct": 0,
+        "r16Pct": 42.42,
+        "qfPct": 12.28,
+        "sfPct": 3.47,
+        "finPct": 0.74,
+        "champPct": 0.1
+      },
+      {
+        "team": "Republic of Ireland",
+        "confed": "UEFA",
+        "qualPct": 58.53,
+        "playoffPct": 10.56,
+        "r16Pct": 37.42,
+        "qfPct": 9.83,
+        "sfPct": 2.44,
+        "finPct": 0.43,
+        "champPct": 0.07
+      },
+      {
+        "team": "Colombia",
+        "confed": "CONMEBOL",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 54.64,
+        "qfPct": 14.27,
+        "sfPct": 3.6,
+        "finPct": 0.7,
+        "champPct": 0.06
+      },
+      {
+        "team": "Mexico",
+        "confed": "CONCACAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 44.61,
+        "qfPct": 11.28,
+        "sfPct": 2.72,
+        "finPct": 0.4,
+        "champPct": 0.05
+      },
+      {
+        "team": "North Korea",
+        "confed": "AFC",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 30.62,
+        "qfPct": 7.25,
+        "sfPct": 1.56,
+        "finPct": 0.29,
+        "champPct": 0.02
+      },
+      {
+        "team": "Scotland",
+        "confed": "UEFA",
+        "qualPct": 12.24,
+        "playoffPct": 5.95,
+        "r16Pct": 5.27,
+        "qfPct": 1.38,
+        "sfPct": 0.24,
+        "finPct": 0.07,
+        "champPct": 0.02
+      },
+      {
+        "team": "Argentina",
+        "confed": "CONMEBOL",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 27.23,
+        "qfPct": 6.15,
+        "sfPct": 1.31,
+        "finPct": 0.22,
+        "champPct": 0.01
+      },
+      {
+        "team": "China PR",
+        "confed": "AFC",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 17.4,
+        "qfPct": 2.61,
+        "sfPct": 0.56,
+        "finPct": 0.08,
+        "champPct": 0.01
+      },
+      {
+        "team": "Switzerland",
+        "confed": "UEFA",
+        "qualPct": 50.39,
+        "playoffPct": 11.64,
+        "r16Pct": 15.23,
+        "qfPct": 2.77,
+        "sfPct": 0.49,
+        "finPct": 0.09,
+        "champPct": 0.01
+      },
+      {
+        "team": "Poland",
+        "confed": "UEFA",
+        "qualPct": 36.91,
+        "playoffPct": 14.71,
+        "r16Pct": 12.43,
+        "qfPct": 2.49,
+        "sfPct": 0.42,
+        "finPct": 0.07,
+        "champPct": 0.01
+      },
+      {
+        "team": "Finland",
+        "confed": "UEFA",
+        "qualPct": 15.7,
+        "playoffPct": 19.98,
+        "r16Pct": 5.35,
+        "qfPct": 1.13,
+        "sfPct": 0.24,
+        "finPct": 0.05,
+        "champPct": 0.01
+      },
+      {
+        "team": "Algeria",
+        "confed": "CAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 2.13,
+        "qfPct": 0.12,
+        "sfPct": 0.01,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Cameroon",
+        "confed": "CAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 5.67,
+        "qfPct": 0.42,
+        "sfPct": 0.02,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Jamaica",
+        "confed": "CONCACAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 2.47,
+        "qfPct": 0.14,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Malawi",
+        "confed": "CAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 0.29,
+        "qfPct": 0.01,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Morocco",
+        "confed": "CAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 7.19,
+        "qfPct": 0.71,
+        "sfPct": 0.08,
+        "finPct": 0.03,
+        "champPct": 0
+      },
+      {
+        "team": "New Zealand",
+        "confed": "OFC",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 3.71,
+        "qfPct": 0.34,
+        "sfPct": 0.03,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Philippines",
+        "confed": "AFC",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 0.48,
+        "qfPct": 0.01,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "South Korea",
+        "confed": "AFC",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 15.65,
+        "qfPct": 2.21,
+        "sfPct": 0.28,
+        "finPct": 0.04,
+        "champPct": 0
+      },
+      {
+        "team": "Venezuela",
+        "confed": "CONMEBOL",
+        "qualPct": 75.16,
+        "playoffPct": 100,
+        "r16Pct": 14.95,
+        "qfPct": 2.43,
+        "sfPct": 0.41,
+        "finPct": 0.06,
+        "champPct": 0
+      },
+      {
+        "team": "Ghana",
+        "confed": "CAF",
+        "qualPct": 54.48,
+        "playoffPct": 100,
+        "r16Pct": 3.79,
+        "qfPct": 0.31,
+        "sfPct": 0.06,
+        "finPct": 0.01,
+        "champPct": 0
+      },
+      {
+        "team": "Austria",
+        "confed": "UEFA",
+        "qualPct": 47.04,
+        "playoffPct": 0,
+        "r16Pct": 13.12,
+        "qfPct": 2.75,
+        "sfPct": 0.54,
+        "finPct": 0.09,
+        "champPct": 0
+      },
+      {
+        "team": "Portugal",
+        "confed": "UEFA",
+        "qualPct": 30.43,
+        "playoffPct": 27.64,
+        "r16Pct": 9.56,
+        "qfPct": 1.87,
+        "sfPct": 0.42,
+        "finPct": 0.08,
+        "champPct": 0
+      },
+      {
+        "team": "South Africa",
+        "confed": "CAF",
+        "qualPct": 22.21,
+        "playoffPct": 100,
+        "r16Pct": 1.07,
+        "qfPct": 0.05,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Costa Rica",
+        "confed": "CONCACAF",
+        "qualPct": 16.66,
+        "playoffPct": 51.62,
+        "r16Pct": 0.5,
+        "qfPct": 0.01,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Panama",
+        "confed": "CONCACAF",
+        "qualPct": 16.4,
+        "playoffPct": 52.76,
+        "r16Pct": 0.37,
+        "qfPct": 0.01,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "El Salvador",
+        "confed": "CONCACAF",
+        "qualPct": 14.34,
+        "playoffPct": 48.38,
+        "r16Pct": 0.33,
+        "qfPct": 0.01,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Haiti",
+        "confed": "CONCACAF",
+        "qualPct": 11.54,
+        "playoffPct": 47.24,
+        "r16Pct": 0.1,
+        "qfPct": 0.01,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Wales",
+        "confed": "UEFA",
+        "qualPct": 10.9,
+        "playoffPct": 6.38,
+        "r16Pct": 2.55,
+        "qfPct": 0.4,
+        "sfPct": 0.14,
+        "finPct": 0.01,
+        "champPct": 0
+      },
+      {
+        "team": "Ecuador",
+        "confed": "CONMEBOL",
+        "qualPct": 7.28,
+        "playoffPct": 100,
+        "r16Pct": 0.23,
+        "qfPct": 0,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Slovenia",
+        "confed": "UEFA",
+        "qualPct": 2.78,
+        "playoffPct": 2.88,
+        "r16Pct": 0.4,
+        "qfPct": 0.04,
+        "sfPct": 0.01,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Uzbekistan",
+        "confed": "AFC",
+        "qualPct": 2.51,
+        "playoffPct": 100,
+        "r16Pct": 0.03,
+        "qfPct": 0,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Ukraine",
+        "confed": "UEFA",
+        "qualPct": 0.47,
+        "playoffPct": 0.26,
+        "r16Pct": 0.07,
+        "qfPct": 0.01,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Chinese Taipei",
+        "confed": "AFC",
+        "qualPct": 0.34,
+        "playoffPct": 100,
+        "r16Pct": 0.01,
+        "qfPct": 0,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Papua New Guinea",
+        "confed": "OFC",
+        "qualPct": 0.01,
+        "playoffPct": 100,
+        "r16Pct": 0,
+        "qfPct": 0,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      }
+    ]
+  },
+  "config": {
+    "schema_version": 2,
+    "tournament_title": "2027 Women's World Cup Simulator",
+    "as_of_label": "Live Sync · 2026-11-29 (22/32 Qualified)",
+    "last_results_sync_utc": "2026-11-29T21:43:48Z",
+    "results_source": "FIFA API v3",
+    "host_team": "Brazil",
+    "fallback_lambda": 1.25,
+    "fallback_wwr": 1300,
+    "aliases": {
+      "China PR": "China",
+      "South Korea": "Korea Republic",
+      "North Korea": "Korea DPR",
+      "Taiwan": "Chinese Taipei",
+      "Czechia": "Czech Republic",
+      "Cabo Verde": "Cape Verde",
+      "Côte d'Ivoire": "Ivory Coast",
+      "Ireland": "Republic of Ireland",
+      "Türkiye": "Turkey",
+      "Chinese Taipei": "Taiwan"
+    },
+    "uefa_rankings": {
+      "England": 1,
+      "Sweden": 2,
+      "Netherlands": 3,
+      "Norway": 4,
+      "Italy": 5,
+      "Austria": 6,
+      "Iceland": 7,
+      "Republic of Ireland": 8,
+      "Switzerland": 9,
+      "Poland": 10,
+      "Scotland": 11,
+      "Wales": 12,
+      "Serbia": 13,
+      "Ukraine": 14,
+      "Portugal": 15,
+      "Slovenia": 16,
+      "Belgium": 17,
+      "Czech Republic": 18,
+      "Finland": 19,
+      "Northern Ireland": 20,
+      "Turkey": 21,
+      "Slovakia": 22,
+      "Israel": 23,
+      "Albania": 24,
+      "Romania": 25,
+      "Greece": 26,
+      "Belarus": 27,
+      "Hungary": 28,
+      "Croatia": 29,
+      "Kosovo": 30,
+      "Lithuania": 31,
+      "Kazakhstan": 32
+    },
+    "confed_teams": {
+      "AFC": [
+        "Japan",
+        "Australia",
+        "China PR",
+        "China",
+        "South Korea",
+        "Korea Republic",
+        "North Korea",
+        "Korea DPR",
+        "Philippines",
+        "Taiwan",
+        "Chinese Taipei",
+        "Uzbekistan"
+      ],
+      "CAF": [
+        "Morocco",
+        "Algeria",
+        "Senegal",
+        "Kenya",
+        "South Africa",
+        "Ivory Coast",
+        "Burkina Faso",
+        "Tanzania",
+        "Nigeria",
+        "Zambia",
+        "Egypt",
+        "Malawi",
+        "Ghana",
+        "Cameroon",
+        "Mali",
+        "Cape Verde"
+      ],
+      "CONCACAF": [
+        "United States",
+        "El Salvador",
+        "Jamaica",
+        "Costa Rica",
+        "Canada",
+        "Panama",
+        "Mexico",
+        "Haiti"
+      ],
+      "CONMEBOL": [
+        "Brazil",
+        "Colombia",
+        "Argentina",
+        "Ecuador",
+        "Venezuela"
+      ],
+      "OFC": [
+        "New Zealand",
+        "Papua New Guinea"
+      ],
+      "UEFA_EXTRA": [
+        "Denmark",
+        "France",
+        "Germany",
+        "Spain",
+        "Turkey",
+        "Türkiye",
+        "Czechia"
+      ]
+    },
+    "direct_qualifiers": {
+      "host": [
+        "Brazil"
+      ],
+      "afc": [
+        "Japan",
+        "Australia",
+        "China PR",
+        "South Korea",
+        "North Korea",
+        "Philippines"
+      ],
+      "ofc": [
+        "New Zealand"
+      ],
+      "conmebol": [
+        "Colombia",
+        "Argentina"
+      ],
+      "uefa_direct": [
+        "Denmark",
+        "France",
+        "Germany",
+        "Spain"
+      ]
+    },
+    "caf": {
+      "label": "CAF 2026 WAFCON",
+      "window": "July-August 2026",
+      "status": "completed",
+      "host": "Morocco",
+      "note": "Settled at 2026 WAFCON (Morocco): Algeria, Morocco, Cameroon, and Malawi qualified directly; Ghana and South Africa advanced to the Inter-Confederation Play-offs.",
+      "direct": [
+        "Algeria",
+        "Morocco",
+        "Cameroon",
+        "Malawi"
+      ],
+      "playoff": [
+        "Ghana",
+        "South Africa"
+      ],
+      "groups": {
+        "A": [
+          "Morocco",
+          "Algeria",
+          "Senegal",
+          "Kenya"
+        ],
+        "B": [
+          "South Africa",
+          "Ivory Coast",
+          "Burkina Faso",
+          "Tanzania"
+        ],
+        "C": [
+          "Nigeria",
+          "Zambia",
+          "Egypt",
+          "Malawi"
+        ],
+        "D": [
+          "Ghana",
+          "Cameroon",
+          "Mali",
+          "Cape Verde"
+        ]
+      }
+    },
+    "uefa": {
+      "label": "UEFA Play-offs",
+      "window": "October-December 2026",
+      "status": "in_progress",
+      "r1_completed": true,
+      "two_legged": true,
+      "note": "Round 1 completed (16 ties settled). Round 2 two-legged finals run Dec 1 & Dec 5, 2026; top 7 winners by UEFA ranking qualify directly, 8th enters Inter-Confed Play-offs.",
+      "direct": null,
+      "clinched_direct": [],
+      "playoff": null,
+      "eliminated": [
+        "Lithuania",
+        "Romania",
+        "Greece",
+        "Croatia",
+        "Kazakhstan",
+        "Kosovo",
+        "Hungary",
+        "Belarus",
+        "Albania",
+        "Turkey",
+        "Slovakia",
+        "Israel",
+        "Belgium",
+        "Czech Republic",
+        "Northern Ireland",
+        "Serbia"
+      ],
+      "r1_path1": [
+        {
+          "t1": "Lithuania",
+          "t2": "Sweden",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Lithuania",
+            "away": "Sweden",
+            "g1": 0,
+            "g2": 5,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Sweden",
+            "away": "Lithuania",
+            "g1": 10,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            0
+          ],
+          "legs2": [
+            5,
+            10
+          ],
+          "g1": 0,
+          "g2": 15,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Sweden",
+          "loser": "Lithuania"
+        },
+        {
+          "t1": "Romania",
+          "t2": "Norway",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Romania",
+            "away": "Norway",
+            "g1": 0,
+            "g2": 2,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Norway",
+            "away": "Romania",
+            "g1": 6,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            0
+          ],
+          "legs2": [
+            2,
+            6
+          ],
+          "g1": 0,
+          "g2": 8,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Norway",
+          "loser": "Romania"
+        },
+        {
+          "t1": "Greece",
+          "t2": "England",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Greece",
+            "away": "England",
+            "g1": 1,
+            "g2": 3,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "England",
+            "away": "Greece",
+            "g1": 5,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            1,
+            0
+          ],
+          "legs2": [
+            3,
+            5
+          ],
+          "g1": 1,
+          "g2": 8,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "England",
+          "loser": "Greece"
+        },
+        {
+          "t1": "Croatia",
+          "t2": "Iceland",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Croatia",
+            "away": "Iceland",
+            "g1": 0,
+            "g2": 4,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Iceland",
+            "away": "Croatia",
+            "g1": 5,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            0
+          ],
+          "legs2": [
+            4,
+            5
+          ],
+          "g1": 0,
+          "g2": 9,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Iceland",
+          "loser": "Croatia"
+        },
+        {
+          "t1": "Kazakhstan",
+          "t2": "Republic of Ireland",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Kazakhstan",
+            "away": "Republic of Ireland",
+            "g1": 0,
+            "g2": 8,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Republic of Ireland",
+            "away": "Kazakhstan",
+            "g1": 4,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            0
+          ],
+          "legs2": [
+            8,
+            4
+          ],
+          "g1": 0,
+          "g2": 12,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Republic of Ireland",
+          "loser": "Kazakhstan"
+        },
+        {
+          "t1": "Kosovo",
+          "t2": "Austria",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Kosovo",
+            "away": "Austria",
+            "g1": 1,
+            "g2": 2,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Austria",
+            "away": "Kosovo",
+            "g1": 4,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            1,
+            0
+          ],
+          "legs2": [
+            2,
+            4
+          ],
+          "g1": 1,
+          "g2": 6,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Austria",
+          "loser": "Kosovo"
+        },
+        {
+          "t1": "Hungary",
+          "t2": "Netherlands",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Hungary",
+            "away": "Netherlands",
+            "g1": 0,
+            "g2": 8,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Netherlands",
+            "away": "Hungary",
+            "g1": 3,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            0
+          ],
+          "legs2": [
+            8,
+            3
+          ],
+          "g1": 0,
+          "g2": 11,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Netherlands",
+          "loser": "Hungary"
+        },
+        {
+          "t1": "Belarus",
+          "t2": "Italy",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Belarus",
+            "away": "Italy",
+            "g1": 0,
+            "g2": 2,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Italy",
+            "away": "Belarus",
+            "g1": 1,
+            "g2": 1,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            1
+          ],
+          "legs2": [
+            2,
+            1
+          ],
+          "g1": 1,
+          "g2": 3,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Italy",
+          "loser": "Belarus"
+        }
+      ],
+      "r1_path2": [
+        {
+          "t1": "Albania",
+          "t2": "Wales",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Albania",
+            "away": "Wales",
+            "g1": 0,
+            "g2": 1,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Wales",
+            "away": "Albania",
+            "g1": 3,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            0
+          ],
+          "legs2": [
+            1,
+            3
+          ],
+          "g1": 0,
+          "g2": 4,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Wales",
+          "loser": "Albania"
+        },
+        {
+          "t1": "Turkey",
+          "t2": "Slovenia",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Turkey",
+            "away": "Slovenia",
+            "g1": 3,
+            "g2": 3,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Slovenia",
+            "away": "Turkey",
+            "g1": 2,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            3,
+            0
+          ],
+          "legs2": [
+            3,
+            2
+          ],
+          "g1": 3,
+          "g2": 5,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Slovenia",
+          "loser": "Turkey"
+        },
+        {
+          "t1": "Slovakia",
+          "t2": "Ukraine",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Slovakia",
+            "away": "Ukraine",
+            "g1": 1,
+            "g2": 3,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Ukraine",
+            "away": "Slovakia",
+            "g1": 1,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            1,
+            0
+          ],
+          "legs2": [
+            3,
+            1
+          ],
+          "g1": 1,
+          "g2": 4,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Ukraine",
+          "loser": "Slovakia"
+        },
+        {
+          "t1": "Israel",
+          "t2": "Switzerland",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Israel",
+            "away": "Switzerland",
+            "g1": 3,
+            "g2": 7,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Switzerland",
+            "away": "Israel",
+            "g1": 2,
+            "g2": 0,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            3,
+            0
+          ],
+          "legs2": [
+            7,
+            2
+          ],
+          "g1": 3,
+          "g2": 9,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Switzerland",
+          "loser": "Israel"
+        },
+        {
+          "t1": "Belgium",
+          "t2": "Poland",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Belgium",
+            "away": "Poland",
+            "g1": 1,
+            "g2": 0,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Poland",
+            "away": "Belgium",
+            "g1": 3,
+            "g2": 2,
+            "pen1": 4,
+            "pen2": 3,
+            "status": "completed"
+          },
+          "legs1": [
+            1,
+            2
+          ],
+          "legs2": [
+            0,
+            3
+          ],
+          "g1": 3,
+          "g2": 3,
+          "pens": true,
+          "pen1": 3,
+          "pen2": 4,
+          "winner": "Poland",
+          "loser": "Belgium"
+        },
+        {
+          "t1": "Czech Republic",
+          "t2": "Scotland",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Czech Republic",
+            "away": "Scotland",
+            "g1": 0,
+            "g2": 2,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Scotland",
+            "away": "Czech Republic",
+            "g1": 3,
+            "g2": 2,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            2
+          ],
+          "legs2": [
+            2,
+            3
+          ],
+          "g1": 2,
+          "g2": 5,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Scotland",
+          "loser": "Czech Republic"
+        },
+        {
+          "t1": "Northern Ireland",
+          "t2": "Portugal",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Northern Ireland",
+            "away": "Portugal",
+            "g1": 0,
+            "g2": 4,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Portugal",
+            "away": "Northern Ireland",
+            "g1": 3,
+            "g2": 1,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            0,
+            1
+          ],
+          "legs2": [
+            4,
+            3
+          ],
+          "g1": 1,
+          "g2": 7,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Portugal",
+          "loser": "Northern Ireland"
+        },
+        {
+          "t1": "Finland",
+          "t2": "Serbia",
+          "status": "completed",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-10-09",
+            "home": "Finland",
+            "away": "Serbia",
+            "g1": 3,
+            "g2": 1,
+            "status": "completed"
+          },
+          "leg2": {
+            "date": "2026-10-13",
+            "home": "Serbia",
+            "away": "Finland",
+            "g1": 1,
+            "g2": 3,
+            "pen1": null,
+            "pen2": null,
+            "status": "completed"
+          },
+          "legs1": [
+            3,
+            3
+          ],
+          "legs2": [
+            1,
+            1
+          ],
+          "g1": 6,
+          "g2": 2,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Finland",
+          "loser": "Serbia"
+        }
+      ],
+      "r2_pairings": [
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "r2": [
+        {
+          "t1": "Ukraine",
+          "t2": "England",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Ukraine",
+            "away": "England",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "England",
+            "away": "Ukraine",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        },
+        {
+          "t1": "Finland",
+          "t2": "Italy",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Finland",
+            "away": "Italy",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "Italy",
+            "away": "Finland",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        },
+        {
+          "t1": "Portugal",
+          "t2": "Iceland",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Portugal",
+            "away": "Iceland",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "Iceland",
+            "away": "Portugal",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        },
+        {
+          "t1": "Wales",
+          "t2": "Norway",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Wales",
+            "away": "Norway",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "Norway",
+            "away": "Wales",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        },
+        {
+          "t1": "Switzerland",
+          "t2": "Austria",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Switzerland",
+            "away": "Austria",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "Austria",
+            "away": "Switzerland",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        },
+        {
+          "t1": "Scotland",
+          "t2": "Sweden",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Scotland",
+            "away": "Sweden",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "Sweden",
+            "away": "Scotland",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        },
+        {
+          "t1": "Poland",
+          "t2": "Republic of Ireland",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Poland",
+            "away": "Republic of Ireland",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "Republic of Ireland",
+            "away": "Poland",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        },
+        {
+          "t1": "Slovenia",
+          "t2": "Netherlands",
+          "status": "upcoming",
+          "two_legged": true,
+          "leg1": {
+            "date": "2026-12-01",
+            "home": "Slovenia",
+            "away": "Netherlands",
+            "g1": null,
+            "g2": null,
+            "status": "upcoming"
+          },
+          "leg2": {
+            "date": "2026-12-05",
+            "home": "Netherlands",
+            "away": "Slovenia",
+            "g1": null,
+            "g2": null,
+            "pen1": null,
+            "pen2": null,
+            "status": "upcoming"
+          },
+          "legs1": null,
+          "legs2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "loser": null
+        }
+      ]
+    },
+    "concacaf": {
+      "label": "CONCACAF W Championship",
+      "window": "November-December 2026",
+      "status": "in_progress",
+      "host": "United States",
+      "note": "Quarter-Finals completed (United States, Canada, Mexico, Jamaica qualified for 2027 WWC). Semi-Finals, Play-Ins & Final conclude Dec 1–5, 2026.",
+      "direct": [
+        "United States",
+        "Canada",
+        "Mexico",
+        "Jamaica"
+      ],
+      "playoff": [],
+      "eliminated": [],
+      "final_winner": null,
+      "qf": [
+        {
+          "id_match": "400021980",
+          "match_number": 58,
+          "date": "2026-11-27",
+          "t1": "United States",
+          "t2": "El Salvador",
+          "g1": 8,
+          "g2": 0,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "United States",
+          "status": "completed",
+          "placeholder_a": "USA",
+          "placeholder_b": "1F"
+        },
+        {
+          "id_match": "400021981",
+          "match_number": 59,
+          "date": "2026-11-28",
+          "t1": "Canada",
+          "t2": "Panama",
+          "g1": 4,
+          "g2": 0,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Canada",
+          "status": "completed",
+          "placeholder_a": "CAN",
+          "placeholder_b": "1E"
+        },
+        {
+          "id_match": "400021982",
+          "match_number": 60,
+          "date": "2026-11-28",
+          "t1": "Mexico",
+          "t2": "Haiti",
+          "g1": 4,
+          "g2": 2,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Mexico",
+          "status": "completed",
+          "placeholder_a": "1A",
+          "placeholder_b": "1D"
+        },
+        {
+          "id_match": "400021983",
+          "match_number": 57,
+          "date": "2026-11-27",
+          "t1": "Jamaica",
+          "t2": "Costa Rica",
+          "g1": 3,
+          "g2": 0,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": "Jamaica",
+          "status": "completed",
+          "placeholder_a": "1B",
+          "placeholder_b": "1C"
+        }
+      ],
+      "sf_pairings": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pi_pairings": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "sf": [
+        {
+          "id_match": "400021979",
+          "match_number": 62,
+          "date": "2026-12-01",
+          "t1": "United States",
+          "t2": "Jamaica",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "WQF1",
+          "placeholder_b": "WQF4"
+        },
+        {
+          "id_match": "400021978",
+          "match_number": 61,
+          "date": "2026-12-01",
+          "t1": "Canada",
+          "t2": "Mexico",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "WQF2",
+          "placeholder_b": "WQF3"
+        }
+      ],
+      "pi": [
+        {
+          "id_match": "400021974",
+          "match_number": 63,
+          "date": "2026-12-02",
+          "t1": "El Salvador",
+          "t2": "Costa Rica",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "LQF1",
+          "placeholder_b": "LQF4"
+        },
+        {
+          "id_match": "400021975",
+          "match_number": 64,
+          "date": "2026-12-02",
+          "t1": "Panama",
+          "t2": "Haiti",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "LQF2",
+          "placeholder_b": "LQF3"
+        }
+      ],
+      "third_place": {
+        "id_match": "400021977",
+        "match_number": 65,
+        "date": "2026-12-05",
+        "t1": null,
+        "t2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "status": "upcoming",
+        "placeholder_a": "LSF1",
+        "placeholder_b": "LSF2"
+      },
+      "final": {
+        "id_match": "400021976",
+        "match_number": 66,
+        "date": "2026-12-05",
+        "t1": null,
+        "t2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "status": "upcoming",
+        "placeholder_a": "WSF1",
+        "placeholder_b": "WSF2"
+      }
+    },
+    "inter_confed": {
+      "label": "Inter-Confederation Play-offs",
+      "window": "Nov-Dec 2026 & Feb 2027",
+      "status": "in_progress",
+      "prelim_status": "in_progress",
+      "host": "Morocco",
+      "afc": [
+        "Chinese Taipei",
+        "Uzbekistan"
+      ],
+      "conmebol": [
+        "Ecuador",
+        "Venezuela"
+      ],
+      "conmebol_prelim": "Ecuador",
+      "conmebol_bye": "Venezuela",
+      "ofc": "Papua New Guinea",
+      "prelim_teams": [
+        "Chinese Taipei",
+        "Uzbekistan",
+        "Ghana",
+        "South Africa",
+        "Papua New Guinea",
+        "Ecuador"
+      ],
+      "prelim_schedule": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "prelim_matches": [
+        {
+          "match_number": 1,
+          "matchday": 1,
+          "date": "2026-11-28",
+          "t1": "Chinese Taipei",
+          "t2": "South Africa",
+          "g1": 0,
+          "g2": 1,
+          "status": "completed"
+        },
+        {
+          "match_number": 2,
+          "matchday": 1,
+          "date": "2026-11-28",
+          "t1": "Uzbekistan",
+          "t2": "Papua New Guinea",
+          "g1": 3,
+          "g2": 0,
+          "status": "completed"
+        },
+        {
+          "match_number": 3,
+          "matchday": 1,
+          "date": "2026-11-28",
+          "t1": "Ghana",
+          "t2": "Ecuador",
+          "g1": 2,
+          "g2": 1,
+          "status": "completed"
+        },
+        {
+          "match_number": 4,
+          "matchday": 2,
+          "date": "2026-12-01",
+          "t1": "Papua New Guinea",
+          "t2": "Chinese Taipei",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        {
+          "match_number": 5,
+          "matchday": 2,
+          "date": "2026-12-01",
+          "t1": "Uzbekistan",
+          "t2": "Ghana",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        {
+          "match_number": 6,
+          "matchday": 2,
+          "date": "2026-12-01",
+          "t1": "South Africa",
+          "t2": "Ecuador",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        {
+          "match_number": 7,
+          "matchday": 3,
+          "date": "2026-12-05",
+          "t1": "South Africa",
+          "t2": "Uzbekistan",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        {
+          "match_number": 8,
+          "matchday": 3,
+          "date": "2026-12-05",
+          "t1": "Chinese Taipei",
+          "t2": "Ecuador",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        {
+          "match_number": 9,
+          "matchday": 3,
+          "date": "2026-12-05",
+          "t1": "Papua New Guinea",
+          "t2": "Ghana",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        }
+      ],
+      "prelim_standings": [
+        {
+          "team": "Uzbekistan",
+          "played": 1,
+          "pts": 3,
+          "gd": 3,
+          "gs": 3,
+          "ga": 0,
+          "logs": [
+            "Uzbekistan 3 - 0 Papua New Guinea [FINAL]"
+          ]
+        },
+        {
+          "team": "Ghana",
+          "played": 1,
+          "pts": 3,
+          "gd": 1,
+          "gs": 2,
+          "ga": 1,
+          "logs": [
+            "Ghana 2 - 1 Ecuador [FINAL]"
+          ]
+        },
+        {
+          "team": "South Africa",
+          "played": 1,
+          "pts": 3,
+          "gd": 1,
+          "gs": 1,
+          "ga": 0,
+          "logs": [
+            "Chinese Taipei 0 - 1 South Africa [FINAL]"
+          ]
+        },
+        {
+          "team": "Ecuador",
+          "played": 1,
+          "pts": 0,
+          "gd": -1,
+          "gs": 1,
+          "ga": 2,
+          "logs": [
+            "Ghana 2 - 1 Ecuador [FINAL]"
+          ]
+        },
+        {
+          "team": "Chinese Taipei",
+          "played": 1,
+          "pts": 0,
+          "gd": -1,
+          "gs": 0,
+          "ga": 1,
+          "logs": [
+            "Chinese Taipei 0 - 1 South Africa [FINAL]"
+          ]
+        },
+        {
+          "team": "Papua New Guinea",
+          "played": 1,
+          "pts": 0,
+          "gd": -3,
+          "gs": 0,
+          "ga": 3,
+          "logs": [
+            "Uzbekistan 3 - 0 Papua New Guinea [FINAL]"
+          ]
+        }
+      ],
+      "prelim_advancers": null,
+      "final_matches": null,
+      "qualifiers": null,
+      "eliminated": []
+    },
+    "draw_rules": {
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "host_group": "A",
+      "uefa_max_per_group": 2,
+      "non_uefa_max_per_group": 1,
+      "max_retries": 200
+    },
+    "wwc_final": {
+      "status": "upcoming",
+      "pots": null,
+      "groups": null,
+      "knockout_order": [
+        [
+          "A1",
+          "B2"
+        ],
+        [
+          "C1",
+          "D2"
+        ],
+        [
+          "E1",
+          "F2"
+        ],
+        [
+          "G1",
+          "H2"
+        ],
+        [
+          "B1",
+          "A2"
+        ],
+        [
+          "D1",
+          "C2"
+        ],
+        [
+          "F1",
+          "E2"
+        ],
+        [
+          "H1",
+          "G2"
+        ]
+      ]
+    }
+  }
+}
