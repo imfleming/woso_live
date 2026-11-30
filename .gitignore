@@ -18,6 +18,7 @@ wsl2_sofascore_coverage_audit.*
 wyscout_endpoint_tests/
 
 data/wyscout_cache/
+data/wwc_cache/
 wyscout_client.R
 wyscout_analytics.R
 wyscout_crosswalk.R

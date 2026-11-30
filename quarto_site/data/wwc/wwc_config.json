@@ -1,7 +1,9 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "tournament_title": "2027 Women's World Cup Simulator",
-  "as_of_label": "Post-WAFCON 2026 Cycle",
+  "as_of_label": "Live Sync · 2026-11-30 (22/32 Qualified)",
+  "last_results_sync_utc": "2026-11-30T07:11:49Z",
+  "results_source": "FIFA API v3",
   "host_team": "Brazil",
   "fallback_lambda": 1.25,
   "fallback_wwr": 1300,
@@ -13,22 +15,133 @@
     "Czechia": "Czech Republic",
     "Cabo Verde": "Cape Verde",
     "Côte d'Ivoire": "Ivory Coast",
-    "Ireland": "Republic of Ireland"
+    "Ireland": "Republic of Ireland",
+    "Türkiye": "Turkey",
+    "Chinese Taipei": "Taiwan"
+  },
+  "uefa_rankings": {
+    "England": 1,
+    "Sweden": 2,
+    "Netherlands": 3,
+    "Norway": 4,
+    "Italy": 5,
+    "Austria": 6,
+    "Iceland": 7,
+    "Republic of Ireland": 8,
+    "Switzerland": 9,
+    "Poland": 10,
+    "Scotland": 11,
+    "Wales": 12,
+    "Serbia": 13,
+    "Ukraine": 14,
+    "Portugal": 15,
+    "Slovenia": 16,
+    "Belgium": 17,
+    "Czech Republic": 18,
+    "Finland": 19,
+    "Northern Ireland": 20,
+    "Turkey": 21,
+    "Slovakia": 22,
+    "Israel": 23,
+    "Albania": 24,
+    "Romania": 25,
+    "Greece": 26,
+    "Belarus": 27,
+    "Hungary": 28,
+    "Croatia": 29,
+    "Kosovo": 30,
+    "Lithuania": 31,
+    "Kazakhstan": 32
   },
   "confed_teams": {
-    "AFC": ["Japan", "Australia", "China PR", "China", "South Korea", "Korea Republic", "North Korea", "Korea DPR", "Philippines", "Taiwan", "Chinese Taipei", "Uzbekistan"],
-    "CAF": ["Morocco", "Algeria", "Senegal", "Kenya", "South Africa", "Ivory Coast", "Burkina Faso", "Tanzania", "Nigeria", "Zambia", "Egypt", "Malawi", "Ghana", "Cameroon", "Mali", "Cape Verde"],
-    "CONCACAF": ["United States", "El Salvador", "Jamaica", "Costa Rica", "Canada", "Panama", "Mexico", "Haiti"],
-    "CONMEBOL": ["Brazil", "Colombia", "Argentina", "Ecuador", "Venezuela"],
-    "OFC": ["New Zealand", "Papua New Guinea"],
-    "UEFA_EXTRA": ["Denmark", "France", "Germany", "Spain"]
+    "AFC": [
+      "Japan",
+      "Australia",
+      "China PR",
+      "China",
+      "South Korea",
+      "Korea Republic",
+      "North Korea",
+      "Korea DPR",
+      "Philippines",
+      "Taiwan",
+      "Chinese Taipei",
+      "Uzbekistan"
+    ],
+    "CAF": [
+      "Morocco",
+      "Algeria",
+      "Senegal",
+      "Kenya",
+      "South Africa",
+      "Ivory Coast",
+      "Burkina Faso",
+      "Tanzania",
+      "Nigeria",
+      "Zambia",
+      "Egypt",
+      "Malawi",
+      "Ghana",
+      "Cameroon",
+      "Mali",
+      "Cape Verde"
+    ],
+    "CONCACAF": [
+      "United States",
+      "El Salvador",
+      "Jamaica",
+      "Costa Rica",
+      "Canada",
+      "Panama",
+      "Mexico",
+      "Haiti"
+    ],
+    "CONMEBOL": [
+      "Brazil",
+      "Colombia",
+      "Argentina",
+      "Ecuador",
+      "Venezuela"
+    ],
+    "OFC": [
+      "New Zealand",
+      "Papua New Guinea"
+    ],
+    "UEFA_EXTRA": [
+      "Denmark",
+      "France",
+      "Germany",
+      "Spain",
+      "Turkey",
+      "Türkiye",
+      "Czechia"
+    ]
   },
   "direct_qualifiers": {
-    "host": ["Brazil"],
-    "afc": ["Japan", "Australia", "China PR", "South Korea", "North Korea", "Philippines"],
-    "ofc": ["New Zealand"],
-    "conmebol": ["Colombia", "Argentina"],
-    "uefa_direct": ["Denmark", "France", "Germany", "Spain"]
+    "host": [
+      "Brazil"
+    ],
+    "afc": [
+      "Japan",
+      "Australia",
+      "China PR",
+      "South Korea",
+      "North Korea",
+      "Philippines"
+    ],
+    "ofc": [
+      "New Zealand"
+    ],
+    "conmebol": [
+      "Colombia",
+      "Argentina"
+    ],
+    "uefa_direct": [
+      "Denmark",
+      "France",
+      "Germany",
+      "Spain"
+    ]
   },
   "caf": {
     "label": "CAF 2026 WAFCON",
@@ -36,89 +149,1441 @@
     "status": "completed",
     "host": "Morocco",
     "note": "Settled at 2026 WAFCON (Morocco): Algeria, Morocco, Cameroon, and Malawi qualified directly; Ghana and South Africa advanced to the Inter-Confederation Play-offs.",
-    "direct": ["Algeria", "Morocco", "Cameroon", "Malawi"],
-    "playoff": ["Ghana", "South Africa"],
+    "direct": [
+      "Algeria",
+      "Morocco",
+      "Cameroon",
+      "Malawi"
+    ],
+    "playoff": [
+      "Ghana",
+      "South Africa"
+    ],
     "groups": {
-      "A": ["Morocco", "Algeria", "Senegal", "Kenya"],
-      "B": ["South Africa", "Ivory Coast", "Burkina Faso", "Tanzania"],
-      "C": ["Nigeria", "Zambia", "Egypt", "Malawi"],
-      "D": ["Ghana", "Cameroon", "Mali", "Cape Verde"]
+      "A": [
+        "Morocco",
+        "Algeria",
+        "Senegal",
+        "Kenya"
+      ],
+      "B": [
+        "South Africa",
+        "Ivory Coast",
+        "Burkina Faso",
+        "Tanzania"
+      ],
+      "C": [
+        "Nigeria",
+        "Zambia",
+        "Egypt",
+        "Malawi"
+      ],
+      "D": [
+        "Ghana",
+        "Cameroon",
+        "Mali",
+        "Cape Verde"
+      ]
     }
   },
   "uefa": {
     "label": "UEFA Play-offs",
     "window": "October-December 2026",
-    "status": "upcoming",
+    "status": "in_progress",
+    "r1_completed": true,
     "two_legged": true,
-    "note": "To update when UEFA ties conclude, set winner/scores inside ties or set direct (7 teams) & playoff (1 team) with status = completed.",
+    "note": "Round 1 completed (16 ties settled). Round 2 two-legged finals run Dec 1 & Dec 5, 2026; top 7 winners by UEFA ranking qualify directly, 8th enters Inter-Confed Play-offs.",
     "direct": null,
+    "clinched_direct": [],
     "playoff": null,
+    "eliminated": [
+      "Lithuania",
+      "Romania",
+      "Greece",
+      "Croatia",
+      "Kazakhstan",
+      "Kosovo",
+      "Hungary",
+      "Belarus",
+      "Albania",
+      "Turkey",
+      "Slovakia",
+      "Israel",
+      "Belgium",
+      "Czech Republic",
+      "Northern Ireland",
+      "Serbia"
+    ],
     "r1_path1": [
-      ["Lithuania", "Sweden"],
-      ["Romania", "Norway"],
-      ["Greece", "England"],
-      ["Croatia", "Iceland"],
-      ["Kazakhstan", "Republic of Ireland"],
-      ["Kosovo", "Austria"],
-      ["Hungary", "Netherlands"],
-      ["Belarus", "Italy"]
+      {
+        "t1": "Lithuania",
+        "t2": "Sweden",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Lithuania",
+          "away": "Sweden",
+          "g1": 0,
+          "g2": 5,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Sweden",
+          "away": "Lithuania",
+          "g1": 10,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          0
+        ],
+        "legs2": [
+          5,
+          10
+        ],
+        "g1": 0,
+        "g2": 15,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Sweden",
+        "loser": "Lithuania"
+      },
+      {
+        "t1": "Romania",
+        "t2": "Norway",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Romania",
+          "away": "Norway",
+          "g1": 0,
+          "g2": 2,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Norway",
+          "away": "Romania",
+          "g1": 6,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          0
+        ],
+        "legs2": [
+          2,
+          6
+        ],
+        "g1": 0,
+        "g2": 8,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Norway",
+        "loser": "Romania"
+      },
+      {
+        "t1": "Greece",
+        "t2": "England",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Greece",
+          "away": "England",
+          "g1": 1,
+          "g2": 3,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "England",
+          "away": "Greece",
+          "g1": 5,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          1,
+          0
+        ],
+        "legs2": [
+          3,
+          5
+        ],
+        "g1": 1,
+        "g2": 8,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "England",
+        "loser": "Greece"
+      },
+      {
+        "t1": "Croatia",
+        "t2": "Iceland",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Croatia",
+          "away": "Iceland",
+          "g1": 0,
+          "g2": 4,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Iceland",
+          "away": "Croatia",
+          "g1": 5,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          0
+        ],
+        "legs2": [
+          4,
+          5
+        ],
+        "g1": 0,
+        "g2": 9,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Iceland",
+        "loser": "Croatia"
+      },
+      {
+        "t1": "Kazakhstan",
+        "t2": "Republic of Ireland",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Kazakhstan",
+          "away": "Republic of Ireland",
+          "g1": 0,
+          "g2": 8,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Republic of Ireland",
+          "away": "Kazakhstan",
+          "g1": 4,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          0
+        ],
+        "legs2": [
+          8,
+          4
+        ],
+        "g1": 0,
+        "g2": 12,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Republic of Ireland",
+        "loser": "Kazakhstan"
+      },
+      {
+        "t1": "Kosovo",
+        "t2": "Austria",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Kosovo",
+          "away": "Austria",
+          "g1": 1,
+          "g2": 2,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Austria",
+          "away": "Kosovo",
+          "g1": 4,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          1,
+          0
+        ],
+        "legs2": [
+          2,
+          4
+        ],
+        "g1": 1,
+        "g2": 6,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Austria",
+        "loser": "Kosovo"
+      },
+      {
+        "t1": "Hungary",
+        "t2": "Netherlands",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Hungary",
+          "away": "Netherlands",
+          "g1": 0,
+          "g2": 8,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Netherlands",
+          "away": "Hungary",
+          "g1": 3,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          0
+        ],
+        "legs2": [
+          8,
+          3
+        ],
+        "g1": 0,
+        "g2": 11,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Netherlands",
+        "loser": "Hungary"
+      },
+      {
+        "t1": "Belarus",
+        "t2": "Italy",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Belarus",
+          "away": "Italy",
+          "g1": 0,
+          "g2": 2,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Italy",
+          "away": "Belarus",
+          "g1": 1,
+          "g2": 1,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          1
+        ],
+        "legs2": [
+          2,
+          1
+        ],
+        "g1": 1,
+        "g2": 3,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Italy",
+        "loser": "Belarus"
+      }
     ],
     "r1_path2": [
-      ["Albania", "Wales"],
-      ["Turkey", "Slovenia"],
-      ["Slovakia", "Ukraine"],
-      ["Israel", "Switzerland"],
-      ["Belgium", "Poland"],
-      ["Czech Republic", "Scotland"],
-      ["Northern Ireland", "Portugal"],
-      ["Finland", "Serbia"]
+      {
+        "t1": "Albania",
+        "t2": "Wales",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Albania",
+          "away": "Wales",
+          "g1": 0,
+          "g2": 1,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Wales",
+          "away": "Albania",
+          "g1": 3,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          0
+        ],
+        "legs2": [
+          1,
+          3
+        ],
+        "g1": 0,
+        "g2": 4,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Wales",
+        "loser": "Albania"
+      },
+      {
+        "t1": "Turkey",
+        "t2": "Slovenia",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Turkey",
+          "away": "Slovenia",
+          "g1": 3,
+          "g2": 3,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Slovenia",
+          "away": "Turkey",
+          "g1": 2,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          3,
+          0
+        ],
+        "legs2": [
+          3,
+          2
+        ],
+        "g1": 3,
+        "g2": 5,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Slovenia",
+        "loser": "Turkey"
+      },
+      {
+        "t1": "Slovakia",
+        "t2": "Ukraine",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Slovakia",
+          "away": "Ukraine",
+          "g1": 1,
+          "g2": 3,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Ukraine",
+          "away": "Slovakia",
+          "g1": 1,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          1,
+          0
+        ],
+        "legs2": [
+          3,
+          1
+        ],
+        "g1": 1,
+        "g2": 4,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Ukraine",
+        "loser": "Slovakia"
+      },
+      {
+        "t1": "Israel",
+        "t2": "Switzerland",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Israel",
+          "away": "Switzerland",
+          "g1": 3,
+          "g2": 7,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Switzerland",
+          "away": "Israel",
+          "g1": 2,
+          "g2": 0,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          3,
+          0
+        ],
+        "legs2": [
+          7,
+          2
+        ],
+        "g1": 3,
+        "g2": 9,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Switzerland",
+        "loser": "Israel"
+      },
+      {
+        "t1": "Belgium",
+        "t2": "Poland",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Belgium",
+          "away": "Poland",
+          "g1": 1,
+          "g2": 0,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Poland",
+          "away": "Belgium",
+          "g1": 3,
+          "g2": 2,
+          "pen1": 4,
+          "pen2": 3,
+          "status": "completed"
+        },
+        "legs1": [
+          1,
+          2
+        ],
+        "legs2": [
+          0,
+          3
+        ],
+        "g1": 3,
+        "g2": 3,
+        "pens": true,
+        "pen1": 3,
+        "pen2": 4,
+        "winner": "Poland",
+        "loser": "Belgium"
+      },
+      {
+        "t1": "Czech Republic",
+        "t2": "Scotland",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Czech Republic",
+          "away": "Scotland",
+          "g1": 0,
+          "g2": 2,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Scotland",
+          "away": "Czech Republic",
+          "g1": 3,
+          "g2": 2,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          2
+        ],
+        "legs2": [
+          2,
+          3
+        ],
+        "g1": 2,
+        "g2": 5,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Scotland",
+        "loser": "Czech Republic"
+      },
+      {
+        "t1": "Northern Ireland",
+        "t2": "Portugal",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Northern Ireland",
+          "away": "Portugal",
+          "g1": 0,
+          "g2": 4,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Portugal",
+          "away": "Northern Ireland",
+          "g1": 3,
+          "g2": 1,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          0,
+          1
+        ],
+        "legs2": [
+          4,
+          3
+        ],
+        "g1": 1,
+        "g2": 7,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Portugal",
+        "loser": "Northern Ireland"
+      },
+      {
+        "t1": "Finland",
+        "t2": "Serbia",
+        "status": "completed",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-10-09",
+          "home": "Finland",
+          "away": "Serbia",
+          "g1": 3,
+          "g2": 1,
+          "status": "completed"
+        },
+        "leg2": {
+          "date": "2026-10-13",
+          "home": "Serbia",
+          "away": "Finland",
+          "g1": 1,
+          "g2": 3,
+          "pen1": null,
+          "pen2": null,
+          "status": "completed"
+        },
+        "legs1": [
+          3,
+          3
+        ],
+        "legs2": [
+          1,
+          1
+        ],
+        "g1": 6,
+        "g2": 2,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Finland",
+        "loser": "Serbia"
+      }
     ],
     "r2_pairings": [
-      [2, 2],
-      [7, 7],
-      [6, 3],
-      [0, 1],
-      [3, 5],
-      [5, 0],
-      [4, 4],
-      [1, 6]
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "r2": [
+      {
+        "t1": "Ukraine",
+        "t2": "England",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Ukraine",
+          "away": "England",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "England",
+          "away": "Ukraine",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      },
+      {
+        "t1": "Finland",
+        "t2": "Italy",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Finland",
+          "away": "Italy",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "Italy",
+          "away": "Finland",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      },
+      {
+        "t1": "Portugal",
+        "t2": "Iceland",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Portugal",
+          "away": "Iceland",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "Iceland",
+          "away": "Portugal",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      },
+      {
+        "t1": "Wales",
+        "t2": "Norway",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Wales",
+          "away": "Norway",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "Norway",
+          "away": "Wales",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      },
+      {
+        "t1": "Switzerland",
+        "t2": "Austria",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Switzerland",
+          "away": "Austria",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "Austria",
+          "away": "Switzerland",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      },
+      {
+        "t1": "Scotland",
+        "t2": "Sweden",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Scotland",
+          "away": "Sweden",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "Sweden",
+          "away": "Scotland",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      },
+      {
+        "t1": "Poland",
+        "t2": "Republic of Ireland",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Poland",
+          "away": "Republic of Ireland",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "Republic of Ireland",
+          "away": "Poland",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      },
+      {
+        "t1": "Slovenia",
+        "t2": "Netherlands",
+        "status": "upcoming",
+        "two_legged": true,
+        "leg1": {
+          "date": "2026-12-01",
+          "home": "Slovenia",
+          "away": "Netherlands",
+          "g1": null,
+          "g2": null,
+          "status": "upcoming"
+        },
+        "leg2": {
+          "date": "2026-12-05",
+          "home": "Netherlands",
+          "away": "Slovenia",
+          "g1": null,
+          "g2": null,
+          "pen1": null,
+          "pen2": null,
+          "status": "upcoming"
+        },
+        "legs1": null,
+        "legs2": null,
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "loser": null
+      }
     ]
   },
   "concacaf": {
     "label": "CONCACAF W Championship",
     "window": "November-December 2026",
-    "status": "upcoming",
+    "status": "in_progress",
     "host": "United States",
-    "note": "United States receives home-field advantage when active.",
-    "direct": null,
-    "playoff": null,
+    "note": "Quarter-Finals completed (United States, Canada, Mexico, Jamaica qualified for 2027 WWC). Semi-Finals, Play-Ins & Final conclude Dec 1–5, 2026.",
+    "direct": [
+      "United States",
+      "Canada",
+      "Mexico",
+      "Jamaica"
+    ],
+    "playoff": [],
+    "eliminated": [],
     "final_winner": null,
     "qf": [
-      ["United States", "El Salvador"],
-      ["Canada", "Panama"],
-      ["Mexico", "Haiti"],
-      ["Jamaica", "Costa Rica"]
+      {
+        "id_match": "400021980",
+        "match_number": 58,
+        "date": "2026-11-27",
+        "t1": "United States",
+        "t2": "El Salvador",
+        "g1": 8,
+        "g2": 0,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "United States",
+        "status": "completed",
+        "placeholder_a": "USA",
+        "placeholder_b": "1F"
+      },
+      {
+        "id_match": "400021981",
+        "match_number": 59,
+        "date": "2026-11-28",
+        "t1": "Canada",
+        "t2": "Panama",
+        "g1": 4,
+        "g2": 0,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Canada",
+        "status": "completed",
+        "placeholder_a": "CAN",
+        "placeholder_b": "1E"
+      },
+      {
+        "id_match": "400021982",
+        "match_number": 60,
+        "date": "2026-11-28",
+        "t1": "Mexico",
+        "t2": "Haiti",
+        "g1": 4,
+        "g2": 2,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Mexico",
+        "status": "completed",
+        "placeholder_a": "1A",
+        "placeholder_b": "1D"
+      },
+      {
+        "id_match": "400021983",
+        "match_number": 57,
+        "date": "2026-11-27",
+        "t1": "Jamaica",
+        "t2": "Costa Rica",
+        "g1": 3,
+        "g2": 0,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": "Jamaica",
+        "status": "completed",
+        "placeholder_a": "1B",
+        "placeholder_b": "1C"
+      }
     ],
-    "sf_pairings": [[0, 3], [1, 2]],
-    "pi_pairings": [[0, 3], [1, 2]]
+    "sf_pairings": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "pi_pairings": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "sf": [
+      {
+        "id_match": "400021979",
+        "match_number": 62,
+        "date": "2026-12-01",
+        "t1": "United States",
+        "t2": "Jamaica",
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "status": "upcoming",
+        "placeholder_a": "WQF1",
+        "placeholder_b": "WQF4"
+      },
+      {
+        "id_match": "400021978",
+        "match_number": 61,
+        "date": "2026-12-01",
+        "t1": "Canada",
+        "t2": "Mexico",
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "status": "upcoming",
+        "placeholder_a": "WQF2",
+        "placeholder_b": "WQF3"
+      }
+    ],
+    "pi": [
+      {
+        "id_match": "400021974",
+        "match_number": 63,
+        "date": "2026-12-02",
+        "t1": "El Salvador",
+        "t2": "Costa Rica",
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "status": "upcoming",
+        "placeholder_a": "LQF1",
+        "placeholder_b": "LQF4"
+      },
+      {
+        "id_match": "400021975",
+        "match_number": 64,
+        "date": "2026-12-02",
+        "t1": "Panama",
+        "t2": "Haiti",
+        "g1": null,
+        "g2": null,
+        "pens": false,
+        "pen1": null,
+        "pen2": null,
+        "winner": null,
+        "status": "upcoming",
+        "placeholder_a": "LQF2",
+        "placeholder_b": "LQF3"
+      }
+    ],
+    "third_place": {
+      "id_match": "400021977",
+      "match_number": 65,
+      "date": "2026-12-05",
+      "t1": null,
+      "t2": null,
+      "g1": null,
+      "g2": null,
+      "pens": false,
+      "pen1": null,
+      "pen2": null,
+      "winner": null,
+      "status": "upcoming",
+      "placeholder_a": "LSF1",
+      "placeholder_b": "LSF2"
+    },
+    "final": {
+      "id_match": "400021976",
+      "match_number": 66,
+      "date": "2026-12-05",
+      "t1": null,
+      "t2": null,
+      "g1": null,
+      "g2": null,
+      "pens": false,
+      "pen1": null,
+      "pen2": null,
+      "winner": null,
+      "status": "upcoming",
+      "placeholder_a": "WSF1",
+      "placeholder_b": "WSF2"
+    }
   },
   "inter_confed": {
     "label": "Inter-Confederation Play-offs",
     "window": "Nov-Dec 2026 & Feb 2027",
-    "status": "upcoming",
-    "afc": ["Taiwan", "Uzbekistan"],
-    "conmebol": ["Ecuador", "Venezuela"],
+    "status": "in_progress",
+    "prelim_status": "in_progress",
+    "host": "Morocco",
+    "afc": [
+      "Chinese Taipei",
+      "Uzbekistan"
+    ],
+    "conmebol": [
+      "Ecuador",
+      "Venezuela"
+    ],
+    "conmebol_prelim": "Ecuador",
+    "conmebol_bye": "Venezuela",
     "ofc": "Papua New Guinea",
+    "prelim_teams": [
+      "Chinese Taipei",
+      "Uzbekistan",
+      "Ghana",
+      "South Africa",
+      "Papua New Guinea",
+      "Ecuador"
+    ],
     "prelim_schedule": [
-      [0, 2], [0, 3], [0, 4],
-      [1, 2], [1, 3], [1, 5],
-      [2, 5], [3, 4], [4, 5]
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "prelim_matches": [
+      {
+        "match_number": 1,
+        "matchday": 1,
+        "date": "2026-11-28",
+        "t1": "Chinese Taipei",
+        "t2": "South Africa",
+        "g1": 0,
+        "g2": 1,
+        "status": "completed"
+      },
+      {
+        "match_number": 2,
+        "matchday": 1,
+        "date": "2026-11-28",
+        "t1": "Uzbekistan",
+        "t2": "Papua New Guinea",
+        "g1": 3,
+        "g2": 0,
+        "status": "completed"
+      },
+      {
+        "match_number": 3,
+        "matchday": 1,
+        "date": "2026-11-28",
+        "t1": "Ghana",
+        "t2": "Ecuador",
+        "g1": 2,
+        "g2": 1,
+        "status": "completed"
+      },
+      {
+        "match_number": 4,
+        "matchday": 2,
+        "date": "2026-12-01",
+        "t1": "Papua New Guinea",
+        "t2": "Chinese Taipei",
+        "g1": null,
+        "g2": null,
+        "status": "upcoming"
+      },
+      {
+        "match_number": 5,
+        "matchday": 2,
+        "date": "2026-12-01",
+        "t1": "Uzbekistan",
+        "t2": "Ghana",
+        "g1": null,
+        "g2": null,
+        "status": "upcoming"
+      },
+      {
+        "match_number": 6,
+        "matchday": 2,
+        "date": "2026-12-01",
+        "t1": "South Africa",
+        "t2": "Ecuador",
+        "g1": null,
+        "g2": null,
+        "status": "upcoming"
+      },
+      {
+        "match_number": 7,
+        "matchday": 3,
+        "date": "2026-12-05",
+        "t1": "South Africa",
+        "t2": "Uzbekistan",
+        "g1": null,
+        "g2": null,
+        "status": "upcoming"
+      },
+      {
+        "match_number": 8,
+        "matchday": 3,
+        "date": "2026-12-05",
+        "t1": "Chinese Taipei",
+        "t2": "Ecuador",
+        "g1": null,
+        "g2": null,
+        "status": "upcoming"
+      },
+      {
+        "match_number": 9,
+        "matchday": 3,
+        "date": "2026-12-05",
+        "t1": "Papua New Guinea",
+        "t2": "Ghana",
+        "g1": null,
+        "g2": null,
+        "status": "upcoming"
+      }
+    ],
+    "prelim_standings": [
+      {
+        "team": "Uzbekistan",
+        "played": 1,
+        "pts": 3,
+        "gd": 3,
+        "gs": 3,
+        "ga": 0,
+        "logs": [
+          "Uzbekistan 3 - 0 Papua New Guinea [FINAL]"
+        ]
+      },
+      {
+        "team": "Ghana",
+        "played": 1,
+        "pts": 3,
+        "gd": 1,
+        "gs": 2,
+        "ga": 1,
+        "logs": [
+          "Ghana 2 - 1 Ecuador [FINAL]"
+        ]
+      },
+      {
+        "team": "South Africa",
+        "played": 1,
+        "pts": 3,
+        "gd": 1,
+        "gs": 1,
+        "ga": 0,
+        "logs": [
+          "Chinese Taipei 0 - 1 South Africa [FINAL]"
+        ]
+      },
+      {
+        "team": "Ecuador",
+        "played": 1,
+        "pts": 0,
+        "gd": -1,
+        "gs": 1,
+        "ga": 2,
+        "logs": [
+          "Ghana 2 - 1 Ecuador [FINAL]"
+        ]
+      },
+      {
+        "team": "Chinese Taipei",
+        "played": 1,
+        "pts": 0,
+        "gd": -1,
+        "gs": 0,
+        "ga": 1,
+        "logs": [
+          "Chinese Taipei 0 - 1 South Africa [FINAL]"
+        ]
+      },
+      {
+        "team": "Papua New Guinea",
+        "played": 1,
+        "pts": 0,
+        "gd": -3,
+        "gs": 0,
+        "ga": 3,
+        "logs": [
+          "Uzbekistan 3 - 0 Papua New Guinea [FINAL]"
+        ]
+      }
     ],
     "prelim_advancers": null,
-    "qualifiers": null
+    "final_matches": null,
+    "qualifiers": null,
+    "eliminated": []
   },
   "draw_rules": {
-    "groups": ["A", "B", "C", "D", "E", "F", "G", "H"],
+    "groups": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
     "host_group": "A",
     "uefa_max_per_group": 2,
     "non_uefa_max_per_group": 1,
@@ -129,8 +1594,38 @@
     "pots": null,
     "groups": null,
     "knockout_order": [
-      ["A1", "B2"], ["C1", "D2"], ["E1", "F2"], ["G1", "H2"],
-      ["B1", "A2"], ["D1", "C2"], ["F1", "E2"], ["H1", "G2"]
+      [
+        "A1",
+        "B2"
+      ],
+      [
+        "C1",
+        "D2"
+      ],
+      [
+        "E1",
+        "F2"
+      ],
+      [
+        "G1",
+        "H2"
+      ],
+      [
+        "B1",
+        "A2"
+      ],
+      [
+        "D1",
+        "C2"
+      ],
+      [
+        "F1",
+        "E2"
+      ],
+      [
+        "H1",
+        "G2"
+      ]
     ]
   }
 }
