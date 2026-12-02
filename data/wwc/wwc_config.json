@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "tournament_title": "2027 Women's World Cup Simulator",
-  "as_of_label": "Live Sync · 2026-12-01 (22/32 Qualified)",
-  "last_results_sync_utc": "2026-12-01T07:12:01Z",
+  "as_of_label": "Live Sync · 2026-12-02 (22/32 Qualified)",
+  "last_results_sync_utc": "2026-12-02T07:30:24Z",
   "results_source": "FIFA API v3",
   "host_team": "Brazil",
   "fallback_lambda": 1.25,
@@ -880,15 +880,15 @@
       {
         "t1": "Ukraine",
         "t2": "England",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Ukraine",
           "away": "England",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 0,
+          "g2": 4,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -900,10 +900,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          0,
+          null
+        ],
+        "legs2": [
+          4,
+          null
+        ],
+        "g1": 0,
+        "g2": 4,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -913,15 +919,15 @@
       {
         "t1": "Finland",
         "t2": "Italy",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Finland",
           "away": "Italy",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 0,
+          "g2": 1,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -933,10 +939,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          0,
+          null
+        ],
+        "legs2": [
+          1,
+          null
+        ],
+        "g1": 0,
+        "g2": 1,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -946,15 +958,15 @@
       {
         "t1": "Portugal",
         "t2": "Iceland",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Portugal",
           "away": "Iceland",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 1,
+          "g2": 2,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -966,10 +978,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          1,
+          null
+        ],
+        "legs2": [
+          2,
+          null
+        ],
+        "g1": 1,
+        "g2": 2,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -979,15 +997,15 @@
       {
         "t1": "Wales",
         "t2": "Norway",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Wales",
           "away": "Norway",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 1,
+          "g2": 2,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -999,10 +1017,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          1,
+          null
+        ],
+        "legs2": [
+          2,
+          null
+        ],
+        "g1": 1,
+        "g2": 2,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -1012,15 +1036,15 @@
       {
         "t1": "Switzerland",
         "t2": "Austria",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Switzerland",
           "away": "Austria",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 0,
+          "g2": 1,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -1032,10 +1056,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          0,
+          null
+        ],
+        "legs2": [
+          1,
+          null
+        ],
+        "g1": 0,
+        "g2": 1,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -1045,15 +1075,15 @@
       {
         "t1": "Scotland",
         "t2": "Sweden",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Scotland",
           "away": "Sweden",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 0,
+          "g2": 2,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -1065,10 +1095,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          0,
+          null
+        ],
+        "legs2": [
+          2,
+          null
+        ],
+        "g1": 0,
+        "g2": 2,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -1078,15 +1114,15 @@
       {
         "t1": "Poland",
         "t2": "Republic of Ireland",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Poland",
           "away": "Republic of Ireland",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 0,
+          "g2": 1,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -1098,10 +1134,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          0,
+          null
+        ],
+        "legs2": [
+          1,
+          null
+        ],
+        "g1": 0,
+        "g2": 1,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -1111,15 +1153,15 @@
       {
         "t1": "Slovenia",
         "t2": "Netherlands",
-        "status": "upcoming",
+        "status": "leg1_complete",
         "two_legged": true,
         "leg1": {
           "date": "2026-12-01",
           "home": "Slovenia",
           "away": "Netherlands",
-          "g1": null,
-          "g2": null,
-          "status": "upcoming"
+          "g1": 1,
+          "g2": 4,
+          "status": "completed"
         },
         "leg2": {
           "date": "2026-12-05",
@@ -1131,10 +1173,16 @@
           "pen2": null,
           "status": "upcoming"
         },
-        "legs1": null,
-        "legs2": null,
-        "g1": null,
-        "g2": null,
+        "legs1": [
+          1,
+          null
+        ],
+        "legs2": [
+          4,
+          null
+        ],
+        "g1": 1,
+        "g2": 4,
         "pens": false,
         "pen1": null,
         "pen2": null,
@@ -1251,13 +1299,13 @@
         "date": "2026-12-01",
         "t1": "United States",
         "t2": "Jamaica",
-        "g1": null,
-        "g2": null,
+        "g1": 0,
+        "g2": 1,
         "pens": false,
         "pen1": null,
         "pen2": null,
-        "winner": null,
-        "status": "upcoming",
+        "winner": "Jamaica",
+        "status": "completed",
         "placeholder_a": "WQF1",
         "placeholder_b": "WQF4"
       },
@@ -1267,13 +1315,13 @@
         "date": "2026-12-01",
         "t1": "Canada",
         "t2": "Mexico",
-        "g1": null,
-        "g2": null,
+        "g1": 1,
+        "g2": 0,
         "pens": false,
         "pen1": null,
         "pen2": null,
-        "winner": null,
-        "status": "upcoming",
+        "winner": "Canada",
+        "status": "completed",
         "placeholder_a": "WQF2",
         "placeholder_b": "WQF3"
       }
@@ -1316,8 +1364,8 @@
       "id_match": "400021977",
       "match_number": 65,
       "date": "2026-12-05",
-      "t1": null,
-      "t2": null,
+      "t1": "United States",
+      "t2": "Mexico",
       "g1": null,
       "g2": null,
       "pens": false,
@@ -1332,8 +1380,8 @@
       "id_match": "400021976",
       "match_number": 66,
       "date": "2026-12-05",
-      "t1": null,
-      "t2": null,
+      "t1": "Jamaica",
+      "t2": "Canada",
       "g1": null,
       "g2": null,
       "pens": false,
@@ -1445,9 +1493,9 @@
         "date": "2026-12-01",
         "t1": "Papua New Guinea",
         "t2": "Chinese Taipei",
-        "g1": null,
-        "g2": null,
-        "status": "upcoming"
+        "g1": 1,
+        "g2": 5,
+        "status": "completed"
       },
       {
         "match_number": 5,
@@ -1455,9 +1503,9 @@
         "date": "2026-12-01",
         "t1": "Uzbekistan",
         "t2": "Ghana",
-        "g1": null,
-        "g2": null,
-        "status": "upcoming"
+        "g1": 0,
+        "g2": 3,
+        "status": "completed"
       },
       {
         "match_number": 6,
@@ -1465,9 +1513,9 @@
         "date": "2026-12-01",
         "t1": "South Africa",
         "t2": "Ecuador",
-        "g1": null,
-        "g2": null,
-        "status": "upcoming"
+        "g1": 1,
+        "g2": 0,
+        "status": "completed"
       },
       {
         "match_number": 7,
@@ -1502,69 +1550,75 @@
     ],
     "prelim_standings": [
       {
-        "team": "Uzbekistan",
-        "played": 1,
-        "pts": 3,
-        "gd": 3,
-        "gs": 3,
-        "ga": 0,
-        "logs": [
-          "Uzbekistan 3 - 0 Papua New Guinea [FINAL]"
-        ]
-      },
-      {
         "team": "Ghana",
-        "played": 1,
-        "pts": 3,
-        "gd": 1,
-        "gs": 2,
+        "played": 2,
+        "pts": 6,
+        "gd": 4,
+        "gs": 5,
         "ga": 1,
         "logs": [
-          "Ghana 2 - 1 Ecuador [FINAL]"
+          "Ghana 2 - 1 Ecuador [FINAL]",
+          "Uzbekistan 0 - 3 Ghana [FINAL]"
         ]
       },
       {
         "team": "South Africa",
-        "played": 1,
-        "pts": 3,
-        "gd": 1,
-        "gs": 1,
+        "played": 2,
+        "pts": 6,
+        "gd": 2,
+        "gs": 2,
         "ga": 0,
         "logs": [
-          "Chinese Taipei 0 - 1 South Africa [FINAL]"
-        ]
-      },
-      {
-        "team": "Ecuador",
-        "played": 1,
-        "pts": 0,
-        "gd": -1,
-        "gs": 1,
-        "ga": 2,
-        "logs": [
-          "Ghana 2 - 1 Ecuador [FINAL]"
+          "Chinese Taipei 0 - 1 South Africa [FINAL]",
+          "South Africa 1 - 0 Ecuador [FINAL]"
         ]
       },
       {
         "team": "Chinese Taipei",
-        "played": 1,
-        "pts": 0,
-        "gd": -1,
-        "gs": 0,
-        "ga": 1,
+        "played": 2,
+        "pts": 3,
+        "gd": 3,
+        "gs": 5,
+        "ga": 2,
         "logs": [
-          "Chinese Taipei 0 - 1 South Africa [FINAL]"
+          "Chinese Taipei 0 - 1 South Africa [FINAL]",
+          "Papua New Guinea 1 - 5 Chinese Taipei [FINAL]"
+        ]
+      },
+      {
+        "team": "Uzbekistan",
+        "played": 2,
+        "pts": 3,
+        "gd": 0,
+        "gs": 3,
+        "ga": 3,
+        "logs": [
+          "Uzbekistan 3 - 0 Papua New Guinea [FINAL]",
+          "Uzbekistan 0 - 3 Ghana [FINAL]"
+        ]
+      },
+      {
+        "team": "Ecuador",
+        "played": 2,
+        "pts": 0,
+        "gd": -2,
+        "gs": 1,
+        "ga": 3,
+        "logs": [
+          "Ghana 2 - 1 Ecuador [FINAL]",
+          "South Africa 1 - 0 Ecuador [FINAL]"
         ]
       },
       {
         "team": "Papua New Guinea",
-        "played": 1,
+        "played": 2,
         "pts": 0,
-        "gd": -3,
-        "gs": 0,
-        "ga": 3,
+        "gd": -7,
+        "gs": 1,
+        "ga": 8,
         "logs": [
-          "Uzbekistan 3 - 0 Papua New Guinea [FINAL]"
+          "Uzbekistan 3 - 0 Papua New Guinea [FINAL]",
+          "Papua New Guinea 1 - 5 Chinese Taipei [FINAL]"
         ]
       }
     ],
