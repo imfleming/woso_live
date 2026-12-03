@@ -12,37 +12,26 @@ execute:
 #| results: asis
 
 suppressPackageStartupMessages({
-  library(arrow)
   library(dplyr)
   library(jsonlite)
 })
 
 data_dir <- "data"
-if (!dir.exists(data_dir)) dir.create(data_dir, recursive = TRUE)
-
 sched_cache <- file.path(data_dir, "shot_sim_schedule.rds")
 shots_cache <- file.path(data_dir, "shot_sim_shotmaps.rds")
 
-master_schedule_url <- "https://www.dropbox.com/scl/fi/ibk1u01s67trk4htmhav6/master_schedule.parquet?rlkey=k943rqlck6qaomy5qovf4q98p&dl=1"
-shotmaps_url        <- "https://www.dropbox.com/scl/fi/78zxfgwywkge3umf86rj2/historical_shotmaps.parquet?rlkey=l8601gfmi6vgldzc8y7twgtb0&dl=1"
+if (!file.exists(sched_cache)) {
+  stop("Schedule data unavailable: missing data/shot_sim_schedule.rds (run RAPM_App/export_shot_simulator_assets.R).")
+}
+if (!file.exists(shots_cache)) {
+  stop("Shotmap data unavailable: missing data/shot_sim_shotmaps.rds (run RAPM_App/export_shot_simulator_assets.R).")
+}
 
-master_schedule <- tryCatch({
-  df <- arrow::read_parquet(master_schedule_url) %>%
-    dplyr::mutate(date = as.character(as.Date(date))) %>%
-    dplyr::arrange(dplyr::desc(date), match_id)
-  saveRDS(df, sched_cache, compress = "xz")
-  df
-}, error = function(e) {
-  if (file.exists(sched_cache)) readRDS(sched_cache) else stop("Schedule data unavailable.")
-})
+master_schedule <- readRDS(sched_cache) %>%
+  dplyr::mutate(date = as.character(as.Date(date))) %>%
+  dplyr::arrange(dplyr::desc(date), match_id)
 
-shotmaps_raw <- tryCatch({
-  df <- arrow::read_parquet(shotmaps_url)
-  saveRDS(df, shots_cache, compress = "xz")
-  df
-}, error = function(e) {
-  if (file.exists(shots_cache)) readRDS(shots_cache) else stop("Shotmap data unavailable.")
-})
+shotmaps_raw <- readRDS(shots_cache)
 
 shots_grouped <- shotmaps_raw %>%
   dplyr::mutate(
@@ -81,11 +70,11 @@ schedule_payload <- master_schedule %>%
 
 nwsl_colors <- dplyr::tibble(
   team_name = c("Angel City FC", "Chicago Stars", "Houston Dash", "Kansas City Current",
-                "Gotham FC", "North Carolina Courage", "Seattle Reign FC", "Orlando Pride",
+                "Gotham FC", "NJ/NY Gotham FC", "North Carolina Courage", "Seattle Reign FC", "Orlando Pride",
                 "Portland Thorns", "Racing Louisville", "San Diego Wave FC", "Utah Royals",
                 "Washington Spirit", "Bay FC", "Boston Legacy FC", "Denver Summit FC"),
   team_color = c("#F1B1A5", "#3AB5E8", "#FF6900", "#62CBC9",
-                 "#A9F1FD", "#B4A269", "#5D7BA8", "#61259E",
+                 "#A9F1FD", "#A9F1FD", "#B4A269", "#5D7BA8", "#61259E",
                  "#99242B", "#C5B5F2", "#FC1896", "#FDB71A",
                  "#EDE939", "#DFDEDE", "#36E882", "#20604E")
 )
@@ -110,11 +99,11 @@ england_colors <- dplyr::tibble(
 )
 
 france_colors <- dplyr::tibble(
-  team_name = c("Saint-Etienne", "Dijon Foot", "Fleury Merogis U.S", "Nantes", "Le Havre", "Marseille",
-                "Montpellier", "OL Lyonnes", "Paris FC", "Paris Saint Germain", "Lens", "Strasbourg", 
+  team_name = c("Saint-Etienne", paste0("Saint-", intToUtf8(201), "tienne"), "Dijon Foot", "Fleury Merogis U.S", "Nantes", "Le Havre", "Marseille",
+                "Montpellier", "Montpellier FC", "OL Lyonnes", "Paris FC", "Paris Saint Germain", "Lens", "Strasbourg", 
                 "Toulouse", "Saint Malo"),
-  team_color = c("#006F3C", "#E30613", "#E21017", "#FFE300", "#002D5E", "#00A2E2", "#0B1D33",
-                 "#DA0019", "#0F1626", "#004170", "#E30613", "#005CA9", "#51267D", "#004B87")
+  team_color = c("#006F3C", "#006F3C", "#E30613", "#E21017", "#FFE300", "#002D5E", "#00A2E2", "#0B1D33",
+                 "#0B1D33", "#DA0019", "#0F1626", "#004170", "#E30613", "#005CA9", "#51267D", "#004B87")
 )
 
 australia_colors <- dplyr::tibble(
@@ -928,70 +917,6 @@ cat(sprintf(
     });
   }
 
-  function formatParquetDate(val) {
-    if (val instanceof Date) {
-      return val.toISOString().slice(0, 10);
-    }
-    if (typeof val === "number") {
-      return new Date(val * 86400000).toISOString().slice(0, 10);
-    }
-    return String(val).slice(0, 10);
-  }
-
-  async function syncLiveDropboxParquet() {
-    try {
-      const { parquetReadObjects } = await import("https://cdn.jsdelivr.net/npm/hyparquet@1.8.0/+esm");
-      const schedUrl = "https://dl.dropboxusercontent.com/scl/fi/ibk1u01s67trk4htmhav6/master_schedule.parquet?rlkey=k943rqlck6qaomy5qovf4q98p&dl=1";
-      const shotsUrl = "https://dl.dropboxusercontent.com/scl/fi/78zxfgwywkge3umf86rj2/historical_shotmaps.parquet?rlkey=l8601gfmi6vgldzc8y7twgtb0&dl=1";
-
-      const [schedRes, shotsRes] = await Promise.all([fetch(schedUrl), fetch(shotsUrl)]);
-      if (!schedRes.ok || !shotsRes.ok) return;
-
-      const [schedBuf, shotsBuf] = await Promise.all([schedRes.arrayBuffer(), shotsRes.arrayBuffer()]);
-      const [liveSched, liveShots] = await Promise.all([
-        parquetReadObjects({ file: schedBuf }),
-        parquetReadObjects({ file: shotsBuf })
-      ]);
-
-      if (!liveSched || liveSched.length === 0) return;
-
-      const prevCount = schedule.length;
-      const newSched = liveSched.map(r => ({
-        match_id: String(r.match_id),
-        date: formatParquetDate(r.date),
-        competition: String(r.competition),
-        home: String(r.home),
-        away: String(r.away),
-        home_score: Number(r.home_score),
-        away_score: Number(r.away_score)
-      })).sort((a, b) => b.date.localeCompare(a.date));
-
-      const newShotsMap = {};
-      for (let i = 0; i < liveShots.length; i++) {
-        const s = liveShots[i];
-        const mid = String(s.match_id);
-        if (!newShotsMap[mid]) {
-          newShotsMap[mid] = { venue: s.venue ? String(s.venue) : "League Match", h_xg: [], a_xg: [] };
-        }
-        const xgVal = Math.min(Math.round(Number(s.xg) * 10000) / 10000, 0.999);
-        if (!isNaN(xgVal)) {
-          if (s.is_home === true || s.is_home === 1) newShotsMap[mid].h_xg.push(xgVal);
-          else newShotsMap[mid].a_xg.push(xgVal);
-        }
-      }
-
-      schedule = newSched;
-      shotsMap = newShotsMap;
-
-      if (newSched.length !== prevCount) {
-        renderLeagueDropdown();
-        onLeagueChange(true);
-      }
-    } catch (err) {
-      // Retain build-time snapshot if offline or blocked
-    }
-  }
-
   function initSimulator() {
     const trigger = document.getElementById("league-dropdown-trigger");
     const menu = document.getElementById("league-dropdown-menu");
@@ -1011,12 +936,10 @@ cat(sprintf(
       document.fonts.ready.then(() => {
         onLeagueChange(true);
         runSandboxSim();
-        syncLiveDropboxParquet();
       });
     } else {
       onLeagueChange(true);
       runSandboxSim();
-      syncLiveDropboxParquet();
     }
   }
 
