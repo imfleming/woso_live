@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "tournament_title": "2027 Women's World Cup Simulator",
-  "as_of_label": "Live Sync · 2026-12-02 (22/32 Qualified)",
-  "last_results_sync_utc": "2026-12-02T07:30:24Z",
+  "as_of_label": "Live Sync · 2026-12-03 (22/32 Qualified)",
+  "last_results_sync_utc": "2026-12-03T10:12:01Z",
   "results_source": "FIFA API v3",
   "host_team": "Brazil",
   "fallback_lambda": 1.25,
@@ -1203,8 +1203,14 @@
       "Mexico",
       "Jamaica"
     ],
-    "playoff": [],
-    "eliminated": [],
+    "playoff": [
+      "El Salvador",
+      "Haiti"
+    ],
+    "eliminated": [
+      "Costa Rica",
+      "Panama"
+    ],
     "final_winner": null,
     "qf": [
       {
@@ -1333,13 +1339,13 @@
         "date": "2026-12-02",
         "t1": "El Salvador",
         "t2": "Costa Rica",
-        "g1": null,
-        "g2": null,
-        "pens": false,
-        "pen1": null,
-        "pen2": null,
-        "winner": null,
-        "status": "upcoming",
+        "g1": 1,
+        "g2": 1,
+        "pens": true,
+        "pen1": 3,
+        "pen2": 1,
+        "winner": "El Salvador",
+        "status": "completed",
         "placeholder_a": "LQF1",
         "placeholder_b": "LQF4"
       },
@@ -1349,13 +1355,13 @@
         "date": "2026-12-02",
         "t1": "Panama",
         "t2": "Haiti",
-        "g1": null,
-        "g2": null,
+        "g1": 0,
+        "g2": 6,
         "pens": false,
         "pen1": null,
         "pen2": null,
-        "winner": null,
-        "status": "upcoming",
+        "winner": "Haiti",
+        "status": "completed",
         "placeholder_a": "LQF2",
         "placeholder_b": "LQF3"
       }
@@ -1373,8 +1379,8 @@
       "pen2": null,
       "winner": null,
       "status": "upcoming",
-      "placeholder_a": "LSF1",
-      "placeholder_b": "LSF2"
+      "placeholder_a": "LSF2",
+      "placeholder_b": "LSF1"
     },
     "final": {
       "id_match": "400021976",
@@ -1389,8 +1395,8 @@
       "pen2": null,
       "winner": null,
       "status": "upcoming",
-      "placeholder_a": "WSF1",
-      "placeholder_b": "WSF2"
+      "placeholder_a": "WSF2",
+      "placeholder_b": "WSF1"
     }
   },
   "inter_confed": {
