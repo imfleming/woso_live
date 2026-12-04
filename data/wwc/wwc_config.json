@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "tournament_title": "2027 Women's World Cup Simulator",
-  "as_of_label": "Live Sync · 2026-12-03 (22/32 Qualified)",
-  "last_results_sync_utc": "2026-12-03T10:12:01Z",
+  "as_of_label": "Live Sync · 2026-12-04 (22/32 Qualified)",
+  "last_results_sync_utc": "2026-12-04T07:06:58Z",
   "results_source": "FIFA API v3",
   "host_team": "Brazil",
   "fallback_lambda": 1.25,
