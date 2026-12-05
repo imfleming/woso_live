@@ -206,7 +206,7 @@ window.Quarto = {
 Analytics Primer
 </h1>
 <p style="color: #555555; font-size: 1.2rem; margin: 0;">
-An guide to the quantitative models across WoSo.Live.
+A guide to the quantitative models across WoSo.Live.
 </p>
 </div>
 <p>Soccer is a fluid, low-scoring game where traditional counting statistics - such as goals, assists, and clean sheets - routinely tell misleading stories.</p>
@@ -297,6 +297,14 @@ An guide to the quantitative models across WoSo.Live.
 <li><strong>Striking Mechanism:</strong> Foot strikes convert at higher baseline rates than headers from the exact same pitch coordinates.</li>
 <li><strong>Phase of Play:</strong> Open-play counter-attacks against disorganized defenses yield higher probabilities than set-piece deliveries into crowded penalty boxes.</li>
 </ul>
+</section>
+<section id="data-sources-provider-variants-caveats" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources-provider-variants-caveats">Data Sources, Provider Variants &amp; Caveats</h3>
+<ul>
+<li><strong>Provider-First Attribution:</strong> Native provider xG values are retained wherever published (FotMob and Opta-backed SofaScore feeds; Opta maintains a dedicated women’s xG model). For competitions or matches lacking native xG, WoSo.Live applies its calibrated Surrogate V4.0 GAM + XGBoost fallback model, with penalties governed by an explicit rule (<code>0.755</code> pre-shot xG; <code>0.780</code> xGOT).</li>
+<li><strong>Cross-Provider Penalty Constants:</strong> Fixed penalty values differ across models—Opta (<code>0.79</code>), Hudl StatsBomb (<code>0.78</code>, <code>0.7835</code> in open data), Wyscout (<code>0.76</code>), and WoSo.Live Surrogate V4.0 (<code>0.755</code>)—so cross-provider totals are not strictly interchangeable unless penalties are removed (<code>npxG</code>).</li>
+<li><strong>Possession Totals &amp; Exclusions:</strong> Shot values are summed directly rather than capped per possession (<span class="math inline">\(1 - \prod(1 - \mathrm{xG})\)</span>), meaning rebound sequences within a single possession can exceed <code>1.00 xG</code> (unlike historical FBref or StatsBomb cumulative xG). Own goals carry <code>0.00</code> xG, and penalty shoot-out kicks are excluded from match totals.</li>
+</ul>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -356,6 +364,12 @@ An guide to the quantitative models across WoSo.Live.
 </tr>
 </tbody>
 </table>
+<section id="goalkeeper-model-scope-tier-calibration" class="level3">
+<h3 class="anchored" data-anchor-id="goalkeeper-model-scope-tier-calibration">Goalkeeper Model Scope &amp; Tier Calibration</h3>
+<ul>
+<li><strong>Shot Exclusions:</strong> Goalkeeper Goals Prevented excludes penalties, own goals, penalty shoot-out kicks, and <code>"other"</code> body-part deflections so shot-stopping evaluations reflect open-play and set-piece strikes on frame.</li>
+<li><strong>Hierarchical Tier Calibration:</strong> Before Empirical Bayes updating, raw xGOT values are logit-calibrated across data tiers (<code>Pro_Club</code>, <code>Intl_UWCL</code>, and <code>NCAA</code>) and Chance Quality bins (<code>LD</code>, <code>MD</code>, <code>HD</code>) using penalized Newton shifts to harmonize provider scale differences without erasing cross-league talent differences.</li>
+</ul>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -367,6 +381,7 @@ An guide to the quantitative models across WoSo.Live.
 </div>
 </div>
 <hr>
+</section>
 </section>
 <section id="the-save-profile-advanced-goalkeeper-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="the-save-profile-advanced-goalkeeper-evaluation">3. The SAVE Profile: Advanced Goalkeeper Evaluation</h2>
