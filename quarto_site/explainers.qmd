@@ -5,7 +5,7 @@ page-layout: article
 
 <div style="margin-top: 1.5rem; margin-bottom: 2.5rem; border-bottom: 2px solid #00747A; padding-bottom: 1rem;">
   <h1 style="color: #111111; font-weight: 700; font-size: 2.5rem; margin-bottom: 0.5rem;">Analytics Primer</h1>
-  <p style="color: #555555; font-size: 1.2rem; margin: 0;">An guide to the quantitative models across WoSo.Live.</p>
+  <p style="color: #555555; font-size: 1.2rem; margin: 0;">A guide to the quantitative models across WoSo.Live.</p>
 </div>
 
 Soccer is a fluid, low-scoring game where traditional counting statistics - such as goals, assists, and clean sheets - routinely tell misleading stories.
@@ -33,7 +33,7 @@ An xG value of **0.25** indicates that, based on historical shots taken under id
 | :--- | :--- | :--- | :--- |
 | **Low-Threat Attempt** | 30-yard shot taken through defensive traffic | Converted in ~3% of attempts | **0.03 xG** |
 | **Medium-Threat Attempt** | Header from an outswinging cross near the edge of the 18-yard box | Converted in ~12% of attempts | **0.12 xG** |
-| **High-Threat Attempt** | Central penalty kick or uncontested back-post tap-in | Converted in ~78% of attempts | **0.78 xG** |
+| **High-Threat Attempt** | Central penalty kick or uncontested back-post tap-in | Converted in ~75.5% of attempts | **0.755 xG** |
 
 ### What Factors Shape xG?
 
@@ -41,6 +41,16 @@ An xG value of **0.25** indicates that, based on historical shots taken under id
 * **Shooting Angle:** Central attempts facing an open goal frame carry far more danger than tight-angle shots near the endline.
 * **Striking Mechanism:** Foot strikes convert at higher baseline rates than headers from the exact same pitch coordinates.
 * **Phase of Play:** Open-play counter-attacks against disorganized defenses yield higher probabilities than set-piece deliveries into crowded penalty boxes.
+
+### Data Sources, Provider Variants & Universal V5.0 Calibration
+
+* **Canonical Probability Standard ($P(\text{goal})$):** Rather than picking one arbitrary provider baseline or subtracting league averages, **Universal Calibrated xG & xGOT (V5.0)** aligns all disparate upstream feeds onto true conditional goal probability ($E[\text{goal} \mid \text{xG}] = \text{xG}$) while preserving immutable raw values (`xg_raw`, `xgot_raw`) and shot-level provenance (`xg_provider`, `xg_cal_version`).
+* **Opta (`FotMob` and Opta-backed `SofaScore`):** Non-penalty native `xG` and `xGOT` values are preserved verbatim. Leave-One-League-Out cross-validation across Opta competitions confirmed that Opta's native women's model is already well-calibrated out of the box.
+* **SofaScore Provider 2:** Recalibrated via a shared, strictly monotone smooth spline + Surrogate V5.0 stacker for `xG` and a logit-linear + Surrogate V5.0 stacker for `xGOT`. Pro and NCAA fixtures share the same provider recalibration curve so genuine cross-level finishing differences remain visible rather than artificially centered away.
+* **Surrogate V5.0 Fallback:** Upgraded two-stage GAM + XGBoost ensemble applied whenever native values are missing or zeroed. Stage-1 replaces fixed header rates with Law-of-Total-Probability marginalization via a spatial header-probability model when `body_part` is unknown; Stage-2 adds geometric goalmouth height-by-angle interaction (`ti(end_z_m, shot_angle)`) for post-shot `xGOT`.
+* **Wyscout Lean-8 (`USL Super League`):** Matched USL Super League fixtures use cross-fitted out-of-fold predictions from a causal, rebound-aware Lean-8 logistic model (incorporating rebound and prior-save timing cues while avoiding post-shot target leakage). Possession-level Wyscout analytics also compute `<= 5s` attack-burst capped team xG alongside plain-sum shot xG.
+* **Unified Women's Penalty Calibration:** Every in-play penalty across all providers is standardized to `0.755` pre-shot `xG` (matching observed women's conversion) and placement-calibrated on-target penalty `xGOT` (`0.812` fallback when goalmouth placement is unavailable).
+* **Possession Totals & Exclusions:** Match totals sum shot values directly across non-shootout events unless otherwise noted (meaning rebound sequences within a single possession can exceed `1.00 xG`). Own goals carry `0.00` xG, and penalty shoot-out kicks are excluded from match totals.
 
 ::: {.callout-note appearance="simple"}
 **Key Takeaway:** xG evaluates the **chance creator**. It answers: *Did the team generate dangerous scoring positions, regardless of whether the final touch found the net?*
@@ -60,6 +70,11 @@ Once a strike occurs, its trajectory, velocity, and landing destination inside t
 | **Scenario A** | **0.00 xGOT** | Attempt flies over crossbar or hits a blocking defender | Threat ends immediately; zero probability of beating the goalkeeper. |
 | **Scenario B** | **0.15 xGOT** | Shot struck weakly toward the center of the goal frame | Poor placement reduces chance quality, making the save routine. |
 | **Scenario C** | **0.85 xGOT** | Shot driven with pace into the upper side netting | Elite placement converts an average chance into a near-certain goal. |
+
+### Goalkeeper Model Scope & Tier Calibration
+
+* **Shot Exclusions:** Goalkeeper Goals Prevented excludes penalties, own goals, penalty shoot-out kicks, and `"other"` body-part deflections so shot-stopping evaluations reflect open-play and set-piece strikes on frame.
+* **Hierarchical Tier Calibration:** Universal V5.0 harmonizes upstream `xGOT` across providers prior to goalkeeper aggregation. Before Empirical Bayes updating, those harmonized `xGOT` values pass through penalized Newton logit shifts across data tiers (`Pro_Club`, `Intl_UWCL`, and `NCAA`) and Chance Quality bins (`LD`, `MD`, `HD`) to stabilize residual scope differences without erasing cross-league talent differences.
 
 ::: {.callout-note appearance="simple"}
 **Key Takeaway:** Comparing a player's total **xGOT to xG** isolates finishing execution. Elite finishers consistently turn modest opportunities into difficult-to-save placements.
@@ -170,10 +185,10 @@ Most decisive soccer contributions occur off the ball: opening passing lanes wit
    * **Rest Dynamics:** Continuous cubic natural splines $ns(df = 3)$ on rest days, coalesced to a 7.0-day default.
    * **Flight & Minute Load:** Continuous splines capturing acute travel mileage and accumulated fatigue.
 
-3. **Player & Position-Specific Ridge Shrinkage:** RAPM applies L2 Ridge regularization to isolate individual contributions independent of teammates and opponents. Regularization multipliers are structurally partitioned:
+3. **Player & Position-Specific Ridge Shrinkage:** RAPM applies L2 Ridge regularization to isolate individual contributions independent of teammates and opponents. Variance components ($\sigma_W^2$ residual stint variance and role-specific talent variances $\sigma_{B,\text{outfield}}^2$, $\sigma_{B,\text{GK}}^2$, $\sigma_{B,\text{coach}}^2$) are estimated jointly via **Joint Schur-Complement Empirical Bayes REML** (accelerated via SQUAREM) alongside cross-validation on manageable cohort sizes, structurally partitioning regularization multipliers across three groups:
    * **Outfielders:** Standard baseline regularization ($c_{outfield} = 1.0$).
-   * **Goalkeepers:** Regularization multiplier $c_{gk} \in [2.5, 7.5]$ tuned via 10-fold cross-validation to account for post-shot variance.
-   * **Managers:** Coach baseline multiplier $c_{coach} \in [1.0, 20.0]$ isolating tactical system effects.
+   * **Goalkeepers:** Analytically derived REML multiplier ($c_{gk}$) calibrated from the Empirical Bayes variance ratio to account for post-shot variance.
+   * **Managers:** Analytically derived REML coach multiplier ($c_{coach}$) isolating tactical system effects.
 
 ### Reading RAPM Values
 
