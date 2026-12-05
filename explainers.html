@@ -284,8 +284,8 @@ A guide to the quantitative models across WoSo.Live.
 <tr class="odd">
 <td style="text-align: left;"><strong>High-Threat Attempt</strong></td>
 <td style="text-align: left;">Central penalty kick or uncontested back-post tap-in</td>
-<td style="text-align: left;">Converted in ~78% of attempts</td>
-<td style="text-align: left;"><strong>0.78 xG</strong></td>
+<td style="text-align: left;">Converted in ~75.5% of attempts</td>
+<td style="text-align: left;"><strong>0.755 xG</strong></td>
 </tr>
 </tbody>
 </table>
@@ -298,12 +298,16 @@ A guide to the quantitative models across WoSo.Live.
 <li><strong>Phase of Play:</strong> Open-play counter-attacks against disorganized defenses yield higher probabilities than set-piece deliveries into crowded penalty boxes.</li>
 </ul>
 </section>
-<section id="data-sources-provider-variants-caveats" class="level3">
-<h3 class="anchored" data-anchor-id="data-sources-provider-variants-caveats">Data Sources, Provider Variants &amp; Caveats</h3>
+<section id="data-sources-provider-variants-universal-v5.0-calibration" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources-provider-variants-universal-v5.0-calibration">Data Sources, Provider Variants &amp; Universal V5.0 Calibration</h3>
 <ul>
-<li><strong>Provider-First Attribution:</strong> Native provider xG values are retained wherever published (FotMob and Opta-backed SofaScore feeds; Opta maintains a dedicated women’s xG model). For competitions or matches lacking native xG, WoSo.Live applies its calibrated Surrogate V4.0 GAM + XGBoost fallback model, with penalties governed by an explicit rule (<code>0.755</code> pre-shot xG; <code>0.780</code> xGOT).</li>
-<li><strong>Cross-Provider Penalty Constants:</strong> Fixed penalty values differ across models—Opta (<code>0.79</code>), Hudl StatsBomb (<code>0.78</code>, <code>0.7835</code> in open data), Wyscout (<code>0.76</code>), and WoSo.Live Surrogate V4.0 (<code>0.755</code>)—so cross-provider totals are not strictly interchangeable unless penalties are removed (<code>npxG</code>).</li>
-<li><strong>Possession Totals &amp; Exclusions:</strong> Shot values are summed directly rather than capped per possession (<span class="math inline">\(1 - \prod(1 - \mathrm{xG})\)</span>), meaning rebound sequences within a single possession can exceed <code>1.00 xG</code> (unlike historical FBref or StatsBomb cumulative xG). Own goals carry <code>0.00</code> xG, and penalty shoot-out kicks are excluded from match totals.</li>
+<li><strong>Canonical Probability Standard (<span class="math inline">\(P(\text{goal})\)</span>):</strong> Rather than picking one arbitrary provider baseline or subtracting league averages, <strong>Universal Calibrated xG &amp; xGOT (V5.0)</strong> aligns all disparate upstream feeds onto true conditional goal probability (<span class="math inline">\(E[\text{goal} \mid \text{xG}] = \text{xG}\)</span>) while preserving immutable raw values (<code>xg_raw</code>, <code>xgot_raw</code>) and shot-level provenance (<code>xg_provider</code>, <code>xg_cal_version</code>).</li>
+<li><strong>Opta (<code>FotMob</code> and Opta-backed <code>SofaScore</code>):</strong> Non-penalty native <code>xG</code> and <code>xGOT</code> values are preserved verbatim. Leave-One-League-Out cross-validation across Opta competitions confirmed that Opta’s native women’s model is already well-calibrated out of the box.</li>
+<li><strong>SofaScore Provider 2:</strong> Recalibrated via a shared, strictly monotone smooth spline + Surrogate V5.0 stacker for <code>xG</code> and a logit-linear + Surrogate V5.0 stacker for <code>xGOT</code>. Pro and NCAA fixtures share the same provider recalibration curve so genuine cross-level finishing differences remain visible rather than artificially centered away.</li>
+<li><strong>Surrogate V5.0 Fallback:</strong> Upgraded two-stage GAM + XGBoost ensemble applied whenever native values are missing or zeroed. Stage-1 replaces fixed header rates with Law-of-Total-Probability marginalization via a spatial header-probability model when <code>body_part</code> is unknown; Stage-2 adds geometric goalmouth height-by-angle interaction (<code>ti(end_z_m, shot_angle)</code>) for post-shot <code>xGOT</code>.</li>
+<li><strong>Wyscout Lean-8 (<code>USL Super League</code>):</strong> Matched USL Super League fixtures use cross-fitted out-of-fold predictions from a causal, rebound-aware Lean-8 logistic model (incorporating rebound and prior-save timing cues while avoiding post-shot target leakage). Possession-level Wyscout analytics also compute <code>&lt;= 5s</code> attack-burst capped team xG alongside plain-sum shot xG.</li>
+<li><strong>Unified Women’s Penalty Calibration:</strong> Every in-play penalty across all providers is standardized to <code>0.755</code> pre-shot <code>xG</code> (matching observed women’s conversion) and placement-calibrated on-target penalty <code>xGOT</code> (<code>0.812</code> fallback when goalmouth placement is unavailable).</li>
+<li><strong>Possession Totals &amp; Exclusions:</strong> Match totals sum shot values directly across non-shootout events unless otherwise noted (meaning rebound sequences within a single possession can exceed <code>1.00 xG</code>). Own goals carry <code>0.00</code> xG, and penalty shoot-out kicks are excluded from match totals.</li>
 </ul>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -368,7 +372,7 @@ A guide to the quantitative models across WoSo.Live.
 <h3 class="anchored" data-anchor-id="goalkeeper-model-scope-tier-calibration">Goalkeeper Model Scope &amp; Tier Calibration</h3>
 <ul>
 <li><strong>Shot Exclusions:</strong> Goalkeeper Goals Prevented excludes penalties, own goals, penalty shoot-out kicks, and <code>"other"</code> body-part deflections so shot-stopping evaluations reflect open-play and set-piece strikes on frame.</li>
-<li><strong>Hierarchical Tier Calibration:</strong> Before Empirical Bayes updating, raw xGOT values are logit-calibrated across data tiers (<code>Pro_Club</code>, <code>Intl_UWCL</code>, and <code>NCAA</code>) and Chance Quality bins (<code>LD</code>, <code>MD</code>, <code>HD</code>) using penalized Newton shifts to harmonize provider scale differences without erasing cross-league talent differences.</li>
+<li><strong>Hierarchical Tier Calibration:</strong> Universal V5.0 harmonizes upstream <code>xGOT</code> across providers prior to goalkeeper aggregation. Before Empirical Bayes updating, those harmonized <code>xGOT</code> values pass through penalized Newton logit shifts across data tiers (<code>Pro_Club</code>, <code>Intl_UWCL</code>, and <code>NCAA</code>) and Chance Quality bins (<code>LD</code>, <code>MD</code>, <code>HD</code>) to stabilize residual scope differences without erasing cross-league talent differences.</li>
 </ul>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -509,11 +513,11 @@ A guide to the quantitative models across WoSo.Live.
 <li><strong>Rest Dynamics:</strong> Continuous cubic natural splines <span class="math inline">\(ns(df = 3)\)</span> on rest days, coalesced to a 7.0-day default.</li>
 <li><strong>Flight &amp; Minute Load:</strong> Continuous splines capturing acute travel mileage and accumulated fatigue.</li>
 </ul></li>
-<li><p><strong>Player &amp; Position-Specific Ridge Shrinkage:</strong> RAPM applies L2 Ridge regularization to isolate individual contributions independent of teammates and opponents. Regularization multipliers are structurally partitioned:</p>
+<li><p><strong>Player &amp; Position-Specific Ridge Shrinkage:</strong> RAPM applies L2 Ridge regularization to isolate individual contributions independent of teammates and opponents. Variance components (<span class="math inline">\(\sigma_W^2\)</span> residual stint variance and role-specific talent variances <span class="math inline">\(\sigma_{B,\text{outfield}}^2\)</span>, <span class="math inline">\(\sigma_{B,\text{GK}}^2\)</span>, <span class="math inline">\(\sigma_{B,\text{coach}}^2\)</span>) are estimated jointly via <strong>Joint Schur-Complement Empirical Bayes REML</strong> (accelerated via SQUAREM) alongside cross-validation on manageable cohort sizes, structurally partitioning regularization multipliers across three groups:</p>
 <ul>
 <li><strong>Outfielders:</strong> Standard baseline regularization (<span class="math inline">\(c_{outfield} = 1.0\)</span>).</li>
-<li><strong>Goalkeepers:</strong> Regularization multiplier <span class="math inline">\(c_{gk} \in [2.5, 7.5]\)</span> tuned via 10-fold cross-validation to account for post-shot variance.</li>
-<li><strong>Managers:</strong> Coach baseline multiplier <span class="math inline">\(c_{coach} \in [1.0, 20.0]\)</span> isolating tactical system effects.</li>
+<li><strong>Goalkeepers:</strong> Analytically derived REML multiplier (<span class="math inline">\(c_{gk}\)</span>) calibrated from the Empirical Bayes variance ratio to account for post-shot variance.</li>
+<li><strong>Managers:</strong> Analytically derived REML coach multiplier (<span class="math inline">\(c_{coach}\)</span>) isolating tactical system effects.</li>
 </ul></li>
 </ol>
 </section>
