@@ -76,7 +76,7 @@ parse_cli_args <- function(args) {
   opts <- list(
     leagues  = "ncaa",
     rapm_dir = "C:/Users/iflem/Documents/Work/RAPM_App",
-    site_dir = "C:/Users/iflem/OneDrive/Documents/woso_live/quarto_site"
+    site_dir = "C:/Users/iflem/Documents/Work/woso_live/quarto_site"
   )
   for (a in args) {
     if (grepl("^--leagues=", a)) {
