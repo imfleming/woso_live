@@ -85,10 +85,10 @@ cat(sprintf("[WWC Exporter] Output directory: %s\n", out_dir))
 
 # --- 2. LOAD OR INITIALIZE DECLARATIVE CONFIG ---
 default_uefa_rankings <- list(
-  "England" = 1L, "Sweden" = 2L, "Netherlands" = 3L, "Norway" = 4L, "Italy" = 5L,
-  "Austria" = 6L, "Iceland" = 7L, "Republic of Ireland" = 8L, "Switzerland" = 9L,
-  "Poland" = 10L, "Scotland" = 11L, "Wales" = 12L, "Serbia" = 13L, "Ukraine" = 14L,
-  "Portugal" = 15L, "Slovenia" = 16L, "Belgium" = 17L, "Czech Republic" = 18L,
+  "England" = 1L, "Norway" = 2L, "Netherlands" = 3L, "Italy" = 4L, "Republic of Ireland" = 5L,
+  "Sweden" = 6L, "Iceland" = 7L, "Austria" = 8L, "Slovenia" = 9L,
+  "Poland" = 10L, "Serbia" = 11L, "Ukraine" = 12L, "Switzerland" = 13L, "Scotland" = 14L,
+  "Wales" = 15L, "Portugal" = 16L, "Belgium" = 17L, "Czech Republic" = 18L,
   "Finland" = 19L, "Northern Ireland" = 20L, "Turkey" = 21L, "Slovakia" = 22L,
   "Israel" = 23L, "Albania" = 24L, "Romania" = 25L, "Greece" = 26L, "Belarus" = 27L,
   "Hungary" = 28L, "Croatia" = 29L, "Kosovo" = 30L, "Lithuania" = 31L, "Kazakhstan" = 32L
@@ -209,6 +209,7 @@ default_config <- function() {
     draw_rules = list(
       groups = list("A", "B", "C", "D", "E", "F", "G", "H"),
       host_group = "A",
+      uefa_min_per_group = 1L,
       uefa_max_per_group = 2L,
       non_uefa_max_per_group = 1L,
       max_retries = 200L

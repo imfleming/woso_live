@@ -118,10 +118,10 @@ const FIFA_TO_MARTJ42 = {
 };
 
 const DEFAULT_UEFA_RANKINGS = {
-  "England": 1, "Sweden": 2, "Netherlands": 3, "Norway": 4, "Italy": 5,
-  "Austria": 6, "Iceland": 7, "Republic of Ireland": 8, "Switzerland": 9,
-  "Poland": 10, "Scotland": 11, "Wales": 12, "Serbia": 13, "Ukraine": 14,
-  "Portugal": 15, "Slovenia": 16, "Belgium": 17, "Czech Republic": 18,
+  "England": 1, "Norway": 2, "Netherlands": 3, "Italy": 4, "Republic of Ireland": 5,
+  "Sweden": 6, "Iceland": 7, "Austria": 8, "Slovenia": 9,
+  "Poland": 10, "Serbia": 11, "Ukraine": 12, "Switzerland": 13, "Scotland": 14,
+  "Wales": 15, "Portugal": 16, "Belgium": 17, "Czech Republic": 18,
   "Finland": 19, "Northern Ireland": 20, "Turkey": 21, "Slovakia": 22,
   "Israel": 23, "Albania": 24, "Romania": 25, "Greece": 26, "Belarus": 27,
   "Hungary": 28, "Croatia": 29, "Kosovo": 30, "Lithuania": 31, "Kazakhstan": 32
@@ -957,6 +957,7 @@ function finalizePrecomputedOdds() {
   const payload = JSON.parse(fs.readFileSync(PAYLOAD_PATH, "utf8"));
   const cfg = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
   payload.config = cfg;
+  if (cfg.uefa_rankings) payload.uefa_rankings = cfg.uefa_rankings;
 
   const engineJs = extractAppEngineJs(QMD_PATH);
   const sandbox = {
@@ -1156,6 +1157,8 @@ async function syncResults() {
     fallback_lambda: existingCfg.fallback_lambda ?? 1.25,
     fallback_wwr: existingCfg.fallback_wwr ?? 1300,
     aliases,
+    ...(existingCfg.fifa_rankings_as_of ? { fifa_rankings_as_of: existingCfg.fifa_rankings_as_of } : {}),
+    ...(existingCfg.fifa_rankings ? { fifa_rankings: existingCfg.fifa_rankings } : {}),
     uefa_rankings: uefaRankings,
     confed_teams: confedTeams,
     direct_qualifiers: dq,
