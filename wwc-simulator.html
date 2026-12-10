@@ -1180,7 +1180,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         <div class="wwc-stage-head">
           <h4 id="global_heading">Inter-Confederation Play-offs (Nov-Dec 2026 &amp; Feb 2027)</h4>
           <button id="btn_global" class="wwc-btn wwc-btn-primary" type="button" disabled="">Simulate Inter-Confed</button>
-          <span class="wwc-stage-note" id="global_note">Top 2 from the 6-team Preliminary Group join 4 seeded/direct entrants in 3 confederation-separated Final Knockouts.</span>
+          <span class="wwc-stage-note" id="global_note">Top 2 from the 6-team Preliminary Group join 4 Phase 2 entrants; top 3 by FIFA Women's World Ranking are seeded into 3 confederation-separated Final Knockouts.</span>
         </div>
         <div id="global_ui">
           <div class="wwc-placeholder-box">Simulate UEFA &amp; CONCACAF first (or click <strong>Quick Sim All Tournaments</strong>) to populate the 10-team Inter-Confederation Play-offs.</div>
@@ -1192,7 +1192,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         <div class="wwc-stage-head">
           <h4 id="final_heading">Final World Cup Draw &amp; Bracket (Brazil 2027)</h4>
           <button id="btn_draw" class="wwc-btn wwc-btn-dark" type="button" disabled="">Simulate World Cup</button>
-          <span class="wwc-stage-note">Pots seeded by Net Strength ranking (Brazil anchored in Pot 1 / Group A); max 2 UEFA &amp; max 1 non-UEFA per group.</span>
+          <span class="wwc-stage-note">Pots seeded by FIFA Women's World Ranking (host Brazil in Pot 1 / Group A; 3 Inter-Confederation Play-off winners in Pot 4); 1–2 UEFA &amp; max 1 non-UEFA per group.</span>
         </div>
         <div id="wwc_wrapper_ui">
           <div class="wwc-placeholder-box">Resolve Inter-Confederation Play-offs (or click <strong>Quick Sim All Tournaments</strong>) to execute the 32-team Draw, Group Stage &amp; Knockout Bracket.</div>
@@ -1497,7 +1497,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     const polr = models.wwr_polr || {};
     const teamsMap = poisson.teams || {};
     const ratingsMap = polr.ratings || {};
-    const uefaMap = (payload && payload.uefa_rankings) || {};
+    const uefaMap = Object.assign({}, (payload && payload.uefa_rankings) || {}, (cfg && cfg.uefa_rankings) || {});
     const rawAliases = Object.assign({}, cfg.aliases || {}, (payload && payload.aliases) || {});
     const reverseAliases = {};
     Object.keys(rawAliases).forEach(k => {
@@ -1517,6 +1517,14 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     wwrRows.forEach(r => {
       if (r && r.team) wwrRankMap[r.team] = Number(r.rank);
     });
+
+    const fifaRankMap = Object.create(null);
+    const rawFifaRanks = (cfg && cfg.fifa_rankings) || {};
+    Object.keys(rawFifaRanks).forEach(t => {
+      const v = Number(rawFifaRanks[t]);
+      if (Number.isFinite(v)) fifaRankMap[t] = v;
+    });
+    const hasFifaRanks = Object.keys(fifaRankMap).length > 0;
 
     // Build complete confederation lookup (checking direct names and aliases)
     const confedMap = Object.create(null);
@@ -1562,6 +1570,20 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     function getAdvRank(team) {
       const key = resolveKey(team, advRankMap);
       return key ? advRankMap[key] : Infinity;
+    }
+
+    function getWwrRank(team) {
+      const key = resolveKey(team, wwrRankMap);
+      return key ? wwrRankMap[key] : Infinity;
+    }
+
+    function getFifaRank(team) {
+      if (hasFifaRanks) {
+        const key = resolveKey(team, fifaRankMap);
+        if (key) return fifaRankMap[key];
+        return 1000 + getWwrRank(team);
+      }
+      return getWwrRank(team);
     }
 
     function getUefaRank(team) {
@@ -2185,7 +2207,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       const conmebol = icCfg.conmebol || ["Ecuador", "Venezuela"];
       const ofc = icCfg.ofc || "Papua New Guinea";
 
-      const cSorted = conmebol.slice().sort((a, b) => getAdvRank(a) - getAdvRank(b));
+      const cSorted = conmebol.slice().sort((a, b) => (getFifaRank(a) - getFifaRank(b)) || (getWwrRating(b) - getWwrRating(a)));
       const conmebolHigher = icCfg.conmebol_bye || cSorted[0];
       const conmebolLower = icCfg.conmebol_prelim || cSorted[1];
 
@@ -2267,7 +2289,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         const uefaSlot = Array.isArray(uefaPlayoff) ? uefaPlayoff[0] : uefaPlayoff;
         const finalPool = [...prelimAdv, ...concacafPlayoff, uefaSlot, conmebolHigher]
           .slice()
-          .sort((a, b) => getAdvRank(a) - getAdvRank(b));
+          .sort((a, b) => (getFifaRank(a) - getFifaRank(b)) || (getWwrRating(b) - getWwrRating(a)));
 
         const seeds = finalPool.slice(0, 3);
         const unseeded = finalPool.slice(3, 6);
@@ -2462,7 +2484,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       return field;
     }
 
-    function assignPots(field32) {
+    function assignPots(field32, playoffQualifiers) {
       const wf = cfg.wwc_final || {};
       if (wf.pots && wf.pots.Pot1 && wf.pots.Pot2 && wf.pots.Pot3 && wf.pots.Pot4) {
         return {
@@ -2473,16 +2495,22 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         };
       }
       const host = cfg.host_team || "Brazil";
-      const sorted = field32
-        .filter(t => t !== host)
-        .map(t => ({ t, r: getAdvRank(t) }))
-        .sort((a, b) => (a.r - b.r))
-        .map(x => x.t);
+      const playoffSet = new Set(Array.isArray(playoffQualifiers) ? playoffQualifiers : []);
+      playoffSet.delete(host);
+      const sortByFifa = (a, b) => (getFifaRank(a) - getFifaRank(b)) || (getWwrRating(b) - getWwrRating(a));
+      const directSorted = field32
+        .filter(t => t !== host && !playoffSet.has(t))
+        .slice()
+        .sort(sortByFifa);
+      const playoffSorted = field32
+        .filter(t => t !== host && playoffSet.has(t))
+        .slice()
+        .sort(sortByFifa);
       return {
-        Pot1: [host, ...sorted.slice(0, 7)],
-        Pot2: sorted.slice(7, 15),
-        Pot3: sorted.slice(15, 23),
-        Pot4: sorted.slice(23, 31)
+        Pot1: [host, ...directSorted.slice(0, 7)],
+        Pot2: directSorted.slice(7, 15),
+        Pot3: directSorted.slice(15, 23),
+        Pot4: [...directSorted.slice(23), ...playoffSorted]
       };
     }
 
@@ -2507,9 +2535,15 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       const gNames = rules.groups || ["A", "B", "C", "D", "E", "F", "G", "H"];
       const hostTeam = cfg.host_team || "Brazil";
       const hostGroup = rules.host_group || "A";
+      const uefaMin = Number(rules.uefa_min_per_group ?? 1);
       const uefaMax = Number(rules.uefa_max_per_group ?? 2);
       const nonUefaMax = Number(rules.non_uefa_max_per_group ?? 1);
       const maxRetries = Number(rules.max_retries ?? 200);
+
+      const allPotTeams = [...(pots.Pot1 || []), ...(pots.Pot2 || []), ...(pots.Pot3 || []), ...(pots.Pot4 || [])];
+      let totalUefa = 0;
+      for (let i = 0; i < allPotTeams.length; i++) if (getTeamConfed(allPotTeams[i]) === "UEFA") totalUefa++;
+      const enforceUefaMin = uefaMin > 0 && totalUefa >= gNames.length * uefaMin;
 
       for (let attempt = 0; attempt < maxRetries; attempt++) {
         const groups = {};
@@ -2553,6 +2587,17 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
             }
           }
           if (!success) break;
+        }
+        if (success && enforceUefaMin) {
+          for (let gi = 0; gi < gNames.length; gi++) {
+            const grp = groups[gNames[gi]];
+            let uCnt = 0;
+            for (let k = 0; k < grp.length; k++) if (getTeamConfed(grp[k]) === "UEFA") uCnt++;
+            if (uCnt < uefaMin) {
+              success = false;
+              break;
+            }
+          }
         }
         if (success) return groups;
       }
@@ -2650,7 +2695,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       const concacaf = (man.concacaf && man.concacaf.isResolved) ? man.concacaf : simConcacafStage(false);
       const global = (man.global && man.global.isResolved) ? man.global : simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, false);
       const field32 = assembleField32(caf.direct, concacaf.direct, uefa.direct, global.qualifiers);
-      const pots = assignPots(field32);
+      const pots = assignPots(field32, global.qualifiers);
       const groups = simulateGroupDraw(pots);
       const groupStage = simWwcGroupStage(groups);
       const bracket = simWwcKnockoutStage(groupStage.advancing);
@@ -2690,7 +2735,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         const field32 = assembleField32(caf.direct, concacaf.direct, uefa.direct, icpo.qualifiers);
         for (let i = 0; i < field32.length; i++) bump(field32[i], "qual");
 
-        const pots = assignPots(field32);
+        const pots = assignPots(field32, icpo.qualifiers);
         const groups = simulateGroupDraw(pots);
         const groupRes = simWwcGroupStage(groups);
         const bracket = simWwcKnockoutStage(groupRes.advancing);
@@ -2727,6 +2772,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       advRows,
       getTeamConfed,
       getAdvRank,
+      getWwrRank,
+      getFifaRank,
       getUefaRank,
       getWwrRating,
       getPoissonPair,
@@ -3879,7 +3926,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/woso\.live");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
