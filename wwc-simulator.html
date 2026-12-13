@@ -1192,7 +1192,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         <div class="wwc-stage-head">
           <h4 id="final_heading">Final World Cup Draw &amp; Bracket (Brazil 2027)</h4>
           <button id="btn_draw" class="wwc-btn wwc-btn-dark" type="button" disabled="">Simulate World Cup</button>
-          <span class="wwc-stage-note">Pots seeded by FIFA Women's World Ranking (host Brazil in Pot 1 / Group A; 3 Inter-Confederation Play-off winners in Pot 4); 1–2 UEFA &amp; max 1 non-UEFA per group.</span>
+          <span class="wwc-stage-note" id="final_note">Pots seeded by FIFA Women's World Ranking (host Brazil in Pot 1 / Group A; 3 Inter-Confederation Play-off winners in Pot 4); 1–2 UEFA &amp; max 1 non-UEFA per group.</span>
         </div>
         <div id="wwc_wrapper_ui">
           <div class="wwc-placeholder-box">Resolve Inter-Confederation Play-offs (or click <strong>Quick Sim All Tournaments</strong>) to execute the 32-team Draw, Group Stage &amp; Knockout Bracket.</div>
@@ -2284,7 +2284,13 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       let finals;
       if (Array.isArray(icCfg.final_matches) && icCfg.final_matches.length === 3 &&
           icCfg.final_matches.every(m => m.t1 && m.t2)) {
-        finals = icCfg.final_matches.map(m => simSingleMatchSpec(m, null, fastMode));
+        finals = icCfg.final_matches.map(m => {
+          const res = simSingleMatchSpec(m, null, fastMode);
+          if (!fastMode && m.path && m.target_group) {
+            res.dateLabel = `Path ${m.path} → Group ${m.target_group}`;
+          }
+          return res;
+        });
       } else {
         const uefaSlot = Array.isArray(uefaPlayoff) ? uefaPlayoff[0] : uefaPlayoff;
         const finalPool = [...prelimAdv, ...concacafPlayoff, uefaSlot, conmebolHigher]
@@ -2360,7 +2366,13 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       });
 
       const prelimStandings = sortPrelimStandings(prelimTeams.map(t => stats[t]), playedMatches, true);
-      const finals = Array.isArray(icCfg.final_matches) ? icCfg.final_matches.map(m => singleToSnapshotCard(m)) : [];
+      const finals = Array.isArray(icCfg.final_matches)
+        ? icCfg.final_matches.map(m => {
+            const card = singleToSnapshotCard(m, "Feb–Mar 2027");
+            if (m.path && m.target_group) card.dateLabel = `Path ${m.path} → Group ${m.target_group}`;
+            return card;
+          })
+        : [];
 
       return {
         qualifiers: (icCfg.qualifiers || []).slice(),
@@ -2524,12 +2536,45 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       return arr;
     }
 
-    function simulateGroupDraw(pots) {
+    function resolveDrawnGroups(playoffQualifiers, pots) {
       const wf = cfg.wwc_final || {};
-      if (wf.groups && wf.groups.A && wf.groups.H) {
-        const out = {};
-        Object.keys(wf.groups).forEach(k => { out[k] = wf.groups[k].slice(); });
-        return out;
+      if (!(wf.groups && wf.groups.A && wf.groups.H)) return null;
+      const poArr = Array.isArray(playoffQualifiers) ? playoffQualifiers : [];
+      const poSlots = wf.po_slots || {};
+      const potPool = pots
+        ? new Set([...(pots.Pot1 || []), ...(pots.Pot2 || []), ...(pots.Pot3 || []), ...(pots.Pot4 || [])])
+        : null;
+      const resolvePo = (token, idx) => {
+        if (poArr[idx]) return poArr[idx];
+        const meta = poSlots[token];
+        if (potPool && meta && Array.isArray(meta.teams)) {
+          const hit = meta.teams.find(t => potPool.has(t));
+          if (hit) return hit;
+        }
+        return null;
+      };
+      const poMap = {
+        PO1: resolvePo("PO1", 0),
+        PO2: resolvePo("PO2", 1),
+        PO3: resolvePo("PO3", 2)
+      };
+      const gOrder = (cfg.draw_rules && Array.isArray(cfg.draw_rules.groups) && cfg.draw_rules.groups.length === 8)
+        ? cfg.draw_rules.groups
+        : Object.keys(wf.groups).sort();
+      const out = {};
+      for (let gi = 0; gi < gOrder.length; gi++) {
+        const g = gOrder[gi];
+        const list = wf.groups[g] || [];
+        out[g] = list.map(slot => (Object.prototype.hasOwnProperty.call(poMap, slot) && poMap[slot]) ? poMap[slot] : slot);
+      }
+      return out;
+    }
+
+    function simulateGroupDraw(pots, playoffQualifiers) {
+      const drawn = resolveDrawnGroups(playoffQualifiers, pots);
+      if (drawn) {
+        const allResolved = Object.values(drawn).every(arr => arr.length === 4 && arr.every(t => t && !/^PO[1-3]$/.test(t)));
+        if (allResolved) return drawn;
       }
       const rules = cfg.draw_rules || {};
       const gNames = rules.groups || ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -2696,7 +2741,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       const global = (man.global && man.global.isResolved) ? man.global : simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, false);
       const field32 = assembleField32(caf.direct, concacaf.direct, uefa.direct, global.qualifiers);
       const pots = assignPots(field32, global.qualifiers);
-      const groups = simulateGroupDraw(pots);
+      const groups = simulateGroupDraw(pots, global.qualifiers);
       const groupStage = simWwcGroupStage(groups);
       const bracket = simWwcKnockoutStage(groupStage.advancing);
       return { caf, uefa, concacaf, global, field32, pots, groups, groupStage, bracket };
@@ -2736,7 +2781,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         for (let i = 0; i < field32.length; i++) bump(field32[i], "qual");
 
         const pots = assignPots(field32, icpo.qualifiers);
-        const groups = simulateGroupDraw(pots);
+        const groups = simulateGroupDraw(pots, icpo.qualifiers);
         const groupRes = simWwcGroupStage(groups);
         const bracket = simWwcKnockoutStage(groupRes.advancing);
 
@@ -2793,6 +2838,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       getActiveTeamStatuses,
       assembleField32,
       assignPots,
+      resolveDrawnGroups,
       simulateGroupDraw,
       simWwcGroupStage,
       simWwcKnockoutStage,
@@ -3031,7 +3077,11 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       rightColHtml = `<div><div class="wwc-col-title">Morocco Preliminary Schedule (9 Matches)</div><div class="wwc-grid-3" style="gap:0.5rem;">${prelimCards}</div></div>`;
     }
 
-    const hdrTitle = g.completed ? "Inter-Confederation Play-offs (Settled)" : (g.isSnapshot ? "Inter-Confederation Play-offs — Morocco Phase 1 Live Standings" : "Inter-Confederation Play-offs Results");
+    const hdrTitle = g.completed
+      ? "Inter-Confederation Play-offs (Settled)"
+      : (g.isSnapshot
+          ? ((g.finals && g.finals.length > 0) ? "Inter-Confederation Play-offs — Phase 1 Settled & Phase 2 Draw" : "Inter-Confederation Play-offs — Morocco Phase 1 Live Standings")
+          : "Inter-Confederation Play-offs Results");
     el.innerHTML = `<div class="wwc-settled-card">` +
       `<div class="wwc-card-header-teal"><span>${hdrTitle}</span><span style="font-size:0.82rem; font-weight:600;">Hover or click any team to inspect match scores</span></div>` +
       `<div class="wwc-card-body">` +
@@ -3047,6 +3097,51 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     const f = STATE.sim.finalSim;
     const el = document.getElementById("wwc_wrapper_ui");
     if (!f) {
+      const wf = STATE.ctx && STATE.ctx.cfg && STATE.ctx.cfg.wwc_final;
+      if (wf && wf.groups && wf.groups.A && wf.groups.H) {
+        const poSlots = wf.po_slots || {};
+        const resolvedIcpo = (STATE.sim.global && STATE.sim.global.isResolved) ? (STATE.sim.global.qualifiers || []) : [];
+        const groups = STATE.ctx.resolveDrawnGroups(resolvedIcpo);
+        const gOrder = (STATE.ctx.cfg.draw_rules && Array.isArray(STATE.ctx.cfg.draw_rules.groups) && STATE.ctx.cfg.draw_rules.groups.length === 8)
+          ? STATE.ctx.cfg.draw_rules.groups
+          : Object.keys(groups).sort();
+        const drawnHtml = gOrder.map(g => {
+          const rawList = wf.groups[g] || [];
+          const list = groups[g] || [];
+          const rowsHtml = list.map((slotVal, idx) => {
+            const rawSlot = rawList[idx];
+            const isPoPending = /^PO[1-3]$/.test(String(slotVal));
+            const isPoSim = !isPoPending && /^PO[1-3]$/.test(String(rawSlot));
+            let label = slotVal;
+            let rightHtml = "";
+            if (isPoPending) {
+              const meta = poSlots[slotVal];
+              label = (meta && meta.label) ? meta.label : slotVal;
+              rightHtml = `<span class="wwc-badge wwc-badge-partial">ICPO</span>`;
+            } else if (isPoSim) {
+              rightHtml = `<span class="wwc-badge wwc-badge-sim">ICPO SIM</span>`;
+            } else {
+              const r = STATE.ctx.getFifaRank(slotVal);
+              if (Number.isFinite(r) && r < 1000) {
+                rightHtml = `<span class="wwc-team-score">#${r}</span>`;
+              }
+            }
+            const topCls = idx < list.length - 1 ? " team-top" : "";
+            const nameCls = isPoPending ? ' style="color:#7C2D12; font-weight:600;"' : "";
+            return `<div class="wwc-team-node${topCls}"><span${nameCls}>${escapeHtml(label)}</span>${rightHtml}</div>`;
+          }).join("");
+          return `<div class="wwc-group-card">` +
+            `<div class="wwc-card-header-teal" style="padding:0.42rem 0.7rem; font-size:0.9rem;"><span>Group ${escapeHtml(g)}</span></div>` +
+            rowsHtml +
+            `</div>`;
+        }).join("");
+        el.innerHTML = `<div class="wwc-settled-card" style="margin-bottom:0.9rem;">` +
+          `<div class="wwc-card-header-teal"><span>Official 2027 World Cup Groups (Drawn Dec 11, 2026 in Rio de Janeiro)</span><span style="font-size:0.82rem; font-weight:600;">29 Qualified + 3 ICPO Slots · FIFA Ranks Shown</span></div>` +
+          `<div class="wwc-card-body"><div class="wwc-grid-4">${drawnHtml}</div></div>` +
+          `</div>` +
+          `<div class="wwc-placeholder-box">Simulate Inter-Confederation Play-offs and click <strong>Simulate World Cup</strong> (or click <strong>Quick Sim All Tournaments</strong>) to simulate all 48 Group Stage matches and the Knockout Bracket.</div>`;
+        return;
+      }
       el.innerHTML = `<div class="wwc-placeholder-box">Resolve Inter-Confederation Play-offs (or click <strong>Quick Sim All Tournaments</strong>) to execute the 32-team Draw, Group Stage &amp; Knockout Bracket.</div>`;
       return;
     }
@@ -3818,6 +3913,16 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       }
       if (cfg.inter_confed && cfg.inter_confed.label) {
         document.getElementById("global_heading").textContent = `${cfg.inter_confed.label}${cfg.inter_confed.window ? " (" + cfg.inter_confed.window + ")" : ""}`;
+        if (Array.isArray(cfg.inter_confed.final_matches) && cfg.inter_confed.final_matches.length === 3) {
+          document.getElementById("global_note").textContent = "Phase 1 settled (Ghana & South Africa advance); Phase 2 single-match finals decide the last 3 slots for Groups A, D, and E.";
+        }
+      }
+      if (cfg.wwc_final && cfg.wwc_final.groups) {
+        document.getElementById("final_heading").textContent = "2027 Women's World Cup Groups & Bracket (Brazil 2027)";
+        const finalNoteEl = document.getElementById("final_note");
+        if (finalNoteEl) {
+          finalNoteEl.textContent = "Official groups drawn Dec 11, 2026 in Rio de Janeiro; Inter-Confederation Play-off Paths 1–3 feed directly into Groups A, D, and E.";
+        }
       }
 
       // Auto-populate live stage snapshots / completed stages from config

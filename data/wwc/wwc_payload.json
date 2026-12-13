@@ -3702,9 +3702,9 @@
     "Kazakhstan": 32
   },
   "precomputed_odds": {
-    "generated_utc": "2026-12-10T13:46:09Z",
+    "generated_utc": "2026-12-13T00:34:37Z",
     "iterations": 10000,
-    "as_of_label": "Live Sync · 2026-12-06 (29/32 Qualified)",
+    "as_of_label": "Live Sync · 2026-12-13 (29/32 Qualified · Groups Drawn)",
     "playoff_3slots": [
       {
         "team": "Austria",
@@ -3753,11 +3753,11 @@
         "prob": 1
       },
       {
-        "team": "United States",
+        "team": "England",
         "prob": 1
       },
       {
-        "team": "England",
+        "team": "United States",
         "prob": 1
       },
       {
@@ -3773,19 +3773,11 @@
         "prob": 1
       },
       {
-        "team": "Japan",
-        "prob": 1
-      },
-      {
         "team": "Denmark",
         "prob": 1
       },
       {
-        "team": "Netherlands",
-        "prob": 1
-      },
-      {
-        "team": "Italy",
+        "team": "Japan",
         "prob": 1
       },
       {
@@ -3793,7 +3785,11 @@
         "prob": 1
       },
       {
-        "team": "Brazil",
+        "team": "Italy",
+        "prob": 1
+      },
+      {
+        "team": "Netherlands",
         "prob": 1
       },
       {
@@ -3801,7 +3797,7 @@
         "prob": 1
       },
       {
-        "team": "Iceland",
+        "team": "Brazil",
         "prob": 1
       },
       {
@@ -3809,7 +3805,7 @@
         "prob": 1
       },
       {
-        "team": "Republic of Ireland",
+        "team": "Iceland",
         "prob": 1
       },
       {
@@ -3817,11 +3813,7 @@
         "prob": 1
       },
       {
-        "team": "Colombia",
-        "prob": 1
-      },
-      {
-        "team": "Mexico",
+        "team": "Republic of Ireland",
         "prob": 1
       },
       {
@@ -3829,11 +3821,15 @@
         "prob": 1
       },
       {
-        "team": "Algeria",
+        "team": "Colombia",
         "prob": 1
       },
       {
         "team": "Cameroon",
+        "prob": 1
+      },
+      {
+        "team": "Algeria",
         "prob": 1
       },
       {
@@ -3846,6 +3842,10 @@
       },
       {
         "team": "Malawi",
+        "prob": 1
+      },
+      {
+        "team": "Mexico",
         "prob": 1
       },
       {
@@ -3866,112 +3866,116 @@
       },
       {
         "team": "Austria",
-        "prob": 0.7191
-      },
-      {
-        "team": "Venezuela",
-        "prob": 0.6746
+        "prob": 0.7969
       },
       {
         "team": "Ghana",
-        "prob": 0.5284
+        "prob": 0.6457
+      },
+      {
+        "team": "Venezuela",
+        "prob": 0.6014
       },
       {
         "team": "South Africa",
-        "prob": 0.4852
+        "prob": 0.3986
       },
       {
         "team": "Haiti",
-        "prob": 0.376
+        "prob": 0.3543
       },
       {
         "team": "El Salvador",
-        "prob": 0.2167
+        "prob": 0.2031
       }
     ],
     "champions": [
       {
         "team": "Spain",
-        "win_prob": 0.2747
-      },
-      {
-        "team": "United States",
-        "win_prob": 0.1526
+        "win_prob": 0.2857
       },
       {
         "team": "England",
-        "win_prob": 0.128
+        "win_prob": 0.151
+      },
+      {
+        "team": "United States",
+        "win_prob": 0.1407
       },
       {
         "team": "Germany",
-        "win_prob": 0.1193
+        "win_prob": 0.1223
       },
       {
         "team": "France",
-        "win_prob": 0.0682
+        "win_prob": 0.0646
       },
       {
         "team": "Sweden",
-        "win_prob": 0.0496
-      },
-      {
-        "team": "Japan",
-        "win_prob": 0.0344
+        "win_prob": 0.0396
       },
       {
         "team": "Denmark",
-        "win_prob": 0.034
+        "win_prob": 0.0349
       },
       {
-        "team": "Netherlands",
-        "win_prob": 0.0291
-      },
-      {
-        "team": "Italy",
-        "win_prob": 0.0272
+        "team": "Japan",
+        "win_prob": 0.0303
       },
       {
         "team": "Norway",
-        "win_prob": 0.0263
+        "win_prob": 0.028
       },
       {
-        "team": "Brazil",
-        "win_prob": 0.0242
+        "team": "Italy",
+        "win_prob": 0.0248
+      },
+      {
+        "team": "Netherlands",
+        "win_prob": 0.0233
       },
       {
         "team": "Canada",
-        "win_prob": 0.0213
+        "win_prob": 0.0231
       },
       {
-        "team": "Iceland",
-        "win_prob": 0.0039
+        "team": "Brazil",
+        "win_prob": 0.0204
       },
       {
         "team": "Australia",
+        "win_prob": 0.0038
+      },
+      {
+        "team": "Iceland",
         "win_prob": 0.0033
       },
       {
-        "team": "Republic of Ireland",
-        "win_prob": 0.0015
-      },
-      {
         "team": "Argentina",
-        "win_prob": 0.0008
+        "win_prob": 0.0016
       },
       {
-        "team": "Colombia",
-        "win_prob": 0.0007
-      },
-      {
-        "team": "Mexico",
-        "win_prob": 0.0006
+        "team": "Republic of Ireland",
+        "win_prob": 0.0011
       },
       {
         "team": "North Korea",
-        "win_prob": 0.0002
+        "win_prob": 0.0006
+      },
+      {
+        "team": "Colombia",
+        "win_prob": 0.0005
       },
       {
         "team": "Austria",
+        "win_prob": 0.0002
+      },
+      {
+        "team": "Cameroon",
+        "win_prob": 0.0001
+      },
+      {
+        "team": "Venezuela",
         "win_prob": 0.0001
       }
     ],
@@ -3981,230 +3985,241 @@
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 99.2,
-        "qfPct": 78.99,
-        "sfPct": 57.53,
-        "finPct": 39.94,
-        "champPct": 27.47
-      },
-      {
-        "team": "United States",
-        "confed": "CONCACAF",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "r16Pct": 96.18,
-        "qfPct": 68.63,
-        "sfPct": 43.67,
-        "finPct": 26.66,
-        "champPct": 15.26
+        "r16Pct": 99.41,
+        "qfPct": 80.69,
+        "sfPct": 61.47,
+        "finPct": 42.51,
+        "champPct": 28.57
       },
       {
         "team": "England",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 97.81,
-        "qfPct": 67.37,
-        "sfPct": 40.97,
-        "finPct": 23.88,
-        "champPct": 12.8
+        "r16Pct": 95,
+        "qfPct": 77.91,
+        "sfPct": 50.7,
+        "finPct": 28.74,
+        "champPct": 15.1
+      },
+      {
+        "team": "United States",
+        "confed": "CONCACAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 92.85,
+        "qfPct": 65.73,
+        "sfPct": 41.55,
+        "finPct": 25.25,
+        "champPct": 14.07
       },
       {
         "team": "Germany",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 97.5,
-        "qfPct": 67.35,
-        "sfPct": 40.49,
-        "finPct": 23.03,
-        "champPct": 11.93
+        "r16Pct": 98.46,
+        "qfPct": 73.85,
+        "sfPct": 45.02,
+        "finPct": 22.65,
+        "champPct": 12.23
       },
       {
         "team": "France",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 95.44,
-        "qfPct": 59.56,
-        "sfPct": 30.68,
-        "finPct": 15.19,
-        "champPct": 6.82
+        "r16Pct": 97.39,
+        "qfPct": 55.26,
+        "sfPct": 28.1,
+        "finPct": 14.86,
+        "champPct": 6.46
       },
       {
         "team": "Sweden",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 89.75,
-        "qfPct": 50.06,
-        "sfPct": 25.58,
-        "finPct": 11.44,
-        "champPct": 4.96
-      },
-      {
-        "team": "Japan",
-        "confed": "AFC",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "r16Pct": 89.52,
-        "qfPct": 47.86,
-        "sfPct": 21.63,
-        "finPct": 9.27,
-        "champPct": 3.44
+        "r16Pct": 80.66,
+        "qfPct": 45.27,
+        "sfPct": 21.53,
+        "finPct": 9.25,
+        "champPct": 3.96
       },
       {
         "team": "Denmark",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 89.36,
-        "qfPct": 45.23,
-        "sfPct": 21.04,
-        "finPct": 8.52,
-        "champPct": 3.4
+        "r16Pct": 83.32,
+        "qfPct": 54.23,
+        "sfPct": 22.87,
+        "finPct": 9.84,
+        "champPct": 3.49
       },
       {
-        "team": "Netherlands",
-        "confed": "UEFA",
+        "team": "Japan",
+        "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 89.64,
-        "qfPct": 44.98,
-        "sfPct": 20.21,
-        "finPct": 8.08,
-        "champPct": 2.91
-      },
-      {
-        "team": "Italy",
-        "confed": "UEFA",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "r16Pct": 83.75,
-        "qfPct": 40.13,
-        "sfPct": 17.74,
-        "finPct": 7.47,
-        "champPct": 2.72
+        "r16Pct": 86.82,
+        "qfPct": 38.83,
+        "sfPct": 17.66,
+        "finPct": 7.19,
+        "champPct": 3.03
       },
       {
         "team": "Norway",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 86.79,
-        "qfPct": 41.85,
-        "sfPct": 18.66,
-        "finPct": 7.34,
-        "champPct": 2.63
+        "r16Pct": 91.42,
+        "qfPct": 46.82,
+        "sfPct": 20.39,
+        "finPct": 8.13,
+        "champPct": 2.8
       },
       {
-        "team": "Brazil",
-        "confed": "CONMEBOL",
+        "team": "Italy",
+        "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 91.05,
-        "qfPct": 45.78,
-        "sfPct": 19.05,
-        "finPct": 6.91,
-        "champPct": 2.42
+        "r16Pct": 84.93,
+        "qfPct": 39.23,
+        "sfPct": 17.09,
+        "finPct": 7.03,
+        "champPct": 2.48
+      },
+      {
+        "team": "Netherlands",
+        "confed": "UEFA",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 85.37,
+        "qfPct": 36.24,
+        "sfPct": 15.48,
+        "finPct": 6.14,
+        "champPct": 2.33
       },
       {
         "team": "Canada",
         "confed": "CONCACAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 84.04,
-        "qfPct": 38.87,
-        "sfPct": 16.36,
-        "finPct": 6.29,
-        "champPct": 2.13
+        "r16Pct": 84.05,
+        "qfPct": 38.17,
+        "sfPct": 17.21,
+        "finPct": 6.76,
+        "champPct": 2.31
       },
       {
-        "team": "Iceland",
-        "confed": "UEFA",
+        "team": "Brazil",
+        "confed": "CONMEBOL",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 68.72,
-        "qfPct": 22.03,
-        "sfPct": 6.71,
-        "finPct": 1.64,
-        "champPct": 0.39
+        "r16Pct": 94.97,
+        "qfPct": 43.34,
+        "sfPct": 13.96,
+        "finPct": 5.58,
+        "champPct": 2.04
       },
       {
         "team": "Australia",
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 65.08,
-        "qfPct": 20.51,
-        "sfPct": 6.3,
-        "finPct": 1.59,
-        "champPct": 0.33
+        "r16Pct": 66.68,
+        "qfPct": 26.65,
+        "sfPct": 7.39,
+        "finPct": 1.9,
+        "champPct": 0.38
       },
       {
-        "team": "Republic of Ireland",
+        "team": "Iceland",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 44.93,
-        "qfPct": 13.51,
-        "sfPct": 3.73,
-        "finPct": 0.88,
-        "champPct": 0.15
+        "r16Pct": 76,
+        "qfPct": 19.95,
+        "sfPct": 6.16,
+        "finPct": 1.44,
+        "champPct": 0.33
       },
       {
         "team": "Argentina",
         "confed": "CONMEBOL",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 28.42,
-        "qfPct": 7.21,
-        "sfPct": 1.66,
-        "finPct": 0.34,
-        "champPct": 0.08
+        "r16Pct": 33.46,
+        "qfPct": 11.44,
+        "sfPct": 2.84,
+        "finPct": 0.76,
+        "champPct": 0.16
       },
       {
-        "team": "Colombia",
-        "confed": "CONMEBOL",
+        "team": "Republic of Ireland",
+        "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 32.16,
-        "qfPct": 8.39,
-        "sfPct": 1.99,
-        "finPct": 0.44,
-        "champPct": 0.07
-      },
-      {
-        "team": "Mexico",
-        "confed": "CONCACAF",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "r16Pct": 32.38,
-        "qfPct": 8.2,
-        "sfPct": 1.97,
-        "finPct": 0.41,
-        "champPct": 0.06
+        "r16Pct": 26.46,
+        "qfPct": 8.23,
+        "sfPct": 2.22,
+        "finPct": 0.49,
+        "champPct": 0.11
       },
       {
         "team": "North Korea",
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 44.82,
-        "qfPct": 9.48,
-        "sfPct": 1.86,
-        "finPct": 0.4,
-        "champPct": 0.02
+        "r16Pct": 54.57,
+        "qfPct": 9.85,
+        "sfPct": 2.95,
+        "finPct": 0.58,
+        "champPct": 0.06
+      },
+      {
+        "team": "Colombia",
+        "confed": "CONMEBOL",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 18.69,
+        "qfPct": 6.75,
+        "sfPct": 1.14,
+        "finPct": 0.25,
+        "champPct": 0.05
       },
       {
         "team": "Austria",
         "confed": "UEFA",
-        "qualPct": 71.91,
+        "qualPct": 79.69,
         "playoffPct": 100,
-        "r16Pct": 19.2,
-        "qfPct": 4.43,
-        "sfPct": 0.88,
-        "finPct": 0.14,
+        "r16Pct": 38.72,
+        "qfPct": 6.86,
+        "sfPct": 1.65,
+        "finPct": 0.27,
+        "champPct": 0.02
+      },
+      {
+        "team": "Cameroon",
+        "confed": "CAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 19.08,
+        "qfPct": 2.37,
+        "sfPct": 0.4,
+        "finPct": 0.02,
+        "champPct": 0.01
+      },
+      {
+        "team": "Venezuela",
+        "confed": "CONMEBOL",
+        "qualPct": 60.14,
+        "playoffPct": 100,
+        "r16Pct": 9.68,
+        "qfPct": 1.15,
+        "sfPct": 0.18,
+        "finPct": 0.03,
         "champPct": 0.01
       },
       {
@@ -4212,21 +4227,10 @@
         "confed": "CAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 2.83,
-        "qfPct": 0.21,
-        "sfPct": 0.01,
+        "r16Pct": 1.23,
+        "qfPct": 0.05,
+        "sfPct": 0,
         "finPct": 0,
-        "champPct": 0
-      },
-      {
-        "team": "Cameroon",
-        "confed": "CAF",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "r16Pct": 12.26,
-        "qfPct": 1.99,
-        "sfPct": 0.33,
-        "finPct": 0.03,
         "champPct": 0
       },
       {
@@ -4234,10 +4238,10 @@
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 13.44,
-        "qfPct": 2.15,
-        "sfPct": 0.41,
-        "finPct": 0.02,
+        "r16Pct": 17.71,
+        "qfPct": 2.39,
+        "sfPct": 0.44,
+        "finPct": 0.09,
         "champPct": 0
       },
       {
@@ -4245,10 +4249,10 @@
         "confed": "CONCACAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 5.56,
-        "qfPct": 0.45,
-        "sfPct": 0.02,
-        "finPct": 0.01,
+        "r16Pct": 7.53,
+        "qfPct": 0.36,
+        "sfPct": 0.01,
+        "finPct": 0,
         "champPct": 0
       },
       {
@@ -4256,10 +4260,21 @@
         "confed": "CAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 0.42,
-        "qfPct": 0,
+        "r16Pct": 0.45,
+        "qfPct": 0.01,
         "sfPct": 0,
         "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Mexico",
+        "confed": "CONCACAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "r16Pct": 26.58,
+        "qfPct": 5.65,
+        "sfPct": 1.42,
+        "finPct": 0.21,
         "champPct": 0
       },
       {
@@ -4267,9 +4282,9 @@
         "confed": "CAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 7.11,
-        "qfPct": 0.73,
-        "sfPct": 0.06,
+        "r16Pct": 2.99,
+        "qfPct": 0.53,
+        "sfPct": 0,
         "finPct": 0,
         "champPct": 0
       },
@@ -4278,10 +4293,10 @@
         "confed": "OFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 4.9,
-        "qfPct": 0.36,
-        "sfPct": 0.01,
-        "finPct": 0,
+        "r16Pct": 10.05,
+        "qfPct": 0.51,
+        "sfPct": 0.09,
+        "finPct": 0.01,
         "champPct": 0
       },
       {
@@ -4289,7 +4304,7 @@
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 0.18,
+        "r16Pct": 0.03,
         "qfPct": 0,
         "sfPct": 0,
         "finPct": 0,
@@ -4300,62 +4315,51 @@
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "r16Pct": 8.44,
-        "qfPct": 0.96,
-        "sfPct": 0.08,
-        "finPct": 0,
-        "champPct": 0
-      },
-      {
-        "team": "Venezuela",
-        "confed": "CONMEBOL",
-        "qualPct": 67.46,
-        "playoffPct": 100,
-        "r16Pct": 9.01,
-        "qfPct": 1.43,
-        "sfPct": 0.24,
-        "finPct": 0.06,
-        "champPct": 0
-      },
-      {
-        "team": "Ghana",
-        "confed": "CAF",
-        "qualPct": 52.84,
-        "playoffPct": 100,
-        "r16Pct": 5.17,
-        "qfPct": 0.69,
+        "r16Pct": 5.69,
+        "qfPct": 0.73,
         "sfPct": 0.06,
         "finPct": 0.01,
         "champPct": 0
       },
       {
+        "team": "Ghana",
+        "confed": "CAF",
+        "qualPct": 64.57,
+        "playoffPct": 100,
+        "r16Pct": 4.17,
+        "qfPct": 0.65,
+        "sfPct": 0,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
         "team": "South Africa",
         "confed": "CAF",
-        "qualPct": 48.52,
+        "qualPct": 39.86,
         "playoffPct": 100,
-        "r16Pct": 3.96,
-        "qfPct": 0.56,
-        "sfPct": 0.06,
+        "r16Pct": 3.63,
+        "qfPct": 0.27,
+        "sfPct": 0.02,
         "finPct": 0.01,
         "champPct": 0
       },
       {
         "team": "Haiti",
         "confed": "CONCACAF",
-        "qualPct": 37.6,
+        "qualPct": 35.43,
         "playoffPct": 100,
-        "r16Pct": 0.59,
-        "qfPct": 0.03,
-        "sfPct": 0.01,
+        "r16Pct": 0.26,
+        "qfPct": 0.01,
+        "sfPct": 0,
         "finPct": 0,
         "champPct": 0
       },
       {
         "team": "El Salvador",
         "confed": "CONCACAF",
-        "qualPct": 21.67,
+        "qualPct": 20.31,
         "playoffPct": 100,
-        "r16Pct": 0.39,
+        "r16Pct": 1.69,
         "qfPct": 0.02,
         "sfPct": 0,
         "finPct": 0,
@@ -4410,8 +4414,8 @@
   "config": {
     "schema_version": 2,
     "tournament_title": "2027 Women's World Cup Simulator",
-    "as_of_label": "Live Sync · 2026-12-06 (29/32 Qualified)",
-    "last_results_sync_utc": "2026-12-06T07:11:25Z",
+    "as_of_label": "Live Sync · 2026-12-13 (29/32 Qualified · Groups Drawn)",
+    "last_results_sync_utc": "2026-12-13T00:33:57Z",
     "results_source": "FIFA API v3",
     "host_team": "Brazil",
     "fallback_lambda": 1.25,
@@ -4420,6 +4424,7 @@
       "China PR": "China",
       "South Korea": "Korea Republic",
       "North Korea": "Korea DPR",
+      "DPR Korea": "North Korea",
       "Taiwan": "Chinese Taipei",
       "Czechia": "Czech Republic",
       "Cabo Verde": "Cape Verde",
@@ -4527,6 +4532,7 @@
         "Korea Republic",
         "North Korea",
         "Korea DPR",
+        "DPR Korea",
         "Philippines",
         "Taiwan",
         "Chinese Taipei",
@@ -6126,7 +6132,50 @@
         "Ghana",
         "South Africa"
       ],
-      "final_matches": null,
+      "final_matches": [
+        {
+          "path": 1,
+          "target_group": "A",
+          "date": "Feb–Mar 2027",
+          "t1": "Austria",
+          "t2": "El Salvador",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming"
+        },
+        {
+          "path": 2,
+          "target_group": "D",
+          "date": "Feb–Mar 2027",
+          "t1": "Venezuela",
+          "t2": "South Africa",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming"
+        },
+        {
+          "path": 3,
+          "target_group": "E",
+          "date": "Feb–Mar 2027",
+          "t1": "Haiti",
+          "t2": "Ghana",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming"
+        }
+      ],
       "qualifiers": null,
       "eliminated": [
         "Ecuador",
@@ -6153,9 +6202,87 @@
       "max_retries": 200
     },
     "wwc_final": {
-      "status": "upcoming",
+      "status": "drawn",
       "pots": null,
-      "groups": null,
+      "groups": {
+        "A": [
+          "Brazil",
+          "New Zealand",
+          "North Korea",
+          "PO1"
+        ],
+        "B": [
+          "England",
+          "Morocco",
+          "Colombia",
+          "Denmark"
+        ],
+        "C": [
+          "Spain",
+          "Australia",
+          "Malawi",
+          "Argentina"
+        ],
+        "D": [
+          "Canada",
+          "China PR",
+          "Italy",
+          "PO2"
+        ],
+        "E": [
+          "Germany",
+          "PO3",
+          "South Korea",
+          "Norway"
+        ],
+        "F": [
+          "France",
+          "Iceland",
+          "Cameroon",
+          "Jamaica"
+        ],
+        "G": [
+          "Japan",
+          "Mexico",
+          "Netherlands",
+          "Algeria"
+        ],
+        "H": [
+          "United States",
+          "Philippines",
+          "Republic of Ireland",
+          "Sweden"
+        ]
+      },
+      "po_slots": {
+        "PO1": {
+          "path": 1,
+          "group": "A",
+          "teams": [
+            "Austria",
+            "El Salvador"
+          ],
+          "label": "PO Path 1 (AUT/SLV)"
+        },
+        "PO2": {
+          "path": 2,
+          "group": "D",
+          "teams": [
+            "Venezuela",
+            "South Africa"
+          ],
+          "label": "PO Path 2 (VEN/RSA)"
+        },
+        "PO3": {
+          "path": 3,
+          "group": "E",
+          "teams": [
+            "Haiti",
+            "Ghana"
+          ],
+          "label": "PO Path 3 (HAI/GHA)"
+        }
+      },
       "knockout_order": [
         [
           "A1",
@@ -6189,6 +6316,1162 @@
           "H1",
           "G2"
         ]
+      ],
+      "group_matches": [
+        {
+          "id_match": "400022890",
+          "match_number": 1,
+          "date": "2027-06-24",
+          "t1": "Brazil",
+          "t2": "New Zealand",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "A1",
+          "placeholder_b": "A2",
+          "stage": "First Stage",
+          "group": "Group A"
+        },
+        {
+          "id_match": "400022891",
+          "match_number": 2,
+          "date": "2027-06-25",
+          "t1": "North Korea",
+          "t2": "PO1",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "A3",
+          "placeholder_b": "A4 - PO 1 (AUT/SLV)",
+          "stage": "First Stage",
+          "group": "Group A"
+        },
+        {
+          "id_match": "400022883",
+          "match_number": 3,
+          "date": "2027-06-25",
+          "t1": "Colombia",
+          "t2": "Denmark",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "B3",
+          "placeholder_b": "B4",
+          "stage": "First Stage",
+          "group": "Group B"
+        },
+        {
+          "id_match": "400022887",
+          "match_number": 4,
+          "date": "2027-06-25",
+          "t1": "England",
+          "t2": "Morocco",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "B1",
+          "placeholder_b": "B2",
+          "stage": "First Stage",
+          "group": "Group B"
+        },
+        {
+          "id_match": "400022876",
+          "match_number": 5,
+          "date": "2027-06-26",
+          "t1": "Spain",
+          "t2": "Australia",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "C1",
+          "placeholder_b": "C2",
+          "stage": "First Stage",
+          "group": "Group C"
+        },
+        {
+          "id_match": "400022879",
+          "match_number": 6,
+          "date": "2027-06-26",
+          "t1": "Malawi",
+          "t2": "Argentina",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "C3",
+          "placeholder_b": "C4",
+          "stage": "First Stage",
+          "group": "Group C"
+        },
+        {
+          "id_match": "400022871",
+          "match_number": 7,
+          "date": "2027-06-26",
+          "t1": "Italy",
+          "t2": "PO2",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "D3",
+          "placeholder_b": "D4 - PO 2 (VEN/RSA)",
+          "stage": "First Stage",
+          "group": "Group D"
+        },
+        {
+          "id_match": "400022874",
+          "match_number": 8,
+          "date": "2027-06-26",
+          "t1": "Canada",
+          "t2": "China PR",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "D1",
+          "placeholder_b": "D2",
+          "stage": "First Stage",
+          "group": "Group D"
+        },
+        {
+          "id_match": "400022903",
+          "match_number": 9,
+          "date": "2027-06-27",
+          "t1": "Germany",
+          "t2": "PO3",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "E1",
+          "placeholder_b": "E2 - PO 3 (HAI/GHA)",
+          "stage": "First Stage",
+          "group": "Group E"
+        },
+        {
+          "id_match": "400022901",
+          "match_number": 10,
+          "date": "2027-06-27",
+          "t1": "South Korea",
+          "t2": "Norway",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "E3",
+          "placeholder_b": "E4",
+          "stage": "First Stage",
+          "group": "Group E"
+        },
+        {
+          "id_match": "400022897",
+          "match_number": 11,
+          "date": "2027-06-27",
+          "t1": "France",
+          "t2": "Iceland",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "F1",
+          "placeholder_b": "F2",
+          "stage": "First Stage",
+          "group": "Group F"
+        },
+        {
+          "id_match": "400022899",
+          "match_number": 12,
+          "date": "2027-06-27",
+          "t1": "Cameroon",
+          "t2": "Jamaica",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "F3",
+          "placeholder_b": "F4",
+          "stage": "First Stage",
+          "group": "Group F"
+        },
+        {
+          "id_match": "400022907",
+          "match_number": 13,
+          "date": "2027-06-28",
+          "t1": "Netherlands",
+          "t2": "Algeria",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "G3",
+          "placeholder_b": "G4",
+          "stage": "First Stage",
+          "group": "Group G"
+        },
+        {
+          "id_match": "400022906",
+          "match_number": 14,
+          "date": "2027-06-28",
+          "t1": "Japan",
+          "t2": "Mexico",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "G1",
+          "placeholder_b": "G2",
+          "stage": "First Stage",
+          "group": "Group G"
+        },
+        {
+          "id_match": "400022914",
+          "match_number": 15,
+          "date": "2027-06-28",
+          "t1": "United States",
+          "t2": "Philippines",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "H1",
+          "placeholder_b": "H2",
+          "stage": "First Stage",
+          "group": "Group H"
+        },
+        {
+          "id_match": "400022916",
+          "match_number": 16,
+          "date": "2027-06-29",
+          "t1": "Republic of Ireland",
+          "t2": "Sweden",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "H3",
+          "placeholder_b": "H4",
+          "stage": "First Stage",
+          "group": "Group H"
+        },
+        {
+          "id_match": "400022889",
+          "match_number": 17,
+          "date": "2027-06-29",
+          "t1": "PO1",
+          "t2": "New Zealand",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "A4 - PO 1 (AUT/SLV)",
+          "placeholder_b": "A2",
+          "stage": "First Stage",
+          "group": "Group A"
+        },
+        {
+          "id_match": "400022893",
+          "match_number": 18,
+          "date": "2027-06-29",
+          "t1": "Brazil",
+          "t2": "North Korea",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "A1",
+          "placeholder_b": "A3",
+          "stage": "First Stage",
+          "group": "Group A"
+        },
+        {
+          "id_match": "400022882",
+          "match_number": 19,
+          "date": "2027-06-30",
+          "t1": "England",
+          "t2": "Colombia",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "B1",
+          "placeholder_b": "B3",
+          "stage": "First Stage",
+          "group": "Group B"
+        },
+        {
+          "id_match": "400022884",
+          "match_number": 20,
+          "date": "2027-06-30",
+          "t1": "Denmark",
+          "t2": "Morocco",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "B4",
+          "placeholder_b": "B2",
+          "stage": "First Stage",
+          "group": "Group B"
+        },
+        {
+          "id_match": "400022881",
+          "match_number": 21,
+          "date": "2027-06-30",
+          "t1": "Argentina",
+          "t2": "Australia",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "C4",
+          "placeholder_b": "C2",
+          "stage": "First Stage",
+          "group": "Group C"
+        },
+        {
+          "id_match": "400022878",
+          "match_number": 22,
+          "date": "2027-07-01",
+          "t1": "Spain",
+          "t2": "Malawi",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "C1",
+          "placeholder_b": "C3",
+          "stage": "First Stage",
+          "group": "Group C"
+        },
+        {
+          "id_match": "400022873",
+          "match_number": 23,
+          "date": "2027-07-01",
+          "t1": "PO2",
+          "t2": "China PR",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "D4 - PO 2 (VEN/RSA)",
+          "placeholder_b": "D2",
+          "stage": "First Stage",
+          "group": "Group D"
+        },
+        {
+          "id_match": "400022875",
+          "match_number": 24,
+          "date": "2027-07-01",
+          "t1": "Canada",
+          "t2": "Italy",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "D1",
+          "placeholder_b": "D3",
+          "stage": "First Stage",
+          "group": "Group D"
+        },
+        {
+          "id_match": "400022902",
+          "match_number": 25,
+          "date": "2027-07-02",
+          "t1": "Germany",
+          "t2": "South Korea",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "E1",
+          "placeholder_b": "E3",
+          "stage": "First Stage",
+          "group": "Group E"
+        },
+        {
+          "id_match": "400022905",
+          "match_number": 26,
+          "date": "2027-07-02",
+          "t1": "Norway",
+          "t2": "PO3",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "E4",
+          "placeholder_b": "E2 - PO 3 (HAI/GHA)",
+          "stage": "First Stage",
+          "group": "Group E"
+        },
+        {
+          "id_match": "400022894",
+          "match_number": 27,
+          "date": "2027-07-02",
+          "t1": "Jamaica",
+          "t2": "Iceland",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "F4",
+          "placeholder_b": "F2",
+          "stage": "First Stage",
+          "group": "Group F"
+        },
+        {
+          "id_match": "400022895",
+          "match_number": 28,
+          "date": "2027-07-03",
+          "t1": "France",
+          "t2": "Cameroon",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "F1",
+          "placeholder_b": "F3",
+          "stage": "First Stage",
+          "group": "Group F"
+        },
+        {
+          "id_match": "400022909",
+          "match_number": 29,
+          "date": "2027-07-03",
+          "t1": "Algeria",
+          "t2": "Mexico",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "G4",
+          "placeholder_b": "G2",
+          "stage": "First Stage",
+          "group": "Group G"
+        },
+        {
+          "id_match": "400022910",
+          "match_number": 30,
+          "date": "2027-07-03",
+          "t1": "Japan",
+          "t2": "Netherlands",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "G1",
+          "placeholder_b": "G3",
+          "stage": "First Stage",
+          "group": "Group G"
+        },
+        {
+          "id_match": "400022913",
+          "match_number": 31,
+          "date": "2027-07-04",
+          "t1": "Sweden",
+          "t2": "Philippines",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "H4",
+          "placeholder_b": "H2",
+          "stage": "First Stage",
+          "group": "Group H"
+        },
+        {
+          "id_match": "400022917",
+          "match_number": 32,
+          "date": "2027-07-04",
+          "t1": "United States",
+          "t2": "Republic of Ireland",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "H1",
+          "placeholder_b": "H3",
+          "stage": "First Stage",
+          "group": "Group H"
+        },
+        {
+          "id_match": "400022892",
+          "match_number": 33,
+          "date": "2027-07-04",
+          "t1": "New Zealand",
+          "t2": "North Korea",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "A2",
+          "placeholder_b": "A3",
+          "stage": "First Stage",
+          "group": "Group A"
+        },
+        {
+          "id_match": "400022888",
+          "match_number": 34,
+          "date": "2027-07-04",
+          "t1": "PO1",
+          "t2": "Brazil",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "A4 - PO 1 (AUT/SLV)",
+          "placeholder_b": "A1",
+          "stage": "First Stage",
+          "group": "Group A"
+        },
+        {
+          "id_match": "400022885",
+          "match_number": 35,
+          "date": "2027-07-05",
+          "t1": "Morocco",
+          "t2": "Colombia",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "B2",
+          "placeholder_b": "B3",
+          "stage": "First Stage",
+          "group": "Group B"
+        },
+        {
+          "id_match": "400022886",
+          "match_number": 36,
+          "date": "2027-07-05",
+          "t1": "Denmark",
+          "t2": "England",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "B4",
+          "placeholder_b": "B1",
+          "stage": "First Stage",
+          "group": "Group B"
+        },
+        {
+          "id_match": "400022877",
+          "match_number": 37,
+          "date": "2027-07-05",
+          "t1": "Argentina",
+          "t2": "Spain",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "C4",
+          "placeholder_b": "C1",
+          "stage": "First Stage",
+          "group": "Group C"
+        },
+        {
+          "id_match": "400022880",
+          "match_number": 38,
+          "date": "2027-07-05",
+          "t1": "Australia",
+          "t2": "Malawi",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "C2",
+          "placeholder_b": "C3",
+          "stage": "First Stage",
+          "group": "Group C"
+        },
+        {
+          "id_match": "400022872",
+          "match_number": 39,
+          "date": "2027-07-06",
+          "t1": "PO2",
+          "t2": "Canada",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "D4 - PO 2 (VEN/RSA)",
+          "placeholder_b": "D1",
+          "stage": "First Stage",
+          "group": "Group D"
+        },
+        {
+          "id_match": "400022870",
+          "match_number": 40,
+          "date": "2027-07-06",
+          "t1": "China PR",
+          "t2": "Italy",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "D2",
+          "placeholder_b": "D3",
+          "stage": "First Stage",
+          "group": "Group D"
+        },
+        {
+          "id_match": "400022904",
+          "match_number": 41,
+          "date": "2027-07-07",
+          "t1": "PO3",
+          "t2": "South Korea",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "E2 - PO 3 (HAI/GHA)",
+          "placeholder_b": "E3",
+          "stage": "First Stage",
+          "group": "Group E"
+        },
+        {
+          "id_match": "400022900",
+          "match_number": 42,
+          "date": "2027-07-07",
+          "t1": "Norway",
+          "t2": "Germany",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "E4",
+          "placeholder_b": "E1",
+          "stage": "First Stage",
+          "group": "Group E"
+        },
+        {
+          "id_match": "400022898",
+          "match_number": 43,
+          "date": "2027-07-07",
+          "t1": "Iceland",
+          "t2": "Cameroon",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "F2",
+          "placeholder_b": "F3",
+          "stage": "First Stage",
+          "group": "Group F"
+        },
+        {
+          "id_match": "400022896",
+          "match_number": 44,
+          "date": "2027-07-07",
+          "t1": "Jamaica",
+          "t2": "France",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "F4",
+          "placeholder_b": "F1",
+          "stage": "First Stage",
+          "group": "Group F"
+        },
+        {
+          "id_match": "400022908",
+          "match_number": 45,
+          "date": "2027-07-08",
+          "t1": "Mexico",
+          "t2": "Netherlands",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "G2",
+          "placeholder_b": "G3",
+          "stage": "First Stage",
+          "group": "Group G"
+        },
+        {
+          "id_match": "400022911",
+          "match_number": 46,
+          "date": "2027-07-08",
+          "t1": "Algeria",
+          "t2": "Japan",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "G4",
+          "placeholder_b": "G1",
+          "stage": "First Stage",
+          "group": "Group G"
+        },
+        {
+          "id_match": "400022912",
+          "match_number": 47,
+          "date": "2027-07-08",
+          "t1": "Sweden",
+          "t2": "United States",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "H4",
+          "placeholder_b": "H1",
+          "stage": "First Stage",
+          "group": "Group H"
+        },
+        {
+          "id_match": "400022915",
+          "match_number": 48,
+          "date": "2027-07-08",
+          "t1": "Philippines",
+          "t2": "Republic of Ireland",
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "H2",
+          "placeholder_b": "H3",
+          "stage": "First Stage",
+          "group": "Group H"
+        }
+      ],
+      "knockout_matches": [
+        {
+          "id_match": "400022928",
+          "match_number": 49,
+          "date": "2027-07-10",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1A",
+          "placeholder_b": "2B",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022931",
+          "match_number": 50,
+          "date": "2027-07-10",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1C",
+          "placeholder_b": "2D",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022926",
+          "match_number": 51,
+          "date": "2027-07-11",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1B",
+          "placeholder_b": "2A",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022933",
+          "match_number": 52,
+          "date": "2027-07-11",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1D",
+          "placeholder_b": "2C",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022930",
+          "match_number": 53,
+          "date": "2027-07-12",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1E",
+          "placeholder_b": "2F",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022932",
+          "match_number": 54,
+          "date": "2027-07-12",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1G",
+          "placeholder_b": "2H",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022929",
+          "match_number": 55,
+          "date": "2027-07-13",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1F",
+          "placeholder_b": "2E",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022927",
+          "match_number": 56,
+          "date": "2027-07-13",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "1H",
+          "placeholder_b": "2G",
+          "stage": "Round of 16",
+          "group": ""
+        },
+        {
+          "id_match": "400022922",
+          "match_number": 57,
+          "date": "2027-07-16",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "W49",
+          "placeholder_b": "W50",
+          "stage": "Quarter-final",
+          "group": ""
+        },
+        {
+          "id_match": "400022924",
+          "match_number": 58,
+          "date": "2027-07-16",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "W53",
+          "placeholder_b": "W54",
+          "stage": "Quarter-final",
+          "group": ""
+        },
+        {
+          "id_match": "400022923",
+          "match_number": 59,
+          "date": "2027-07-17",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "W51",
+          "placeholder_b": "W52",
+          "stage": "Quarter-final",
+          "group": ""
+        },
+        {
+          "id_match": "400022925",
+          "match_number": 60,
+          "date": "2027-07-17",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "W55",
+          "placeholder_b": "W56",
+          "stage": "Quarter-final",
+          "group": ""
+        },
+        {
+          "id_match": "400022921",
+          "match_number": 61,
+          "date": "2027-07-20",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "W57",
+          "placeholder_b": "W58",
+          "stage": "Semi-final",
+          "group": ""
+        },
+        {
+          "id_match": "400022920",
+          "match_number": 62,
+          "date": "2027-07-21",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "W59",
+          "placeholder_b": "W60",
+          "stage": "Semi-final",
+          "group": ""
+        },
+        {
+          "id_match": "400022919",
+          "match_number": 63,
+          "date": "2027-07-24",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "RU61",
+          "placeholder_b": "RU62",
+          "stage": "Bronze final",
+          "group": ""
+        },
+        {
+          "id_match": "400022918",
+          "match_number": 64,
+          "date": "2027-07-25",
+          "t1": null,
+          "t2": null,
+          "g1": null,
+          "g2": null,
+          "pens": false,
+          "pen1": null,
+          "pen2": null,
+          "winner": null,
+          "status": "upcoming",
+          "placeholder_a": "W61",
+          "placeholder_b": "W62",
+          "stage": "Final",
+          "group": ""
+        }
       ]
     }
   }
