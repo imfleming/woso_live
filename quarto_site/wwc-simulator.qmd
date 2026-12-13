@@ -910,6 +910,8 @@ execute:
   }
 
   .wwc-inline-bar-track {
+    display: inline-flex;
+    align-items: stretch;
     width: 58px;
     height: 7px;
     background-color: #E9ECEF;
@@ -919,10 +921,13 @@ execute:
   }
 
   .wwc-inline-bar-fill {
+    display: block;
     height: 100%;
     background-color: #00747A;
   }
 
+  .wwc-inline-bar-fill.p2 { background-color: #7FB8BE; }
+  .wwc-inline-bar-fill.navy { background-color: #1D3549; }
   .wwc-inline-bar-fill.gold { background-color: #D97706; }
 
   .wwc-confed-pill {
@@ -948,6 +953,469 @@ execute:
     padding: 1rem 1.2rem;
     font-size: 0.9rem;
     color: #666666;
+  }
+
+  .wwc-grp-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .wwc-grp-swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 0.2rem;
+    vertical-align: middle;
+  }
+
+  .wwc-grp-prob-row {
+    padding: 0.44rem 0.65rem;
+    border-bottom: 1px solid #EDF0F2;
+  }
+
+  .wwc-grp-prob-row:last-child {
+    border-bottom: none;
+  }
+
+  .wwc-grp-prob-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+  }
+
+  .wwc-grp-rank-tag {
+    font-size: 0.74rem;
+    color: #6C757D;
+    font-weight: 600;
+    margin-left: 0.3rem;
+  }
+
+  .wwc-grp-bar-track {
+    width: 100%;
+    height: 6px;
+    background-color: #E9ECEF;
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    margin-top: 0.28rem;
+  }
+
+  .wwc-grp-bar-p1 {
+    height: 100%;
+    background-color: #00747A;
+  }
+
+  .wwc-grp-bar-p2 {
+    height: 100%;
+    background-color: #7FB8BE;
+  }
+
+  .wwc-grp-po-split {
+    font-size: 0.73rem;
+    color: #666666;
+    margin-top: 0.24rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .wwc-matchup-card.is-upcoming {
+    margin-bottom: 0.55rem;
+  }
+
+  .wwc-ko-inline-prob {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wwc-ko-bar-track {
+    display: inline-block;
+    vertical-align: middle;
+    width: 72px;
+    height: 6px;
+    background-color: #E9ECEF;
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .wwc-ko-bar-fill {
+    display: block;
+    height: 100%;
+    background-color: #00747A;
+    border-radius: 3px;
+  }
+
+  .wwc-ko-bar-fill.underdog {
+    background-color: #94B0BC;
+  }
+
+  .wwc-matchup-card.wwc-predict-link {
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .wwc-matchup-card.wwc-predict-link:hover {
+    border-color: #00747A;
+    box-shadow: 0 2px 6px rgba(0, 116, 122, 0.14);
+  }
+
+  .wwc-grp-hdr-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .wwc-grp-fix-toggle {
+    background: rgba(255, 255, 255, 0.85);
+    color: #1D3549;
+    border: 1px solid #9CB8C4;
+    border-radius: 3px;
+    padding: 0.1rem 0.42rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: 'Assistant', sans-serif;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+
+  .wwc-grp-fix-toggle:hover {
+    background: #1D3549;
+    color: #FFFFFF;
+    border-color: #1D3549;
+  }
+
+  .wwc-grp-fixtures-box {
+    background-color: #F8FAFB;
+    border-top: 1px solid #DEE2E6;
+    padding: 0.35rem 0.55rem 0.45rem 0.55rem;
+  }
+
+  .wwc-fix-row {
+    padding: 0.3rem 0.25rem;
+    border-bottom: 1px solid #EAECEF;
+    border-radius: 3px;
+  }
+
+  .wwc-fix-row:last-child {
+    border-bottom: none;
+  }
+
+  .wwc-fix-row.wwc-predict-link {
+    cursor: pointer;
+  }
+
+  .wwc-fix-row.wwc-predict-link:hover {
+    background-color: #EAF4F5;
+  }
+
+  .wwc-fix-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .wwc-fix-match {
+    color: #222222;
+    font-weight: 600;
+    min-width: 0;
+  }
+
+  .wwc-fix-date {
+    color: #6C757D;
+    font-weight: 600;
+    margin-right: 0.28rem;
+  }
+
+  .wwc-fix-probs {
+    color: #495057;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .wwc-fix-bar {
+    display: flex;
+    height: 4px;
+    width: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 0.2rem;
+  }
+
+  .wwc-fix-seg-1 { height: 100%; background-color: #00747A; }
+  .wwc-fix-seg-d { height: 100%; background-color: #CFD8DF; }
+  .wwc-fix-seg-2 { height: 100%; background-color: #1D3549; }
+
+  .wwc-icpo-hint-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.78rem;
+    color: #526270;
+  }
+
+  .wwc-clear-locks-btn {
+    border: 1px solid #C5D1DA;
+    background: #FFFFFF;
+    color: #364552;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.22rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .wwc-clear-locks-btn:hover {
+    background: #F1F5F8;
+    border-color: #9FB1BF;
+  }
+
+  .wwc-team-node.wwc-lock-choice {
+    cursor: pointer;
+    transition: background-color 0.14s ease, opacity 0.14s ease;
+    border-radius: 5px;
+    padding: 0.34rem 0.45rem;
+    margin: 0 -0.25rem;
+  }
+
+  .wwc-team-node.wwc-lock-choice:hover {
+    background-color: rgba(0, 116, 122, 0.08);
+  }
+
+  .wwc-team-node.wwc-lock-choice.is-locked-win {
+    background-color: rgba(0, 116, 122, 0.13);
+    font-weight: 700;
+    color: #004E54;
+    box-shadow: inset 3px 0 0 #00747A;
+  }
+
+  .wwc-team-node.wwc-lock-choice.is-locked-loss {
+    opacity: 0.46;
+  }
+
+  .wwc-team-node.wwc-lock-choice.is-locked-loss > span:first-child {
+    text-decoration: line-through;
+  }
+
+  .wwc-badge-locked {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #00747A;
+    color: #FFFFFF;
+    padding: 0.08rem 0.36rem;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+
+  .wwc-ko-pred-btn {
+    border: none;
+    background: transparent;
+    color: #00747A;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    line-height: 1.2;
+  }
+
+  .wwc-ko-pred-btn:hover {
+    background-color: rgba(0, 116, 122, 0.1);
+    text-decoration: underline;
+  }
+
+  .wwc-whatif-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+    background: #EEF6F7;
+    border: 1px solid #B6D7DB;
+    border-left: 4px solid #00747A;
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.82rem;
+    color: #1A3A40;
+  }
+
+  .wwc-delta-pill {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.05rem 0.28rem;
+    border-radius: 3px;
+    margin-left: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wwc-delta-pill.up {
+    background: #E3F3EA;
+    color: #0F6B3E;
+  }
+
+  .wwc-delta-pill.down {
+    background: #FCE8E6;
+    color: #B42318;
+  }
+
+  .wwc-matrix-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .wwc-matrix-btn {
+    border: 1px solid #C5D1DA;
+    background: #FFFFFF;
+    color: #364552;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Assistant', sans-serif;
+  }
+
+  .wwc-matrix-btn:hover {
+    background: #F1F5F8;
+  }
+
+  .wwc-matrix-btn.active {
+    background: #00747A;
+    color: #FFFFFF;
+    border-color: #00747A;
+  }
+
+  .wwc-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  @media (max-width: 1024px) {
+    .wwc-matrix-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wwc-matrix-card {
+    border: 1px solid #DCE4EA;
+    border-radius: 6px;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+
+  .wwc-matrix-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    background: #EEF6F7;
+    border-bottom: 1px solid #D5E5E7;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #1D3549;
+  }
+
+  .wwc-matrix-rank-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.42rem;
+    border-radius: 999px;
+    background: #E4ECEF;
+    color: #364958;
+  }
+
+  .wwc-matrix-rank-pill.toughest {
+    background: #FDE8E8;
+    color: #9B1C1C;
+  }
+
+  .wwc-matrix-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table.wwc-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.81rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.wwc-matrix-table thead th {
+    background: #F8FAFB;
+    color: #495057;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 0.36rem 0.5rem;
+    border-bottom: 1px solid #DCE4EA;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  table.wwc-matrix-table thead th.num,
+  table.wwc-matrix-table tbody td.num {
+    text-align: right;
+  }
+
+  table.wwc-matrix-table tbody td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid #EDF1F4;
+    vertical-align: middle;
+    white-space: nowrap;
+    color: #222222;
+  }
+
+  table.wwc-matrix-table tbody td.wwc-matrix-team-cell {
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  table.wwc-matrix-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.wwc-matrix-table tbody tr.cutoff-after td {
+    border-bottom: 2px dashed #99C2C6;
+  }
+
+  .wwc-matrix-sub {
+    display: block;
+    font-size: 0.69rem;
+    color: #64748B;
+    font-weight: 500;
+    margin-top: 0.1rem;
+  }
+
+  .wwc-inline-bar-track.wwc-matrix-bar-sm {
+    width: 42px;
   }
 </style>
 
@@ -1066,22 +1534,23 @@ execute:
         <span style="font-size:0.84rem; color:#555555;" id="odds_mode_note"></span>
       </div>
 
-      <div class="wwc-kpi-grid">
-        <div class="wwc-kpi-card">
-          <div class="wwc-kpi-sub">Monte Carlo Basis</div>
-          <div class="wwc-kpi-val" id="odds_kpi_basis">—</div>
+      <div class="wwc-settled-card" id="odds_group_matrix_card" style="margin-bottom:1.1rem; display:none;">
+        <div class="wwc-card-header-teal">
+          <span>8-Group Advancement Matrix</span>
+          <span class="wwc-matrix-controls">
+            <span class="wwc-grp-legend" style="margin-right:0.35rem;">
+              <span><span class="wwc-grp-swatch" style="background:#00747A;"></span>1st</span>
+              <span><span class="wwc-grp-swatch" style="background:#7FB8BE;"></span>2nd</span>
+              <span><span class="wwc-grp-swatch" style="background:#1D3549;"></span>SF</span>
+              <span><span class="wwc-grp-swatch" style="background:#D97706;"></span>Title</span>
+            </span>
+            <button type="button" id="btn_matrix_sort_alpha" class="wwc-matrix-btn active">Groups A–H</button>
+            <button type="button" id="btn_matrix_sort_strength" class="wwc-matrix-btn">By Strength</button>
+            <button type="button" id="btn_matrix_toggle" class="wwc-matrix-btn">Hide Matrix</button>
+          </span>
         </div>
-        <div class="wwc-kpi-card">
-          <div class="wwc-kpi-sub">Runtime / Coverage</div>
-          <div class="wwc-kpi-val" id="odds_kpi_time">—</div>
-        </div>
-        <div class="wwc-kpi-card">
-          <div class="wwc-kpi-sub">Title Favorite</div>
-          <div class="wwc-kpi-val" id="odds_kpi_fav">—</div>
-        </div>
-        <div class="wwc-kpi-card">
-          <div class="wwc-kpi-sub">Top Qualifier Prospect</div>
-          <div class="wwc-kpi-val" id="odds_kpi_qual">—</div>
+        <div class="wwc-card-body" id="odds_group_matrix_body">
+          <div class="wwc-matrix-grid" id="odds_group_matrix_grid"></div>
         </div>
       </div>
 
@@ -1350,8 +1819,13 @@ execute:
     const advRows = ((payload && payload.rankings && payload.rankings.net_strength) || []).slice();
 
     const advRankMap = Object.create(null);
+    const netStrengthMap = Object.create(null);
     advRows.forEach(r => {
-      if (r && r.team) advRankMap[r.team] = Number(r.rank);
+      if (r && r.team) {
+        advRankMap[r.team] = Number(r.rank);
+        const ns = Number(r.net_strength);
+        if (Number.isFinite(ns)) netStrengthMap[r.team] = ns;
+      }
     });
 
     const wwrRankMap = Object.create(null);
@@ -1438,6 +1912,14 @@ execute:
       const row = wwrRows.find(r => r.team === team || r.team === rawAliases[team] || r.team === reverseAliases[team]);
       if (row) return Number(row.rating);
       return Number(polr.fallback_rating ?? cfg.fallback_wwr ?? 1300);
+    }
+
+    function getNetStrength(team) {
+      const k1 = resolveKey(team, netStrengthMap);
+      if (k1) return netStrengthMap[k1];
+      const k2 = resolveKey(team, teamsMap);
+      if (k2 && teamsMap[k2]) return Number(teamsMap[k2].a) - Number(teamsMap[k2].d);
+      return null;
     }
 
     function getPoissonPair(t1, t2, hostTeam) {
@@ -2029,7 +2511,7 @@ execute:
       return sorted;
     }
 
-    function simGlobalPlayoffsStage(cafPlayoff, concacafPlayoff, uefaPlayoff, fastMode) {
+    function simGlobalPlayoffsStage(cafPlayoff, concacafPlayoff, uefaPlayoff, fastMode, icpoLocks) {
       const icCfg = cfg.inter_confed || {};
       if (icCfg.status === "completed" && Array.isArray(icCfg.qualifiers)) {
         return {
@@ -2123,12 +2605,42 @@ execute:
         : [standingsList[0].team, standingsList[1].team];
 
       let finals;
+      const locks = icpoLocks || null;
       if (Array.isArray(icCfg.final_matches) && icCfg.final_matches.length === 3 &&
           icCfg.final_matches.every(m => m.t1 && m.t2)) {
         finals = icCfg.final_matches.map(m => {
+          const lockedWinner = (m.status !== "completed" && locks && m.path != null) ? locks[m.path] : null;
+          if (lockedWinner && (lockedWinner === m.t1 || lockedWinner === m.t2)) {
+            const loser = lockedWinner === m.t1 ? m.t2 : m.t1;
+            if (fastMode) {
+              return { w: lockedWinner, l: loser };
+            }
+            return {
+              t1: m.t1,
+              t2: m.t2,
+              g1: null,
+              g2: null,
+              w: lockedWinner,
+              l: loser,
+              et: false,
+              p1: null,
+              p2: null,
+              status: "locked",
+              isActual: false,
+              isUpcoming: false,
+              isLocked: true,
+              icpoPath: m.path,
+              targetGroup: m.target_group || null,
+              dateLabel: (m.path && m.target_group) ? `Path ${m.path} → Group ${m.target_group}` : (m.dateLabel || m.date || "")
+            };
+          }
           const res = simSingleMatchSpec(m, null, fastMode);
-          if (!fastMode && m.path && m.target_group) {
-            res.dateLabel = `Path ${m.path} → Group ${m.target_group}`;
+          if (!fastMode) {
+            if (m.path != null) res.icpoPath = m.path;
+            if (m.target_group) res.targetGroup = m.target_group;
+            if (m.path && m.target_group) {
+              res.dateLabel = `Path ${m.path} → Group ${m.target_group}`;
+            }
           }
           return res;
         });
@@ -2210,6 +2722,8 @@ execute:
       const finals = Array.isArray(icCfg.final_matches)
         ? icCfg.final_matches.map(m => {
             const card = singleToSnapshotCard(m, "Feb–Mar 2027");
+            if (m.path != null) card.icpoPath = m.path;
+            if (m.target_group) card.targetGroup = m.target_group;
             if (m.path && m.target_group) card.dateLabel = `Path ${m.path} → Group ${m.target_group}`;
             return card;
           })
@@ -2576,10 +3090,11 @@ execute:
 
     function simulateSingleFullVisual(manualOverrides) {
       const man = manualOverrides || {};
+      const locks = man.icpoLocks || null;
       const caf = simCafStage(false);
       const uefa = (man.uefa && man.uefa.isResolved) ? man.uefa : simUefaStage(false);
       const concacaf = (man.concacaf && man.concacaf.isResolved) ? man.concacaf : simConcacafStage(false);
-      const global = (man.global && man.global.isResolved) ? man.global : simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, false);
+      const global = (man.global && man.global.isResolved) ? man.global : simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, false, locks);
       const field32 = assembleField32(caf.direct, concacaf.direct, uefa.direct, global.qualifiers);
       const pots = assignPots(field32, global.qualifiers);
       const groups = simulateGroupDraw(pots, global.qualifiers);
@@ -2588,14 +3103,15 @@ execute:
       return { caf, uefa, concacaf, global, field32, pots, groups, groupStage, bracket };
     }
 
-    function runMonteCarlo(iterations) {
+    function runMonteCarlo(iterations, opts) {
       const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+      const icpoLocks = (opts && opts.icpoLocks) ? opts.icpoLocks : null;
       const tally = Object.create(null);
       function bump(team, field) {
         if (!team) return;
         let rec = tally[team];
         if (!rec) {
-          rec = { team, qual: 0, playoff: 0, r16: 0, qf: 0, sf: 0, fin: 0, champ: 0 };
+          rec = { team, qual: 0, playoff: 0, grp1: 0, grp2: 0, r16: 0, qf: 0, sf: 0, fin: 0, champ: 0 };
           tally[team] = rec;
         }
         rec[field]++;
@@ -2605,7 +3121,7 @@ execute:
         const caf = simCafStage(true);
         const uefa = simUefaStage(true);
         const concacaf = simConcacafStage(true);
-        const icpo = simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, true);
+        const icpo = simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, true, icpoLocks);
 
         const ic = cfg.inter_confed || {};
         const icParticipants = [
@@ -2624,7 +3140,12 @@ execute:
         const pots = assignPots(field32, icpo.qualifiers);
         const groups = simulateGroupDraw(pots, icpo.qualifiers);
         const groupRes = simWwcGroupStage(groups);
-        const bracket = simWwcKnockoutStage(groupRes.advancing);
+        const advG = groupRes.advancing;
+        for (const gk in groups) {
+          bump(advG[gk + "1"], "grp1");
+          bump(advG[gk + "2"], "grp2");
+        }
+        const bracket = simWwcKnockoutStage(advG);
 
         bracket.r16.forEach(m => { bump(m.t1, "r16"); bump(m.t2, "r16"); });
         bracket.qf.forEach(m => { bump(m.t1, "qf"); bump(m.t2, "qf"); });
@@ -2640,6 +3161,8 @@ execute:
         confed: getTeamConfed(r.team),
         qualPct: (r.qual / iterations) * 100,
         playoffPct: (r.playoff / iterations) * 100,
+        grp1Pct: (r.grp1 / iterations) * 100,
+        grp2Pct: (r.grp2 / iterations) * 100,
         r16Pct: (r.r16 / iterations) * 100,
         qfPct: (r.qf / iterations) * 100,
         sfPct: (r.sf / iterations) * 100,
@@ -2662,6 +3185,7 @@ execute:
       getFifaRank,
       getUefaRank,
       getWwrRating,
+      getNetStrength,
       getPoissonPair,
       getPoissonOutcomeProbs,
       getTwoLegWinProb,
@@ -2707,11 +3231,13 @@ execute:
     payload: null,
     ctx: null,
     activeTab: "sim",
-    sim: { uefa: null, concacaf: null, global: null, finalSim: null },
+    sim: { uefa: null, concacaf: null, global: null, finalSim: null, openFixtureGroups: new Set(), icpoLocks: {}, whatIfCache: null },
     odds: {
       mode: "live",
       iterations: 2500,
       liveCache: null,
+      groupSort: "alpha",
+      showGroupMatrix: true,
       search: "",
       confed: "ALL",
       sortCol: "champPct",
@@ -2750,6 +3276,9 @@ execute:
     if (!m) return "";
     const w1 = m.w && m.w === m.t1;
     const w2 = m.w && m.w === m.t2;
+    const isIcpoLockable = !!(m.icpoPath && !m.isActual && !m.isPartial && m.t1 && m.t2 && m.t1 !== "TBD" && m.t2 !== "TBD");
+    const locks = (STATE.sim && STATE.sim.icpoLocks) || {};
+    const lockedWinner = isIcpoLockable ? (locks[String(m.icpoPath)] || null) : null;
 
     let s1 = "—";
     let s2 = "—";
@@ -2772,6 +3301,9 @@ execute:
     if (m.isActual) {
       badgeHtml = `<span class="wwc-badge wwc-badge-final">FINAL</span>`;
       stateCls = " is-actual";
+    } else if (lockedWinner) {
+      badgeHtml = `<span class="wwc-badge-locked">LOCKED</span>`;
+      stateCls = " is-upcoming";
     } else if (m.isPartial) {
       badgeHtml = `<span class="wwc-badge wwc-badge-partial">LEG 1</span>`;
       stateCls = " is-partial";
@@ -2782,13 +3314,54 @@ execute:
       badgeHtml = `<span class="wwc-badge wwc-badge-sim">SIM</span>`;
     }
 
-    const metaRight = m.dateLabel || m.date || "";
-    const metaBar = `<div class="wwc-matchup-meta">${badgeHtml}<span>${escapeHtml(metaRight)}</span></div>`;
+    let koLinkCls = "";
+    let koAttrs = "";
+    let koMetaAction = "";
+    const hasScore = (m.g1 !== null && m.g1 !== undefined && m.g2 !== null && m.g2 !== undefined);
+    if (!m.isActual && !m.isPartial && (m.isUpcoming || (isIcpoLockable && !hasScore)) && STATE.ctx && m.t1 && m.t2 && m.t1 !== "TBD" && m.t2 !== "TBD") {
+      let p1, p2, koTip;
+      if (m.twoLegged) {
+        p1 = STATE.ctx.getTwoLegWinProb(m.t1, m.t2, true) * 100;
+        p2 = 100 - p1;
+        koTip = `2-leg advance prob: ${m.t1} ${p1.toFixed(1)}% · ${m.t2} ${p2.toFixed(1)}% — Click to analyze in Match Predictor`;
+      } else {
+        const op = STATE.ctx.getPoissonOutcomeProbs(m.t1, m.t2, null);
+        p1 = (op.HomeWin + 0.5 * op.Draw) * 100;
+        p2 = 100 - p1;
+        koTip = `Advance prob: ${m.t1} ${p1.toFixed(1)}% vs ${m.t2} ${p2.toFixed(1)}% (90m W/D/L: ${(op.HomeWin * 100).toFixed(1)}% / ${(op.Draw * 100).toFixed(1)}% / ${(op.AwayWin * 100).toFixed(1)}%) — Click to analyze in Match Predictor`;
+      }
+      const fmtKoProb = (pct, isFav) =>
+        `<span class="wwc-ko-inline-prob">` +
+          `<span style="font-weight:${isFav ? "700; color:#00747A;" : "600; color:#555555;"}">${pct.toFixed(1)}%</span>` +
+          `<span class="wwc-ko-bar-track"><span class="wwc-ko-bar-fill${isFav ? "" : " underdog"}" style="width:${pct.toFixed(1)}%;"></span></span>` +
+        `</span>`;
+      s1 = fmtKoProb(p1, p1 >= p2);
+      s2 = fmtKoProb(p2, p2 > p1);
+      if (isIcpoLockable) {
+        koMetaAction = `<button type="button" class="wwc-ko-pred-btn wwc-predict-link" data-t1="${escapeHtml(m.t1)}" data-t2="${escapeHtml(m.t2)}" title="${escapeHtml(koTip)}">Predict &#8599;</button>`;
+      } else {
+        koLinkCls = " wwc-predict-link";
+        koAttrs = ` data-t1="${escapeHtml(m.t1)}" data-t2="${escapeHtml(m.t2)}" title="${escapeHtml(koTip)}"`;
+      }
+    }
 
-    return `<div class="wwc-matchup-card${isFinal ? " is-final" : ""}${stateCls}">` +
+    const lockCls1 = isIcpoLockable
+      ? (" wwc-lock-choice" + (lockedWinner === m.t1 ? " is-locked-win" : (lockedWinner === m.t2 ? " is-locked-loss" : "")))
+      : "";
+    const lockCls2 = isIcpoLockable
+      ? (" wwc-lock-choice" + (lockedWinner === m.t2 ? " is-locked-win" : (lockedWinner === m.t1 ? " is-locked-loss" : "")))
+      : "";
+    const mkLockAttrs = (team) => isIcpoLockable
+      ? ` data-icpo-path="${escapeHtml(String(m.icpoPath))}" data-icpo-team="${escapeHtml(team)}" title="Click to ${lockedWinner === team ? "unlock" : "lock"} ${escapeHtml(team)} as Path ${escapeHtml(String(m.icpoPath))} winner"`
+      : "";
+
+    const metaRight = m.dateLabel || m.date || "";
+    const metaBar = `<div class="wwc-matchup-meta"><span>${badgeHtml}${koMetaAction ? " " + koMetaAction : ""}</span><span>${escapeHtml(metaRight)}</span></div>`;
+
+    return `<div class="wwc-matchup-card${isFinal ? " is-final" : ""}${stateCls}${koLinkCls}"${koAttrs}>` +
       metaBar +
-      `<div class="wwc-team-node team-top${w1 ? " winner" : ""}"><span>${escapeHtml(m.t1 || "TBD")}</span><span class="wwc-team-score">${s1}</span></div>` +
-      `<div class="wwc-team-node${w2 ? " winner" : ""}"><span>${escapeHtml(m.t2 || "TBD")}</span><span class="wwc-team-score">${s2}</span></div>` +
+      `<div class="wwc-team-node team-top${w1 ? " winner" : ""}${lockCls1}"${mkLockAttrs(m.t1 || "")}><span>${escapeHtml(m.t1 || "TBD")}</span><span class="wwc-team-score">${s1}</span></div>` +
+      `<div class="wwc-team-node${w2 ? " winner" : ""}${lockCls2}"${mkLockAttrs(m.t2 || "")}><span>${escapeHtml(m.t2 || "TBD")}</span><span class="wwc-team-score">${s2}</span></div>` +
       `</div>`;
   }
 
@@ -2888,6 +3461,50 @@ execute:
       `<div class="wwc-matchlog-drawer" id="${escapeHtml(drawerPrefix)}_drawer"></div>`;
   }
 
+  function getIcpoLockEntries() {
+    const locks = (STATE.sim && STATE.sim.icpoLocks) || {};
+    return Object.entries(locks)
+      .filter(([, team]) => Boolean(team))
+      .sort((a, b) => Number(a[0]) - Number(b[0]));
+  }
+
+  function getEffectiveIcpoQualifiers() {
+    const locks = (STATE.sim && STATE.sim.icpoLocks) || {};
+    if (STATE.sim.global && STATE.sim.global.isResolved) {
+      const base = (STATE.sim.global.qualifiers || []).slice();
+      for (let i = 0; i < 3; i++) {
+        const pKey = String(i + 1);
+        if (locks[pKey]) base[i] = locks[pKey];
+      }
+      return base;
+    }
+    const entries = getIcpoLockEntries();
+    if (entries.length === 0) return [];
+    return [locks["1"] || null, locks["2"] || null, locks["3"] || null];
+  }
+
+  function getBaselineOddsMap() {
+    const map = Object.create(null);
+    const rows = (STATE.payload && STATE.payload.precomputed_odds && STATE.payload.precomputed_odds.conditioned_table) || [];
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].team) map[rows[i].team] = rows[i];
+    }
+    return map;
+  }
+
+  function recomputeWhatIfOdds() {
+    if (!STATE.ctx) return;
+    const entries = getIcpoLockEntries();
+    if (entries.length === 0) {
+      STATE.sim.whatIfCache = null;
+      return;
+    }
+    const key = entries.map(([p, t]) => `${p}=${t}`).join("|");
+    if (STATE.sim.whatIfCache && STATE.sim.whatIfCache.key === key) return;
+    const res = STATE.ctx.runMonteCarlo(2500, { icpoLocks: STATE.sim.icpoLocks });
+    STATE.sim.whatIfCache = { key, iterations: res.iterations, elapsedMs: res.elapsedMs, rows: res.rows };
+  }
+
   function renderGlobalSection() {
     const g = STATE.sim.global;
     const el = document.getElementById("global_ui");
@@ -2895,13 +3512,27 @@ execute:
       el.innerHTML = `<div class="wwc-placeholder-box">Simulate UEFA &amp; CONCACAF first (or click <strong>Quick Sim All Tournaments</strong>) to populate the 10-team Inter-Confederation Play-offs.</div>`;
       return;
     }
+    const lockEntries = getIcpoLockEntries();
     const qChips = (g.qualifiers || []).length > 0
       ? g.qualifiers.map(t => `<span class="wwc-chip">${escapeHtml(t)}</span>`).join("")
-      : `<span style="color:#666666;">Pending Feb 2027 Final Phase (3 World Cup slots)</span>`;
+      : (lockEntries.length > 0
+          ? lockEntries.map(([p, t]) => `<span class="wwc-chip">Path ${escapeHtml(p)}: ${escapeHtml(t)} (Locked)</span>`).join("")
+          : `<span style="color:#666666;">Pending Feb 2027 Final Phase (3 World Cup slots)</span>`);
 
     let rightColHtml = "";
     if (g.finals && g.finals.length > 0) {
-      rightColHtml = `<div><div class="wwc-col-title">Final Knockouts (3 World Cup Berths)</div>${g.finals.map(m => renderKoCardHtml(m, false)).join("")}</div>`;
+      const hasLockable = g.finals.some(m => m.icpoPath && !m.isActual);
+      let hintBar = "";
+      if (hasLockable) {
+        const hintMsg = lockEntries.length > 0
+          ? `<span><strong>Locked (${lockEntries.length}):</strong> ${lockEntries.map(([p, t]) => `Path ${escapeHtml(p)} &rarr; ${escapeHtml(t)}`).join(" &middot; ")}</span>`
+          : `<span>Click any team below to lock a <strong>What-If</strong> winner and update World Cup group odds</span>`;
+        const clearBtn = lockEntries.length > 0
+          ? `<button type="button" id="btn_clear_icpo_locks" class="wwc-clear-locks-btn">Clear Locks</button>`
+          : "";
+        hintBar = `<div class="wwc-icpo-hint-bar">${hintMsg}${clearBtn}</div>`;
+      }
+      rightColHtml = `<div><div class="wwc-col-title">Final Knockouts (3 World Cup Berths)</div>${hintBar}${g.finals.map(m => renderKoCardHtml(m, false)).join("")}</div>`;
     } else {
       const prelimCards = (g.prelimMatches || []).map(m => {
         const isDone = m.status === "completed" && m.g1 !== null && m.g2 !== null;
@@ -2934,6 +3565,115 @@ execute:
       `</div></div>`;
   }
 
+  function getGroupOddsMap() {
+    const map = Object.create(null);
+    const lockEntries = getIcpoLockEntries();
+    let rows;
+    if (lockEntries.length > 0 && STATE.sim.whatIfCache && Array.isArray(STATE.sim.whatIfCache.rows)) {
+      rows = STATE.sim.whatIfCache.rows;
+    } else if (STATE.odds.mode === "live" && STATE.odds.liveCache && Array.isArray(STATE.odds.liveCache.rows)) {
+      rows = STATE.odds.liveCache.rows;
+    } else {
+      rows = (STATE.payload && STATE.payload.precomputed_odds && STATE.payload.precomputed_odds.conditioned_table) || [];
+    }
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].team) map[rows[i].team] = rows[i];
+    }
+    return map;
+  }
+
+  function fmtProbShort(val) {
+    if (val === null || val === undefined || !Number.isFinite(val)) return "—";
+    if (val >= 99.999) return "100%";
+    if (val >= 99.95) return ">99.9%";
+    if (val <= 0) return "0%";
+    if (val < 0.05) return "<0.1%";
+    return val.toFixed(1) + "%";
+  }
+
+  function fmtShortMatchDate(iso) {
+    if (!iso) return "";
+    const parts = String(iso).slice(0, 10).split("-");
+    if (parts.length !== 3) return String(iso);
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const mIdx = Number(parts[1]) - 1;
+    const day = Number(parts[2]);
+    return `${months[mIdx] || parts[1]} ${day}`;
+  }
+
+  function computeFixtureProbs(rawT1, rawT2, poSlots, resolvedIcpo) {
+    const poArr = Array.isArray(resolvedIcpo) ? resolvedIcpo : [];
+    const resolveCandidates = (slot) => {
+      const m = String(slot || "").match(/^PO([1-3])$/);
+      if (!m) return { label: slot, tipName: slot, pred: slot, cands: [{ team: slot, weight: 1 }] };
+      const idx = Number(m[1]) - 1;
+      if (poArr[idx]) return { label: poArr[idx], tipName: poArr[idx], pred: poArr[idx], cands: [{ team: poArr[idx], weight: 1 }] };
+      const meta = poSlots[slot];
+      const teams = (meta && Array.isArray(meta.teams)) ? meta.teams : [];
+      if (teams.length === 2) {
+        const op = STATE.ctx.getPoissonOutcomeProbs(teams[0], teams[1], null);
+        const w0 = op.HomeWin + 0.5 * op.Draw;
+        const w1 = 1 - w0;
+        const shortPairs = { "Austria": "AUT", "El Salvador": "SLV", "Venezuela": "VEN", "South Africa": "RSA", "Haiti": "HAI", "Ghana": "GHA" };
+        const abbr = `${shortPairs[teams[0]] || teams[0]}/${shortPairs[teams[1]] || teams[1]}`;
+        return {
+          label: `PO${m[1]} (${abbr})`,
+          tipName: `PO${m[1]} (${teams[0]}/${teams[1]})`,
+          pred: w0 >= w1 ? teams[0] : teams[1],
+          cands: [{ team: teams[0], weight: w0 }, { team: teams[1], weight: w1 }]
+        };
+      }
+      return { label: slot, tipName: slot, pred: slot, cands: [{ team: slot, weight: 1 }] };
+    };
+
+    const r1 = resolveCandidates(rawT1);
+    const r2 = resolveCandidates(rawT2);
+    let pHome = 0, pDraw = 0, pAway = 0;
+    for (let i = 0; i < r1.cands.length; i++) {
+      for (let j = 0; j < r2.cands.length; j++) {
+        const w = r1.cands[i].weight * r2.cands[j].weight;
+        const op = STATE.ctx.getPoissonOutcomeProbs(r1.cands[i].team, r2.cands[j].team, null);
+        pHome += w * op.HomeWin;
+        pDraw += w * op.Draw;
+        pAway += w * op.AwayWin;
+      }
+    }
+    const tot = (pHome + pDraw + pAway) || 1;
+    const p1 = (pHome / tot) * 100;
+    const pD = (pDraw / tot) * 100;
+    const p2 = (pAway / tot) * 100;
+    const tip = `${r1.tipName} ${p1.toFixed(1)}% · Draw ${pD.toFixed(1)}% · ${r2.tipName} ${p2.toFixed(1)}% — Click to analyze in Match Predictor`;
+    return { label1: r1.label, label2: r2.label, predT1: r1.pred, predT2: r2.pred, p1, pD, p2, tip };
+  }
+
+  function renderGroupFixturesHtml(groupLetter, wf, resolvedIcpo) {
+    const matches = (wf.group_matches || [])
+      .filter(m => m.group === "Group " + groupLetter)
+      .slice()
+      .sort((a, b) => (a.match_number ?? 999) - (b.match_number ?? 999));
+    if (matches.length === 0) return "";
+    const poSlots = wf.po_slots || {};
+    const rows = matches.map(m => {
+      const fp = computeFixtureProbs(m.t1, m.t2, poSlots, resolvedIcpo);
+      const dStr = fmtShortMatchDate(m.date);
+      const p1Txt = Math.round(fp.p1);
+      const pDTxt = Math.round(fp.pD);
+      const p2Txt = Math.max(0, 100 - p1Txt - pDTxt);
+      return `<div class="wwc-fix-row wwc-predict-link" data-t1="${escapeHtml(fp.predT1)}" data-t2="${escapeHtml(fp.predT2)}" title="${escapeHtml(fp.tip)}">` +
+        `<div class="wwc-fix-head">` +
+          `<span class="wwc-fix-match"><span class="wwc-fix-date">${escapeHtml(dStr)}</span>${escapeHtml(fp.label1)} vs ${escapeHtml(fp.label2)}</span>` +
+          `<span class="wwc-fix-probs">${p1Txt}% · ${pDTxt}% · ${p2Txt}%</span>` +
+        `</div>` +
+        `<div class="wwc-fix-bar">` +
+          `<div class="wwc-fix-seg-1" style="width:${fp.p1.toFixed(1)}%;"></div>` +
+          `<div class="wwc-fix-seg-d" style="width:${fp.pD.toFixed(1)}%;"></div>` +
+          `<div class="wwc-fix-seg-2" style="width:${fp.p2.toFixed(1)}%;"></div>` +
+        `</div>` +
+      `</div>`;
+    }).join("");
+    return `<div class="wwc-grp-fixtures-box">${rows}</div>`;
+  }
+
   function renderFinalWwcSection() {
     const f = STATE.sim.finalSim;
     const el = document.getElementById("wwc_wrapper_ui");
@@ -2941,44 +3681,166 @@ execute:
       const wf = STATE.ctx && STATE.ctx.cfg && STATE.ctx.cfg.wwc_final;
       if (wf && wf.groups && wf.groups.A && wf.groups.H) {
         const poSlots = wf.po_slots || {};
-        const resolvedIcpo = (STATE.sim.global && STATE.sim.global.isResolved) ? (STATE.sim.global.qualifiers || []) : [];
+        const resolvedIcpo = getEffectiveIcpoQualifiers();
         const groups = STATE.ctx.resolveDrawnGroups(resolvedIcpo);
+        const oddsMap = getGroupOddsMap();
+        const baselineMap = getBaselineOddsMap();
+        const lockEntries = getIcpoLockEntries();
+        const locksObj = (STATE.sim && STATE.sim.icpoLocks) || {};
+        const hasWhatIf = lockEntries.length > 0 && STATE.sim.whatIfCache && Array.isArray(STATE.sim.whatIfCache.rows);
         const gOrder = (STATE.ctx.cfg.draw_rules && Array.isArray(STATE.ctx.cfg.draw_rules.groups) && STATE.ctx.cfg.draw_rules.groups.length === 8)
           ? STATE.ctx.cfg.draw_rules.groups
           : Object.keys(groups).sort();
+        const hasGroupFixtures = Array.isArray(wf.group_matches) && wf.group_matches.length > 0;
+        const openSet = STATE.sim.openFixtureGroups || (STATE.sim.openFixtureGroups = new Set());
+        const allFixturesOpen = hasGroupFixtures && gOrder.every(g => openSet.has(g));
+        const clampPct = x => Math.max(0, Math.min(100, x));
         const drawnHtml = gOrder.map(g => {
           const rawList = wf.groups[g] || [];
           const list = groups[g] || [];
+          const groupHasLock = hasWhatIf && rawList.some(r => /^PO[1-3]$/.test(String(r)) && locksObj[String(r).slice(2)]);
           const rowsHtml = list.map((slotVal, idx) => {
             const rawSlot = rawList[idx];
             const isPoPending = /^PO[1-3]$/.test(String(slotVal));
-            const isPoSim = !isPoPending && /^PO[1-3]$/.test(String(rawSlot));
-            let label = slotVal;
-            let rightHtml = "";
+            const rawPoMatch = String(rawSlot).match(/^PO([1-3])$/);
+            const isExplicitlyLocked = !!(rawPoMatch && locksObj[rawPoMatch[1]] && slotVal === locksObj[rawPoMatch[1]]);
+            const isPoSim = !isPoPending && !isExplicitlyLocked && Boolean(rawPoMatch);
+            let titleHtml = "";
+            let p1 = null;
+            let p2 = null;
+            let adv = null;
+            let tip = "";
+            let extraHtml = "";
+            let deltaHtml = "";
+
             if (isPoPending) {
               const meta = poSlots[slotVal];
-              label = (meta && meta.label) ? meta.label : slotVal;
-              rightHtml = `<span class="wwc-badge wwc-badge-partial">ICPO</span>`;
-            } else if (isPoSim) {
-              rightHtml = `<span class="wwc-badge wwc-badge-sim">ICPO SIM</span>`;
-            } else {
-              const r = STATE.ctx.getFifaRank(slotVal);
-              if (Number.isFinite(r) && r < 1000) {
-                rightHtml = `<span class="wwc-team-score">#${r}</span>`;
+              const teams = (meta && Array.isArray(meta.teams)) ? meta.teams : [];
+              const shortLabel = (meta && meta.path) ? `PO Path ${meta.path}` : slotVal;
+              titleHtml = `<span style="color:#7C2D12; font-weight:600;">${escapeHtml(shortLabel)}</span>` +
+                `<span class="wwc-badge wwc-badge-partial" style="margin-left:0.35rem;">ICPO</span>`;
+
+              let sum1 = 0, sum2 = 0, sumAdv = 0, hasAdv = false;
+              const tipParts = [];
+              let q0 = null, q1 = null;
+              for (let ti = 0; ti < teams.length; ti++) {
+                const tr = oddsMap[teams[ti]];
+                if (tr && Number.isFinite(tr.r16Pct)) {
+                  hasAdv = true;
+                  const t1p = Number(tr.grp1Pct ?? 0);
+                  const t2p = Number(tr.grp2Pct ?? 0);
+                  const tAdv = Number(tr.r16Pct ?? 0);
+                  sum1 += t1p;
+                  sum2 += t2p;
+                  sumAdv += tAdv;
+                  const qv = Number(tr.qualPct ?? 0);
+                  if (ti === 0) q0 = qv;
+                  if (ti === 1) q1 = qv;
+                  tipParts.push(`${teams[ti]} (${fmtProbShort(qv)} to enter): 1st ${fmtProbShort(t1p)} / 2nd ${fmtProbShort(t2p)} / R16 ${fmtProbShort(tAdv)}`);
+                }
               }
+              if (hasAdv) {
+                p1 = sum1;
+                p2 = sum2;
+                adv = sumAdv;
+              }
+              if (teams.length === 2) {
+                let sA, sB;
+                if (q0 !== null && q1 !== null && q0 + q1 > 0) {
+                  sA = (q0 / (q0 + q1)) * 100;
+                  sB = (q1 / (q0 + q1)) * 100;
+                } else {
+                  const op = STATE.ctx.getPoissonOutcomeProbs(teams[0], teams[1], null);
+                  sA = (op.HomeWin + 0.5 * op.Draw) * 100;
+                  sB = 100 - sA;
+                }
+                extraHtml = `<div class="wwc-grp-po-split"><span>${escapeHtml(teams[0])} ${fmtProbShort(sA)}</span><span>${escapeHtml(teams[1])} ${fmtProbShort(sB)} to enter</span></div>`;
+              }
+              tip = tipParts.length > 0 ? tipParts.join(" | ") : ((meta && meta.label) || slotVal);
+            } else if (isExplicitlyLocked || isPoSim) {
+              const rec = oddsMap[slotVal];
+              const pathTag = (poSlots[rawSlot] && poSlots[rawSlot].path) ? `Path ${poSlots[rawSlot].path}` : "ICPO";
+              const r = STATE.ctx.getFifaRank(slotVal);
+              const rankHtml = (Number.isFinite(r) && r < 1000) ? `<span class="wwc-grp-rank-tag">#${r}</span>` : "";
+              const tagBadge = isExplicitlyLocked
+                ? `<span class="wwc-badge-locked" style="margin-left:0.35rem;">LOCKED</span>`
+                : `<span class="wwc-badge wwc-badge-sim" style="margin-left:0.35rem;">ICPO SIM</span>`;
+              titleHtml = `<span style="font-weight:600;">${escapeHtml(slotVal)}</span>${rankHtml}${tagBadge}`;
+              if (rec && Number.isFinite(rec.qualPct) && rec.qualPct > 0) {
+                if (Number.isFinite(rec.grp1Pct) && Number.isFinite(rec.grp2Pct)) {
+                  p1 = clampPct((rec.grp1Pct / rec.qualPct) * 100);
+                  p2 = clampPct((rec.grp2Pct / rec.qualPct) * 100);
+                  adv = clampPct(p1 + p2);
+                } else if (Number.isFinite(rec.r16Pct)) {
+                  adv = clampPct((rec.r16Pct / rec.qualPct) * 100);
+                  p1 = adv;
+                  p2 = 0;
+                }
+              }
+              tip = adv !== null
+                ? `${isExplicitlyLocked ? "Locked" : "Simulated"} ICPO ${pathTag} winner: 1st ${fmtProbShort(p1)} · 2nd ${fmtProbShort(p2)} · Advance (R16): ${fmtProbShort(adv)}`
+                : `${isExplicitlyLocked ? "Locked" : "Simulated"} ICPO ${pathTag} winner`;
+            } else {
+              const rec = oddsMap[slotVal];
+              const r = STATE.ctx.getFifaRank(slotVal);
+              const rankHtml = (Number.isFinite(r) && r < 1000) ? `<span class="wwc-grp-rank-tag">#${r}</span>` : "";
+              titleHtml = `<span>${escapeHtml(slotVal)}</span>${rankHtml}`;
+              if (rec) {
+                if (Number.isFinite(rec.grp1Pct) && Number.isFinite(rec.grp2Pct)) {
+                  p1 = Number(rec.grp1Pct);
+                  p2 = Number(rec.grp2Pct);
+                  adv = Number.isFinite(rec.r16Pct) ? Number(rec.r16Pct) : (p1 + p2);
+                } else if (Number.isFinite(rec.r16Pct)) {
+                  adv = Number(rec.r16Pct);
+                  p1 = adv;
+                  p2 = 0;
+                }
+              }
+              const baseRec = baselineMap[slotVal];
+              if (groupHasLock && adv !== null && baseRec && Number.isFinite(baseRec.r16Pct)) {
+                const delta = adv - Number(baseRec.r16Pct);
+                if (Math.abs(delta) >= 1.0) {
+                  deltaHtml = `<span class="wwc-delta-pill ${delta > 0 ? "up" : "down"}">${delta > 0 ? "+" : ""}${delta.toFixed(1)}</span>`;
+                }
+              }
+              tip = adv !== null
+                ? `1st: ${fmtProbShort(p1)} · 2nd: ${fmtProbShort(p2)} · Advance (R16): ${fmtProbShort(adv)}${deltaHtml ? ` (${deltaHtml.replace(/<[^>]+>/g, "")} pp vs baseline)` : ""}`
+                : slotVal;
             }
-            const topCls = idx < list.length - 1 ? " team-top" : "";
-            const nameCls = isPoPending ? ' style="color:#7C2D12; font-weight:600;"' : "";
-            return `<div class="wwc-team-node${topCls}"><span${nameCls}>${escapeHtml(label)}</span>${rightHtml}</div>`;
+
+            const w1 = p1 !== null ? clampPct(p1) : 0;
+            const w2 = p2 !== null ? clampPct(Math.min(100 - w1, p2)) : 0;
+            const advLabel = adv !== null ? fmtProbShort(adv) : "—";
+            return `<div class="wwc-grp-prob-row" title="${escapeHtml(tip)}">` +
+              `<div class="wwc-grp-prob-head"><span>${titleHtml}</span><span class="wwc-team-score" style="font-weight:700;">${advLabel}${deltaHtml}</span></div>` +
+              `<div class="wwc-grp-bar-track"><div class="wwc-grp-bar-p1" style="width:${w1.toFixed(1)}%;"></div><div class="wwc-grp-bar-p2" style="width:${w2.toFixed(1)}%;"></div></div>` +
+              extraHtml +
+              `</div>`;
           }).join("");
+          const isOpen = hasGroupFixtures && openSet.has(g);
+          const fixToggleHtml = hasGroupFixtures
+            ? `<button type="button" class="wwc-grp-fix-toggle" data-group="${escapeHtml(g)}">${isOpen ? "Fixtures &#9652;" : "Fixtures &#9662;"}</button>`
+            : "";
+          const fixBoxHtml = isOpen ? renderGroupFixturesHtml(g, wf, resolvedIcpo) : "";
           return `<div class="wwc-group-card">` +
-            `<div class="wwc-card-header-teal" style="padding:0.42rem 0.7rem; font-size:0.9rem;"><span>Group ${escapeHtml(g)}</span></div>` +
+            `<div class="wwc-card-header-teal" style="padding:0.42rem 0.7rem; font-size:0.9rem;"><span>Group ${escapeHtml(g)}</span><span class="wwc-grp-hdr-right"><span style="font-size:0.72rem; font-weight:600; color:#495057;">R16 %</span>${fixToggleHtml}</span></div>` +
             rowsHtml +
+            fixBoxHtml +
             `</div>`;
         }).join("");
+        const toggleAllBtnHtml = hasGroupFixtures
+          ? `<button type="button" id="btn_toggle_all_fixtures" class="wwc-grp-fix-toggle" style="margin-left:0.25rem;">${allFixturesOpen ? "Hide All Fixtures" : "Show All Fixtures"}</button>`
+          : "";
+        const whatIfBannerHtml = hasWhatIf
+          ? `<div class="wwc-whatif-banner">` +
+              `<span><strong>What-If Scenario Active:</strong> ${lockEntries.map(([p, t]) => `Path ${escapeHtml(p)}: ${escapeHtml(t)}`).join(" &middot; ")} &mdash; Group advancement odds &amp; fixtures re-conditioned (${STATE.sim.whatIfCache.iterations.toLocaleString()} sims in ${Math.round(STATE.sim.whatIfCache.elapsedMs)} ms; pills show R16 pp change vs. baseline).</span>` +
+              `<button type="button" id="btn_banner_clear_locks" class="wwc-clear-locks-btn">Reset Baseline</button>` +
+            `</div>`
+          : "";
         el.innerHTML = `<div class="wwc-settled-card" style="margin-bottom:0.9rem;">` +
-          `<div class="wwc-card-header-teal"><span>Official 2027 World Cup Groups (Drawn Dec 11, 2026 in Rio de Janeiro)</span><span style="font-size:0.82rem; font-weight:600;">29 Qualified + 3 ICPO Slots · FIFA Ranks Shown</span></div>` +
-          `<div class="wwc-card-body"><div class="wwc-grid-4">${drawnHtml}</div></div>` +
+          `<div class="wwc-card-header-teal"><span>Official 2027 World Cup Groups (Drawn Dec 11, 2026 in Rio de Janeiro)</span>` +
+          `<span class="wwc-grp-legend"><span><span class="wwc-grp-swatch" style="background:#00747A;"></span>1st</span><span><span class="wwc-grp-swatch" style="background:#7FB8BE;"></span>2nd</span><span>Advance (R16) %</span>${toggleAllBtnHtml}</span></div>` +
+          `<div class="wwc-card-body">${whatIfBannerHtml}<div class="wwc-grid-4">${drawnHtml}</div></div>` +
           `</div>` +
           `<div class="wwc-placeholder-box">Simulate Inter-Confederation Play-offs and click <strong>Simulate World Cup</strong> (or click <strong>Quick Sim All Tournaments</strong>) to simulate all 48 Group Stage matches and the Knockout Bracket.</div>`;
         return;
@@ -3117,6 +3979,230 @@ execute:
     return `<div class="wwc-inline-bar-wrap"><span>${txt}</span><span class="wwc-inline-bar-track"><span class="wwc-inline-bar-fill${barColor ? " " + barColor : ""}" style="width:${pct.toFixed(1)}%;"></span></span></div>`;
   }
 
+  function renderOddsGroupMatrix(dataRows, isLive) {
+    const cardEl = document.getElementById("odds_group_matrix_card");
+    const bodyEl = document.getElementById("odds_group_matrix_body");
+    const gridEl = document.getElementById("odds_group_matrix_grid");
+    if (!cardEl || !bodyEl || !gridEl) return;
+
+    const wf = STATE.ctx && STATE.ctx.cfg && STATE.ctx.cfg.wwc_final;
+    if (!(wf && wf.groups && wf.groups.A && wf.groups.H)) {
+      cardEl.style.display = "none";
+      return;
+    }
+    cardEl.style.display = "block";
+
+    const btnAlpha = document.getElementById("btn_matrix_sort_alpha");
+    const btnStr = document.getElementById("btn_matrix_sort_strength");
+    const btnToggle = document.getElementById("btn_matrix_toggle");
+    if (btnAlpha) btnAlpha.classList.toggle("active", STATE.odds.groupSort !== "strength");
+    if (btnStr) btnStr.classList.toggle("active", STATE.odds.groupSort === "strength");
+    if (btnToggle) btnToggle.textContent = STATE.odds.showGroupMatrix ? "Hide Matrix" : "Show Matrix";
+    bodyEl.style.display = STATE.odds.showGroupMatrix ? "" : "none";
+    if (!STATE.odds.showGroupMatrix) return;
+
+    const byTeam = Object.create(null);
+    for (let i = 0; i < dataRows.length; i++) {
+      if (dataRows[i] && dataRows[i].team) byTeam[dataRows[i].team] = dataRows[i];
+    }
+
+    const locksObj = isLive ? ((STATE.sim && STATE.sim.icpoLocks) || {}) : {};
+    const poSlots = wf.po_slots || {};
+    const gOrder = (STATE.ctx.cfg.draw_rules && Array.isArray(STATE.ctx.cfg.draw_rules.groups) && STATE.ctx.cfg.draw_rules.groups.length === 8)
+      ? STATE.ctx.cfg.draw_rules.groups
+      : Object.keys(wf.groups).sort();
+
+    const clampPct = x => Math.max(0, Math.min(100, x));
+    const numOrNull = v => (v !== null && v !== undefined && Number.isFinite(Number(v))) ? Number(v) : null;
+
+    function fmtHeatCell(val, isBold) {
+      if (val === null || val === undefined || !Number.isFinite(val)) {
+        return '<td class="num" style="color:#999999;">—</td>';
+      }
+      const pct = clampPct(val);
+      const alpha = ((pct / 100) * 0.22).toFixed(3);
+      return `<td class="num" style="background-color:rgba(0, 116, 122, ${alpha});${isBold ? " font-weight:600;" : ""}">${fmtProbShort(pct)}</td>`;
+    }
+
+    function fmtStackedR16Cell(p1, p2, r16) {
+      if (r16 === null || r16 === undefined || !Number.isFinite(r16)) {
+        return '<span style="color:#999999;">—</span>';
+      }
+      const w1 = Number.isFinite(p1) ? clampPct(p1) : clampPct(r16);
+      const w2 = Number.isFinite(p2) ? clampPct(Math.min(100 - w1, p2)) : 0;
+      return `<div class="wwc-inline-bar-wrap"><span style="font-weight:700;">${fmtProbShort(r16)}</span><span class="wwc-inline-bar-track"><span class="wwc-inline-bar-fill" style="width:${w1.toFixed(1)}%;"></span><span class="wwc-inline-bar-fill p2" style="width:${w2.toFixed(1)}%;"></span></span></div>`;
+    }
+
+    function fmtCompactBarCell(val, barCls) {
+      if (val === null || val === undefined || !Number.isFinite(val)) {
+        return '<span style="color:#999999;">—</span>';
+      }
+      const pct = clampPct(val);
+      return `<div class="wwc-inline-bar-wrap"><span>${fmtProbShort(pct)}</span><span class="wwc-inline-bar-track wwc-matrix-bar-sm"><span class="wwc-inline-bar-fill${barCls ? " " + barCls : ""}" style="width:${pct.toFixed(1)}%;"></span></span></div>`;
+    }
+
+    const groupObjs = gOrder.map(g => {
+      const slots = wf.groups[g] || [];
+      let sumNs = 0;
+      let countNs = 0;
+
+      const rowObjs = slots.map(rawSlot => {
+        const rawPoMatch = String(rawSlot).match(/^PO([1-3])$/);
+        const lockedTeam = (rawPoMatch && locksObj[rawPoMatch[1]]) ? locksObj[rawPoMatch[1]] : null;
+
+        if (lockedTeam) {
+          const rec = byTeam[lockedTeam];
+          const ns = STATE.ctx.getNetStrength(lockedTeam);
+          if (Number.isFinite(ns)) { sumNs += ns; countNs++; }
+          const r = STATE.ctx.getFifaRank(lockedTeam);
+          const rankTag = (Number.isFinite(r) && r < 1000) ? ` <span class="wwc-grp-rank-tag">#${r}</span>` : "";
+          const grp1Pct = rec ? numOrNull(rec.grp1Pct) : 0;
+          const grp2Pct = rec ? numOrNull(rec.grp2Pct) : 0;
+          const r16Pct = rec ? numOrNull(rec.r16Pct) : 0;
+          const sfPct = rec ? numOrNull(rec.sfPct) : 0;
+          const champPct = rec ? numOrNull(rec.champPct) : 0;
+          const tip = `Locked ICPO Path ${rawPoMatch[1]} winner: 1st ${fmtProbShort(grp1Pct)} · 2nd ${fmtProbShort(grp2Pct)} · R16 ${fmtProbShort(r16Pct)} · SF ${fmtProbShort(sfPct)} · Title ${fmtProbShort(champPct)}`;
+          return {
+            labelHtml: `<span style="font-weight:700;">${escapeHtml(lockedTeam)}</span>${rankTag}<span class="wwc-badge-locked" style="margin-left:0.3rem;">LOCKED</span>`,
+            grp1Pct, grp2Pct, r16Pct, sfPct, champPct, tip
+          };
+        }
+
+        if (rawPoMatch) {
+          const meta = poSlots[rawSlot];
+          const teams = (meta && Array.isArray(meta.teams)) ? meta.teams : [];
+          let sum1 = 0, sum2 = 0, sumR16 = 0, sumSf = 0, sumChamp = 0;
+          let hasAny = false, hasGrpSplit = false;
+          const tipParts = [];
+          let q0 = null, q1 = null;
+
+          for (let ti = 0; ti < teams.length; ti++) {
+            const tr = byTeam[teams[ti]];
+            if (!tr) continue;
+            if (Number.isFinite(tr.r16Pct)) hasAny = true;
+            const t1p = Number(tr.grp1Pct ?? 0);
+            const t2p = Number(tr.grp2Pct ?? 0);
+            const tR16 = Number(tr.r16Pct ?? 0);
+            const tSf = Number(tr.sfPct ?? 0);
+            const tCh = Number(tr.champPct ?? 0);
+            if (Number.isFinite(tr.grp1Pct) && Number.isFinite(tr.grp2Pct)) hasGrpSplit = true;
+            sum1 += t1p;
+            sum2 += t2p;
+            sumR16 += tR16;
+            sumSf += tSf;
+            sumChamp += tCh;
+            const qv = Number(tr.qualPct ?? 0);
+            if (ti === 0) q0 = qv;
+            if (ti === 1) q1 = qv;
+            tipParts.push(`${teams[ti]} (${fmtProbShort(qv)} to enter): 1st ${fmtProbShort(t1p)} / 2nd ${fmtProbShort(t2p)} / R16 ${fmtProbShort(tR16)} / SF ${fmtProbShort(tSf)} / Title ${fmtProbShort(tCh)}`);
+          }
+
+          let subLabel = "";
+          if (teams.length === 2) {
+            let w0, w1;
+            if (q0 !== null && q1 !== null && q0 + q1 > 0) {
+              w0 = q0 / (q0 + q1);
+              w1 = q1 / (q0 + q1);
+            } else {
+              const op = STATE.ctx.getPoissonOutcomeProbs(teams[0], teams[1], null);
+              w0 = op.HomeWin + 0.5 * op.Draw;
+              w1 = 1 - w0;
+            }
+            const ns0 = STATE.ctx.getNetStrength(teams[0]);
+            const ns1 = STATE.ctx.getNetStrength(teams[1]);
+            if (Number.isFinite(ns0) && Number.isFinite(ns1)) {
+              sumNs += (w0 * ns0 + w1 * ns1);
+              countNs++;
+            }
+            subLabel = `${teams[0]} ${fmtProbShort(w0 * 100)} · ${teams[1]} ${fmtProbShort(w1 * 100)}`;
+          }
+
+          const shortLabel = (meta && meta.path) ? `PO Path ${meta.path}` : rawSlot;
+          const labelHtml = `<span style="color:#7C2D12; font-weight:700;">${escapeHtml(shortLabel)}</span>` +
+            `<span class="wwc-badge wwc-badge-partial" style="margin-left:0.3rem;">ICPO</span>` +
+            (subLabel ? `<span class="wwc-matrix-sub">${escapeHtml(subLabel)}</span>` : "");
+
+          return {
+            labelHtml,
+            grp1Pct: hasGrpSplit ? sum1 : null,
+            grp2Pct: hasGrpSplit ? sum2 : null,
+            r16Pct: hasAny ? sumR16 : null,
+            sfPct: hasAny ? sumSf : null,
+            champPct: hasAny ? sumChamp : null,
+            tip: tipParts.length > 0 ? tipParts.join(" | ") : ((meta && meta.label) || rawSlot)
+          };
+        }
+
+        const teamName = rawSlot;
+        const rec = byTeam[teamName];
+        const ns = STATE.ctx.getNetStrength(teamName);
+        if (Number.isFinite(ns)) { sumNs += ns; countNs++; }
+        const r = STATE.ctx.getFifaRank(teamName);
+        const rankTag = (Number.isFinite(r) && r < 1000) ? ` <span class="wwc-grp-rank-tag">#${r}</span>` : "";
+        const grp1Pct = rec ? numOrNull(rec.grp1Pct) : null;
+        const grp2Pct = rec ? numOrNull(rec.grp2Pct) : null;
+        const r16Pct = rec ? numOrNull(rec.r16Pct) : null;
+        const sfPct = rec ? numOrNull(rec.sfPct) : null;
+        const champPct = rec ? numOrNull(rec.champPct) : null;
+        const tip = rec
+          ? `${teamName}: 1st ${fmtProbShort(grp1Pct)} · 2nd ${fmtProbShort(grp2Pct)} · R16 ${fmtProbShort(r16Pct)} · SF ${fmtProbShort(sfPct)} · Title ${fmtProbShort(champPct)}`
+          : teamName;
+        return {
+          labelHtml: `<span style="font-weight:700;">${escapeHtml(teamName)}</span>${rankTag}`,
+          grp1Pct, grp2Pct, r16Pct, sfPct, champPct, tip
+        };
+      });
+
+      rowObjs.sort((a, b) =>
+        ((b.r16Pct ?? -1) - (a.r16Pct ?? -1)) ||
+        ((b.grp1Pct ?? -1) - (a.grp1Pct ?? -1)) ||
+        ((b.champPct ?? -1) - (a.champPct ?? -1))
+      );
+
+      const avgNs = countNs > 0 ? (sumNs / countNs) : -Infinity;
+      return { group: g, avgNs, rows: rowObjs, strengthRank: 0 };
+    });
+
+    groupObjs
+      .slice()
+      .sort((a, b) => (b.avgNs - a.avgNs) || a.group.localeCompare(b.group))
+      .forEach((grp, idx) => { grp.strengthRank = idx + 1; });
+
+    const orderedGroups = STATE.odds.groupSort === "strength"
+      ? groupObjs.slice().sort((a, b) => (a.strengthRank - b.strengthRank) || a.group.localeCompare(b.group))
+      : groupObjs;
+
+    gridEl.innerHTML = orderedGroups.map(grp => {
+      const nsText = Number.isFinite(grp.avgNs) ? `Net ${grp.avgNs.toFixed(2)}` : "Net —";
+      const rankLabel = grp.strengthRank === 1
+        ? `#1 Toughest · ${nsText}`
+        : `Strength #${grp.strengthRank} · ${nsText}`;
+      const bodyHtml = grp.rows.map((row, idx) => {
+        return `<tr class="${idx === 1 ? "cutoff-after" : ""}" title="${escapeHtml(row.tip)}">` +
+          `<td class="wwc-matrix-team-cell">${row.labelHtml}</td>` +
+          fmtHeatCell(row.grp1Pct, true) +
+          fmtHeatCell(row.grp2Pct, false) +
+          `<td class="num">${fmtStackedR16Cell(row.grp1Pct, row.grp2Pct, row.r16Pct)}</td>` +
+          `<td class="num">${fmtCompactBarCell(row.sfPct, "navy")}</td>` +
+          `<td class="num">${fmtCompactBarCell(row.champPct, "gold")}</td>` +
+          `</tr>`;
+      }).join("");
+
+      return `<div class="wwc-matrix-card" data-group="${escapeHtml(grp.group)}">` +
+        `<div class="wwc-matrix-head">` +
+          `<span>Group ${escapeHtml(grp.group)}</span>` +
+          `<span class="wwc-matrix-rank-pill${grp.strengthRank === 1 ? " toughest" : ""}" title="Average Net Strength (Weighted Poisson GLM) of Group ${escapeHtml(grp.group)}: ${Number.isFinite(grp.avgNs) ? grp.avgNs.toFixed(2) : "—"}">${escapeHtml(rankLabel)}</span>` +
+        `</div>` +
+        `<div class="wwc-matrix-table-wrap">` +
+          `<table class="wwc-matrix-table">` +
+            `<thead><tr><th>Team</th><th class="num">1st</th><th class="num">2nd</th><th class="num">R16</th><th class="num">SF</th><th class="num">Title</th></tr></thead>` +
+            `<tbody>${bodyHtml}</tbody>` +
+          `</table>` +
+        `</div>` +
+      `</div>`;
+    }).join("");
+  }
+
   function renderOddsTab(forceRunLive) {
     if (!STATE.ctx) return;
     const mode = STATE.odds.mode;
@@ -3125,29 +4211,24 @@ execute:
 
     let dataRows = [];
     if (isLive) {
+      const lockEntries = getIcpoLockEntries();
+      const lockOpts = lockEntries.length > 0 ? { icpoLocks: STATE.sim.icpoLocks } : undefined;
       if (!STATE.odds.liveCache || forceRunLive) {
-        STATE.odds.liveCache = STATE.ctx.runMonteCarlo(STATE.odds.iterations);
+        STATE.odds.liveCache = STATE.ctx.runMonteCarlo(STATE.odds.iterations, lockOpts);
       }
       const res = STATE.odds.liveCache;
       dataRows = res.rows.map(r => Object.assign({}, r, { status: getTeamStatusBadge(r.team) }));
-      document.getElementById("odds_kpi_basis").textContent = `${res.iterations.toLocaleString()} Conditioned Sims`;
-      document.getElementById("odds_kpi_time").textContent = `${Math.round(res.elapsedMs)} ms (${dataRows.length} teams)`;
-      document.getElementById("odds_mode_note").textContent = `Conditioned on ${STATE.ctx.cfg.as_of_label || "active config"}`;
+      const lockSuffix = lockEntries.length > 0 ? ` · What-If Locks: ${lockEntries.map(([p, t]) => `Path ${p}=${t}`).join(", ")}` : "";
+      document.getElementById("odds_mode_note").textContent = `Conditioned on ${STATE.ctx.cfg.as_of_label || "active config"}${lockSuffix}`;
     } else {
       const pre = STATE.payload.precomputed_odds || {};
-      const preIters = pre.iterations ? Number(pre.iterations).toLocaleString() : "10,000";
       dataRows = buildPrecomputedOddsRows().map(r => Object.assign({}, r, { status: getTeamStatusBadge(r.team) }));
-      document.getElementById("odds_kpi_basis").textContent = `Precomputed (${preIters} Sims)`;
-      document.getElementById("odds_kpi_time").textContent = `${dataRows.length} tracked nations`;
       document.getElementById("odds_mode_note").textContent = pre.generated_utc
         ? `Generated ${pre.generated_utc.slice(0, 10)} · ${pre.as_of_label || STATE.ctx.cfg.as_of_label || "active config"}`
         : "Precomputed baseline saved in wwc_payload.json";
     }
 
-    const favChamp = dataRows.slice().sort((a, b) => b.champPct - a.champPct)[0];
-    document.getElementById("odds_kpi_fav").textContent = favChamp ? `${favChamp.team} (${favChamp.champPct.toFixed(1)}%)` : "—";
-    const nonQualTop = dataRows.filter(r => r.status !== "Qualified" && r.qualPct !== null).sort((a, b) => b.qualPct - a.qualPct)[0];
-    document.getElementById("odds_kpi_qual").textContent = nonQualTop ? `${nonQualTop.team} (${nonQualTop.qualPct.toFixed(1)}%)` : "All Settled";
+    renderOddsGroupMatrix(dataRows, isLive);
 
     // Filter
     const q = normSearch(STATE.odds.search);
@@ -3339,7 +4420,7 @@ execute:
     });
 
     setValue(state.selected, false);
-    const api = { getValue: () => state.selected, setValue, closeMenu };
+    const api = { getValue: () => state.selected, getItems: () => state.items, setValue, closeMenu };
     STATE.combos[baseId] = api;
     return api;
   }
@@ -3533,13 +4614,103 @@ execute:
     else if (tab === "rank") renderRankingsTab();
   }
 
+  function resolvePredictorTeamName(name) {
+    if (!name || !STATE.ctx) return name;
+    const items = STATE.combos.pred_home && STATE.combos.pred_home.getItems
+      ? STATE.combos.pred_home.getItems()
+      : [];
+    const byName = new Set(items.map(x => x.name));
+    if (byName.has(name)) return name;
+    const a1 = STATE.ctx.rawAliases && STATE.ctx.rawAliases[name];
+    if (a1 && byName.has(a1)) return a1;
+    const a2 = STATE.ctx.reverseAliases && STATE.ctx.reverseAliases[name];
+    if (a2 && byName.has(a2)) return a2;
+    return name;
+  }
+
+  function openMatchInPredictor(t1, t2) {
+    if (!STATE.ctx || !t1 || !t2) return;
+    const h = resolvePredictorTeamName(t1);
+    const a = resolvePredictorTeamName(t2);
+    const neutralEl = document.getElementById("is_neutral");
+    if (neutralEl) neutralEl.checked = true;
+    if (STATE.combos.pred_home) STATE.combos.pred_home.setValue(h, false);
+    if (STATE.combos.pred_away) STATE.combos.pred_away.setValue(a, false);
+    switchTab("pred");
+    const navEl = document.querySelector(".wwc-subnav");
+    if (navEl && typeof navEl.scrollIntoView === "function") {
+      navEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   async function bootstrap() {
     document.querySelectorAll(".wwc-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // Click handler for match-log inspection inside Group & ICPO Prelim tables
+    // Click handlers inside Simulator panel (match logs, group fixture toggles, lock-ins, Match Predictor deep links)
     document.getElementById("wwc-panel-sim").addEventListener("click", (e) => {
+      if (e.target.closest("#btn_clear_icpo_locks, #btn_banner_clear_locks")) {
+        if (!STATE.ctx) return;
+        STATE.sim.icpoLocks = {};
+        STATE.sim.whatIfCache = null;
+        STATE.odds.liveCache = null;
+        if (STATE.sim.global && STATE.sim.global.isResolved) {
+          STATE.sim.global = STATE.ctx.getGlobalLiveSnapshot();
+        }
+        STATE.sim.finalSim = null;
+        renderTab1All();
+        return;
+      }
+
+      const fixBtn = e.target.closest(".wwc-grp-fix-toggle");
+      if (fixBtn) {
+        if (fixBtn.id === "btn_toggle_all_fixtures") {
+          const gOrder = (STATE.ctx && STATE.ctx.cfg.draw_rules && Array.isArray(STATE.ctx.cfg.draw_rules.groups) && STATE.ctx.cfg.draw_rules.groups.length === 8)
+            ? STATE.ctx.cfg.draw_rules.groups
+            : ["A", "B", "C", "D", "E", "F", "G", "H"];
+          const openSet = STATE.sim.openFixtureGroups || (STATE.sim.openFixtureGroups = new Set());
+          if (openSet.size < gOrder.length) gOrder.forEach(g => openSet.add(g));
+          else openSet.clear();
+          renderFinalWwcSection();
+          return;
+        }
+        const g = fixBtn.dataset.group;
+        if (g) {
+          const openSet = STATE.sim.openFixtureGroups || (STATE.sim.openFixtureGroups = new Set());
+          if (openSet.has(g)) openSet.delete(g);
+          else openSet.add(g);
+          renderFinalWwcSection();
+          return;
+        }
+      }
+
+      const predLink = e.target.closest(".wwc-predict-link");
+      if (predLink && predLink.dataset.t1 && predLink.dataset.t2) {
+        openMatchInPredictor(predLink.dataset.t1, predLink.dataset.t2);
+        return;
+      }
+
+      const lockNode = e.target.closest(".wwc-lock-choice");
+      if (lockNode && lockNode.dataset.icpoPath && lockNode.dataset.icpoTeam && STATE.ctx) {
+        const pKey = String(lockNode.dataset.icpoPath);
+        const tName = lockNode.dataset.icpoTeam;
+        const locks = STATE.sim.icpoLocks || (STATE.sim.icpoLocks = {});
+        if (locks[pKey] === tName) {
+          delete locks[pKey];
+        } else {
+          locks[pKey] = tName;
+        }
+        if (STATE.sim.global && STATE.sim.global.isResolved) {
+          STATE.sim.global = STATE.ctx.getGlobalLiveSnapshot();
+        }
+        STATE.sim.finalSim = null;
+        STATE.odds.liveCache = null;
+        recomputeWhatIfOdds();
+        renderTab1All();
+        return;
+      }
+
       const trig = e.target.closest(".wwc-matchlog-trigger");
       if (!trig) return;
       const drawer = document.getElementById(`${trig.dataset.drawer}_drawer`);
@@ -3574,7 +4745,7 @@ execute:
       const caf = STATE.ctx.simCafStage(false);
       STATE.sim.uefa = uefa;
       STATE.sim.concacaf = concacaf;
-      STATE.sim.global = STATE.ctx.simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, false);
+      STATE.sim.global = STATE.ctx.simGlobalPlayoffsStage(caf.playoff, concacaf.playoff, uefa.playoff, false, STATE.sim.icpoLocks);
       STATE.sim.finalSim = null;
       renderTab1All();
     });
@@ -3584,16 +4755,33 @@ execute:
       const full = STATE.ctx.simulateSingleFullVisual({
         uefa: STATE.sim.uefa,
         concacaf: STATE.sim.concacaf,
-        global: STATE.sim.global
+        global: STATE.sim.global,
+        icpoLocks: STATE.sim.icpoLocks
       });
-      STATE.sim = { uefa: full.uefa, concacaf: full.concacaf, global: full.global, finalSim: full };
+      STATE.sim = {
+        uefa: full.uefa,
+        concacaf: full.concacaf,
+        global: full.global,
+        finalSim: full,
+        openFixtureGroups: STATE.sim.openFixtureGroups || new Set(),
+        icpoLocks: STATE.sim.icpoLocks || {},
+        whatIfCache: STATE.sim.whatIfCache || null
+      };
       renderTab1All();
     });
 
     document.getElementById("btn_quick_sim").addEventListener("click", () => {
       if (!STATE.ctx) return;
-      const full = STATE.ctx.simulateSingleFullVisual();
-      STATE.sim = { uefa: full.uefa, concacaf: full.concacaf, global: full.global, finalSim: full };
+      const full = STATE.ctx.simulateSingleFullVisual({ icpoLocks: STATE.sim.icpoLocks });
+      STATE.sim = {
+        uefa: full.uefa,
+        concacaf: full.concacaf,
+        global: full.global,
+        finalSim: full,
+        openFixtureGroups: STATE.sim.openFixtureGroups || new Set(),
+        icpoLocks: STATE.sim.icpoLocks || {},
+        whatIfCache: STATE.sim.whatIfCache || null
+      };
       renderTab1All();
     });
 
@@ -3608,7 +4796,7 @@ execute:
       const globState = (cfg.inter_confed && cfg.inter_confed.status === "completed")
         ? STATE.ctx.simGlobalPlayoffsStage([], [], null, false)
         : ((cfg.inter_confed && cfg.inter_confed.status === "in_progress") ? STATE.ctx.getGlobalLiveSnapshot() : null);
-      return { uefa: uefaState, concacaf: conState, global: globState, finalSim: null };
+      return { uefa: uefaState, concacaf: conState, global: globState, finalSim: null, openFixtureGroups: new Set(), icpoLocks: {}, whatIfCache: null };
     }
 
     document.getElementById("btn_reset_sim").addEventListener("click", () => {
@@ -3628,10 +4816,23 @@ execute:
     });
 
     // Odds Tab controls
+    document.getElementById("btn_matrix_sort_alpha").addEventListener("click", () => {
+      STATE.odds.groupSort = "alpha";
+      renderOddsTab(false);
+    });
+    document.getElementById("btn_matrix_sort_strength").addEventListener("click", () => {
+      STATE.odds.groupSort = "strength";
+      renderOddsTab(false);
+    });
+    document.getElementById("btn_matrix_toggle").addEventListener("click", () => {
+      STATE.odds.showGroupMatrix = !STATE.odds.showGroupMatrix;
+      renderOddsTab(false);
+    });
     document.getElementById("odds_mode_select").addEventListener("change", (e) => {
       STATE.odds.mode = e.target.value;
       STATE.odds.page = 1;
       renderOddsTab(false);
+      if (!STATE.sim.finalSim) renderFinalWwcSection();
     });
     document.getElementById("odds_iter_select").addEventListener("change", (e) => {
       STATE.odds.iterations = Number(e.target.value) || 2500;
@@ -3642,6 +4843,7 @@ execute:
       btn.textContent = "Running...";
       setTimeout(() => {
         renderOddsTab(true);
+        if (!STATE.sim.finalSim) renderFinalWwcSection();
         btn.disabled = false;
         btn.textContent = "Run Simulations";
       }, 15);

@@ -1071,15 +1071,26 @@ function finalizePrecomputedOdds() {
 
   const sumQual = rows.reduce((s, r) => s + r.qualPct, 0);
   const sumChamp = rows.reduce((s, r) => s + r.champPct, 0);
+  const sumGrp1 = rows.reduce((s, r) => s + r.grp1Pct, 0);
+  const sumGrp2 = rows.reduce((s, r) => s + r.grp2Pct, 0);
   if (!(sumQual >= 3199 && sumQual <= 3201)) {
     throw new Error(`Invariant failed: sum(qualPct)=${sumQual.toFixed(2)} (expected ~3200.0)`);
   }
   if (!(sumChamp >= 99.9 && sumChamp <= 100.1)) {
     throw new Error(`Invariant failed: sum(champPct)=${sumChamp.toFixed(2)} (expected ~100.0)`);
   }
+  if (!(sumGrp1 >= 799 && sumGrp1 <= 801)) {
+    throw new Error(`Invariant failed: sum(grp1Pct)=${sumGrp1.toFixed(2)} (expected ~800.0)`);
+  }
+  if (!(sumGrp2 >= 799 && sumGrp2 <= 801)) {
+    throw new Error(`Invariant failed: sum(grp2Pct)=${sumGrp2.toFixed(2)} (expected ~800.0)`);
+  }
   for (const r of rows) {
-    for (const k of ["qualPct", "playoffPct", "r16Pct", "qfPct", "sfPct", "finPct", "champPct"]) {
+    for (const k of ["qualPct", "playoffPct", "grp1Pct", "grp2Pct", "r16Pct", "qfPct", "sfPct", "finPct", "champPct"]) {
       if (!Number.isFinite(r[k])) throw new Error(`NaN/Inf detected for ${r.team}.${k}`);
+    }
+    if (Math.abs((r.grp1Pct + r.grp2Pct) - r.r16Pct) >= 0.01) {
+      throw new Error(`Invariant failed for ${r.team}: grp1+grp2=${(r.grp1Pct + r.grp2Pct).toFixed(4)} vs r16=${r.r16Pct.toFixed(4)}`);
     }
   }
 
@@ -1137,6 +1148,8 @@ function finalizePrecomputedOdds() {
       confed: r.confed,
       qualPct: Number(r.qualPct.toFixed(3)),
       playoffPct: Number(r.playoffPct.toFixed(3)),
+      grp1Pct: Number(r.grp1Pct.toFixed(3)),
+      grp2Pct: Number(r.grp2Pct.toFixed(3)),
       r16Pct: Number(r.r16Pct.toFixed(3)),
       qfPct: Number(r.qfPct.toFixed(3)),
       sfPct: Number(r.sfPct.toFixed(3)),
