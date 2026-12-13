@@ -106,6 +106,7 @@ default_config <- function() {
       "China PR" = "China",
       "South Korea" = "Korea Republic",
       "North Korea" = "Korea DPR",
+      "DPR Korea" = "North Korea",
       "Taiwan" = "Chinese Taipei",
       "Chinese Taipei" = "Taiwan",
       "Czechia" = "Czech Republic",
@@ -116,7 +117,7 @@ default_config <- function() {
     ),
     uefa_rankings = default_uefa_rankings,
     confed_teams = list(
-      AFC = list("Japan", "Australia", "China PR", "China", "South Korea", "Korea Republic", "North Korea", "Korea DPR", "Philippines", "Taiwan", "Chinese Taipei", "Uzbekistan"),
+      AFC = list("Japan", "Australia", "China PR", "China", "South Korea", "Korea Republic", "North Korea", "Korea DPR", "DPR Korea", "Philippines", "Taiwan", "Chinese Taipei", "Uzbekistan"),
       CAF = list("Morocco", "Algeria", "Senegal", "Kenya", "South Africa", "Ivory Coast", "Burkina Faso", "Tanzania", "Nigeria", "Zambia", "Egypt", "Malawi", "Ghana", "Cameroon", "Mali", "Cape Verde"),
       CONCACAF = list("United States", "El Salvador", "Jamaica", "Costa Rica", "Canada", "Panama", "Mexico", "Haiti"),
       CONMEBOL = list("Brazil", "Colombia", "Argentina", "Ecuador", "Venezuela"),
@@ -871,6 +872,7 @@ if (refit_live && !is.null(existing_payload$precomputed_odds)) {
 aliases <- if (!is.null(config$aliases)) config$aliases else list()
 if (is.null(aliases[["Türkiye"]])) aliases[["Türkiye"]] <- "Turkey"
 if (is.null(aliases[["Chinese Taipei"]])) aliases[["Chinese Taipei"]] <- "Taiwan"
+if (is.null(aliases[["DPR Korea"]])) aliases[["DPR Korea"]] <- "North Korea"
 
 resolved_aliases <- list()
 for (k in names(aliases)) {

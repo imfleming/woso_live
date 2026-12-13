@@ -89,6 +89,7 @@ const FIFA_TO_DISPLAY = {
   "China PR": "China PR",
   "Korea Republic": "South Korea",
   "Korea DPR": "North Korea",
+  "DPR Korea": "North Korea",
   "Chinese Taipei": "Chinese Taipei",
   "Côte d'Ivoire": "Ivory Coast",
   "Cote d'Ivoire": "Ivory Coast",
@@ -694,13 +695,28 @@ function buildIcpoConfig(existingIc, icMatches) {
     status: m.status
   }));
 
-  const completedFinals = finalMatches.filter((m) => m.status === "completed" && m.winner);
-  const allFinalsDone = finalMatches.length >= 3 && completedFinals.length === 3;
+  const existingFinals = Array.isArray(existingIc.final_matches) ? existingIc.final_matches : [];
+  const existingByPair = new Map(existingFinals.map((m) => [pairKey(m.t1, m.t2), m]));
+
+  let effectiveFinals = [];
+  if (finalMatches.length > 0) {
+    effectiveFinals = finalMatches
+      .map((m) => {
+        const prev = existingByPair.get(pairKey(m.t1, m.t2));
+        return prev ? { ...prev, ...m, path: prev.path ?? m.path, target_group: prev.target_group ?? m.target_group } : m;
+      })
+      .sort((a, b) => (a.path ?? 99) - (b.path ?? 99));
+  } else if (existingFinals.length > 0) {
+    effectiveFinals = existingFinals;
+  }
+
+  const completedFinals = effectiveFinals.filter((m) => m.status === "completed" && m.winner);
+  const allFinalsDone = effectiveFinals.length >= 3 && completedFinals.length === 3;
   const qualifiers = completedFinals.length > 0 ? completedFinals.map((m) => m.winner) : null;
   const eliminatedPrelim = allPrelimDone ? prelimStandings.slice(2).map((r) => r.team) : [];
   const eliminatedFinal = completedFinals.map((m) => (m.winner === m.t1 ? m.t2 : m.t1));
 
-  const status = allFinalsDone ? "completed" : ((completedPrelim.length > 0 || finalMatches.length > 0) ? "in_progress" : "upcoming");
+  const status = allFinalsDone ? "completed" : ((completedPrelim.length > 0 || effectiveFinals.length > 0) ? "in_progress" : "upcoming");
 
   return {
     label: existingIc.label || "Inter-Confederation Play-offs",
@@ -718,7 +734,7 @@ function buildIcpoConfig(existingIc, icMatches) {
     prelim_matches: prelimMatches,
     prelim_standings: prelimStandings,
     prelim_advancers: prelimAdvancers,
-    final_matches: finalMatches.length > 0 ? finalMatches : null,
+    final_matches: effectiveFinals.length > 0 ? effectiveFinals : null,
     qualifiers,
     eliminated: Array.from(new Set([...eliminatedPrelim, ...eliminatedFinal]))
   };
@@ -727,7 +743,22 @@ function buildIcpoConfig(existingIc, icMatches) {
 // ---------------------------------------------------------------------------
 // 6. 2027 WWC FINALS OBSERVER (103 / 289120)
 // ---------------------------------------------------------------------------
+const DEFAULT_PO_SLOTS = {
+  PO1: { path: 1, group: "A", teams: ["Austria", "El Salvador"], label: "PO Path 1 (AUT/SLV)" },
+  PO2: { path: 2, group: "D", teams: ["Venezuela", "South Africa"], label: "PO Path 2 (VEN/RSA)" },
+  PO3: { path: 3, group: "E", teams: ["Haiti", "Ghana"], label: "PO Path 3 (HAI/GHA)" }
+};
+
 function buildWwcFinalConfig(existingFinal, wwcMatches) {
+  const extractPoToken = (ph) => {
+    const m = String(ph || "").match(/PO\s*([1-3])\b/i);
+    return m ? `PO${m[1]}` : null;
+  };
+  const extractSlotPos = (ph) => {
+    const m = String(ph || "").match(/^[A-H]([1-4])\b/i);
+    return m ? Number(m[1]) - 1 : -1;
+  };
+
   const parsed = wwcMatches.map((m) => ({
     ...parseSingleMatch(m),
     stage: getFifaDesc(m.StageName),
@@ -746,26 +777,57 @@ function buildWwcFinalConfig(existingFinal, wwcMatches) {
     };
   }
 
-  const groups = {};
+  const groupSlots = {};
   const groupMatches = [];
   const knockoutMatches = [];
   for (const m of parsed) {
     if (m.group && /^Group\s+[A-H]$/i.test(m.group)) {
       const gKey = m.group.replace(/^Group\s+/i, "").toUpperCase();
-      if (!groups[gKey]) groups[gKey] = [];
-      if (m.t1 && !groups[gKey].includes(m.t1)) groups[gKey].push(m.t1);
-      if (m.t2 && !groups[gKey].includes(m.t2)) groups[gKey].push(m.t2);
-      groupMatches.push(m);
+      if (!groupSlots[gKey]) groupSlots[gKey] = [null, null, null, null];
+      const slotA = m.t1 || extractPoToken(m.placeholder_a);
+      const slotB = m.t2 || extractPoToken(m.placeholder_b);
+      const placeSlot = (val, ph) => {
+        if (!val) return;
+        const pos = extractSlotPos(ph);
+        if (pos >= 0 && pos < 4) {
+          groupSlots[gKey][pos] = val;
+        } else if (!groupSlots[gKey].includes(val)) {
+          const emptyIdx = groupSlots[gKey].indexOf(null);
+          if (emptyIdx !== -1) groupSlots[gKey][emptyIdx] = val;
+        }
+      };
+      placeSlot(slotA, m.placeholder_a);
+      placeSlot(slotB, m.placeholder_b);
+      groupMatches.push({ ...m, t1: slotA, t2: slotB });
     } else {
       knockoutMatches.push(m);
     }
   }
+
+  groupMatches.sort((a, b) => (a.match_number ?? 999) - (b.match_number ?? 999));
+  knockoutMatches.sort((a, b) => (a.match_number ?? 999) - (b.match_number ?? 999));
+
+  const gOrder = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  const allGroupsComplete = gOrder.every((g) => Array.isArray(groupSlots[g]) && groupSlots[g].every(Boolean));
+  const groups = allGroupsComplete
+    ? Object.fromEntries(gOrder.map((g) => [g, groupSlots[g]]))
+    : (existingFinal?.groups || null);
+
+  const hasPoTokens = groups && Object.values(groups).some((arr) => arr.some((t) => /^PO[1-3]$/.test(String(t))));
+  const poSlots = existingFinal?.po_slots || (hasPoTokens ? DEFAULT_PO_SLOTS : undefined);
+
   const anyDone = parsed.some((m) => m.status === "completed");
   const allDone = parsed.length >= 64 && parsed.every((m) => m.status === "completed");
   return {
     ...(existingFinal || {}),
     status: allDone ? "completed" : (anyDone ? "in_progress" : "drawn"),
-    groups: Object.keys(groups).length === 8 ? groups : (existingFinal?.groups || null),
+    pots: existingFinal?.pots ?? null,
+    groups,
+    ...(poSlots ? { po_slots: poSlots } : {}),
+    knockout_order: existingFinal?.knockout_order || [
+      ["A1", "B2"], ["C1", "D2"], ["E1", "F2"], ["G1", "H2"],
+      ["B1", "A2"], ["D1", "C2"], ["F1", "E2"], ["H1", "G2"]
+    ],
     group_matches: groupMatches,
     knockout_matches: knockoutMatches
   };
@@ -1138,19 +1200,21 @@ async function syncResults() {
   const aliases = {
     ...(existingCfg.aliases || {}),
     "Türkiye": "Turkey",
-    "Chinese Taipei": "Taiwan"
+    "Chinese Taipei": "Taiwan",
+    "DPR Korea": "North Korea"
   };
 
   const confedTeams = {
     ...(existingCfg.confed_teams || {}),
-    AFC: Array.from(new Set([...(existingCfg.confed_teams?.AFC || []), "Chinese Taipei", "Taiwan", "Uzbekistan"])),
+    AFC: Array.from(new Set([...(existingCfg.confed_teams?.AFC || []), "Chinese Taipei", "Taiwan", "Uzbekistan", "DPR Korea"])),
     UEFA_EXTRA: Array.from(new Set([...(existingCfg.confed_teams?.UEFA_EXTRA || []), "Turkey", "Türkiye", "Czechia"]))
   };
 
+  const drawTag = wwcFinalCfg?.status === "drawn" ? " · Groups Drawn" : "";
   const updatedCfg = {
     schema_version: 2,
     tournament_title: existingCfg.tournament_title || "2027 Women's World Cup Simulator",
-    as_of_label: `Live Sync · ${todayStr} (${settledDirect.size}/32 Qualified)`,
+    as_of_label: `Live Sync · ${todayStr} (${settledDirect.size}/32 Qualified${drawTag})`,
     last_results_sync_utc: nowIso,
     results_source: "FIFA API v3",
     host_team: existingCfg.host_team || "Brazil",
