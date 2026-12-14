@@ -150,14 +150,21 @@ cq_clean <- gk_cq_splits %>%
   )
 cq_by_gk <- split(cq_clean %>% dplyr::select(-keeper_id), cq_clean$keeper_id)
 
+if (!"club_team_name" %in% names(gk_mapping)) gk_mapping$club_team_name <- NA_character_
+if (!"club_league_id" %in% names(gk_mapping)) gk_mapping$club_league_id <- NA_real_
+if (!"national_team_name" %in% names(gk_mapping)) gk_mapping$national_team_name <- NA_character_
+
 mapping_clean <- gk_mapping %>%
   dplyr::mutate(
-    keeper_id     = as.character(keeper_id),
-    league_id     = as.numeric(league_id),
-    player_name   = as.character(player_name),
-    team_name     = as.character(team_name),
-    age           = ifelse(is.na(age), NA_real_, round(as.numeric(age))),
-    total_minutes = round(as.numeric(total_minutes))
+    keeper_id          = as.character(keeper_id),
+    league_id          = as.numeric(league_id),
+    player_name        = as.character(player_name),
+    team_name          = as.character(team_name),
+    club_team_name     = ifelse(is.na(club_team_name) | !nzchar(trimws(as.character(club_team_name))), NA_character_, as.character(club_team_name)),
+    club_league_id     = ifelse(is.na(club_league_id) | !is.finite(suppressWarnings(as.numeric(club_league_id))), NA_real_, as.numeric(club_league_id)),
+    national_team_name = ifelse(is.na(national_team_name) | !nzchar(trimws(as.character(national_team_name))), NA_character_, as.character(national_team_name)),
+    age                = ifelse(is.na(age), NA_real_, round(as.numeric(age))),
+    total_minutes      = round(as.numeric(total_minutes))
   )
 
 # Resolve current club -> current domestic league & former club names from static RAPM snapshots
@@ -1352,6 +1359,7 @@ cat(sprintf(
                   <tr>
                     <th>#</th>
                     <th>Match Date</th>
+                    <th>Competition</th>
                     <th class="num">xGOT Faced</th>
                     <th class="num">Goals Allowed</th>
                     <th class="num">Goals Prevented</th>
@@ -1473,6 +1481,8 @@ cat(sprintf(
   });
 
   const INTL_SET = new Set([3076, 852, 1954, 780, 20378, 477, 878, 437, 290, 32833, 18681, 9558, 11330, 1692, 404, 27059]);
+  const YOUTH_INTL_SET = new Set([804, 827, 917, 1568, 36164]);
+  const ALL_INTL_SET = new Set([...INTL_SET, ...YOUTH_INTL_SET]);
   const DOMESTIC_PRIORITY = [9134, 9227, 28384, 26135, 9677, 232, 1127, 10640, 2123, 214, 10553, 9495, 13593, 10257, 18555, 18653, 10580, 6783, 10499, 823, 201, 9412, 10527, 10307, 1662, 2054, 20065, 19860, 18944];
   const DOM_LEAGUE_SET = new Set(DOMESTIC_PRIORITY);
   const NON_DOM_COMP_SET = new Set([696, 10602, 23341, 804, 827, 917, 1568, 11667, 23701, 19917, 14687, 14820, 32065]);
@@ -1528,7 +1538,8 @@ cat(sprintf(
     "Newcastle Jets": { logo: "logos/fm_675729.png", color: "#024C91" },
     "North Carolina Courage": { logo: "logos/fm_243295.png", color: "#9C8446" },
     "OL Lyonnes": { logo: "logos/fm_394119.png", color: "#0E3C75" },
-    "Orlando Pride": { logo: "logos/fm_728922.png", color: "#61259E" },
+    "Orlando Pride": { logo: "logos/fm_728922.png", color: "#633492" },
+    "Orlando Pride SC": { logo: "logos/fm_728922.png", color: "#633492" },
     "Paris FC": { logo: "logos/fm_862893.png", color: "#0F1626" },
     "Paris Saint Germain": { logo: "logos/fm_294858.png", color: "#004170" },
     "Paris Saint-Germain": { logo: "logos/fm_294858.png", color: "#004170" },
@@ -1679,6 +1690,12 @@ cat(sprintf(
   const keeperById = new Map();
   const keepersByLeague = new Map();
 
+  function cleanOptStr(v) {
+    if (v === null || v === undefined || v === "NA") return null;
+    const s = String(v).trim();
+    return (!s || s === "Unknown") ? null : s;
+  }
+
   for (let i = 0; i < mappingRows.length; i++) {
     const row = mappingRows[i];
     const kid = String(row.keeper_id);
@@ -1762,11 +1779,20 @@ cat(sprintf(
       const xSvPct = totalShots > 0 ? Math.max(0, Math.min(100, (1 - totalXgot / totalShots) * 100)) : 0;
       const avgShotXgot = totalShots > 0 ? totalXgot / totalShots : 0;
 
+      const clubTeamName = cleanOptStr(row.club_team_name);
+      const natTeamName  = cleanOptStr(row.national_team_name);
+      const clubLgId = (row.club_league_id !== null && row.club_league_id !== undefined && row.club_league_id !== "NA" && Number.isFinite(Number(row.club_league_id)) && Number(row.club_league_id) > 0)
+        ? Number(row.club_league_id) : null;
+      const resolvedTeamName = clubTeamName || natTeamName || cleanOptStr(row.team_name) || "Unknown Club";
+
       keeperById.set(kid, {
         keeper_id: kid,
         player_name: String(row.player_name || "Goalkeeper"),
-        team_name: String(row.team_name || "Unknown Club"),
-        _norm: normSearch((row.player_name || "") + " " + (row.team_name || "")),
+        team_name: resolvedTeamName,
+        club_team_name: clubTeamName,
+        club_league_id: clubLgId,
+        national_team_name: natTeamName,
+        _norm: normSearch((row.player_name || "") + " " + resolvedTeamName),
         age: ageNum,
         total_minutes: totalMins,
         qualified: totalMins >= QUAL_MIN_MINS,
@@ -1818,17 +1844,30 @@ cat(sprintf(
       }
     }
     if (!DOM_LEAGUE_SET.has(chosen)) {
-      const nonIntl = k.leagues.find(l => !INTL_SET.has(l) && !NON_DOM_COMP_SET.has(l));
+      const nonIntl = k.leagues.find(l => !ALL_INTL_SET.has(l) && !NON_DOM_COMP_SET.has(l));
       if (nonIntl !== undefined) chosen = nonIntl;
     }
 
-    const nk = normClubKey(k.team_name);
-    const bk = stripClubAffix(k.team_name);
-    const mappedCurrLg = clubLeaguesExact[nk] ?? (bk ? clubLeaguesBase[bk] : undefined);
-    const currLgId = mappedCurrLg !== undefined ? Number(mappedCurrLg) : chosen;
+    let currLgId = null;
+    if (k.club_team_name) {
+      const nk = normClubKey(k.club_team_name);
+      const bk = stripClubAffix(k.club_team_name);
+      const mappedCurrLg = clubLeaguesExact[nk] ?? (bk ? clubLeaguesBase[bk] : undefined);
+      if (mappedCurrLg !== undefined) {
+        currLgId = Number(mappedCurrLg);
+      } else if (k.club_league_id && DOM_LEAGUE_SET.has(k.club_league_id)) {
+        currLgId = k.club_league_id;
+      } else if (DOM_LEAGUE_SET.has(chosen)) {
+        currLgId = chosen;
+      } else if (k.club_league_id && !ALL_INTL_SET.has(k.club_league_id)) {
+        currLgId = k.club_league_id;
+      }
+    } else {
+      currLgId = chosen;
+    }
 
     k.current_league_id = currLgId;
-    k.primary_league_id = k.leagues.includes(currLgId) ? currLgId : chosen;
+    k.primary_league_id = (currLgId !== null && k.leagues.includes(currLgId)) ? currLgId : chosen;
 
     const currBase = stripClubAffix(k.team_name);
     const domFormer = [];
@@ -1841,7 +1880,9 @@ cat(sprintf(
     });
     k.former_dom_entries = domFormer;
 
-    const extraSearchParts = [LEAGUE_SHORT_BY_ID[String(currLgId)] || ""];
+    const extraSearchParts = [currLgId !== null ? (LEAGUE_SHORT_BY_ID[String(currLgId)] || "") : ""];
+    if (k.club_team_name && k.club_team_name !== k.team_name) extraSearchParts.push(k.club_team_name);
+    if (k.national_team_name) extraSearchParts.push(k.national_team_name);
     domFormer.forEach(f => {
       if (f.clubName) extraSearchParts.push(f.clubName);
       extraSearchParts.push(f.leagueShort);
@@ -1851,8 +1892,12 @@ cat(sprintf(
 
   function getKeeperAffiliationMeta(keeper, contextLeagueVal) {
     const currLgId = keeper.current_league_id;
-    const currLgShort = LEAGUE_SHORT_BY_ID[String(currLgId)] ||
-      (INTL_SET.has(Number(currLgId)) ? "Senior Intl" : "");
+    const currLgShort = currLgId !== null
+      ? (LEAGUE_SHORT_BY_ID[String(currLgId)] || (INTL_SET.has(Number(currLgId)) ? "Senior Intl" : ""))
+      : "";
+    const clubLgShort = (keeper.club_team_name && currLgId !== null && !ALL_INTL_SET.has(Number(currLgId)))
+      ? (LEAGUE_SHORT_BY_ID[String(currLgId)] || "")
+      : "";
 
     const ctxNum = (contextLeagueVal && contextLeagueVal !== "all" && contextLeagueVal !== "intl")
       ? Number(contextLeagueVal) : null;
@@ -1910,6 +1955,7 @@ cat(sprintf(
     return {
       currLgId,
       currLgShort,
+      clubLgShort,
       formerEntries: former,
       formerBannerText,
       formerCompactText,
@@ -2140,6 +2186,30 @@ cat(sprintf(
     comp_gk_b: "comp_league_b"
   };
 
+  function isIntlFilterVal(leagueVal) {
+    if (leagueVal === "intl") return true;
+    if (!leagueVal || leagueVal === "all") return false;
+    return ALL_INTL_SET.has(Number(leagueVal));
+  }
+
+  function formatKeeperSubLabel(k, leagueVal, forTopList = false) {
+    if (isIntlFilterVal(leagueVal) && k.national_team_name) {
+      return k.club_team_name
+        ? `${k.national_team_name} (${k.club_team_name})`
+        : k.national_team_name;
+    }
+    const aff = getKeeperAffiliationMeta(k, leagueVal);
+    if (aff.contextFormerClub && !aff.contextFormerSameClub) {
+      return forTopList
+        ? `${aff.contextFormerClub} (now ${k.team_name})`
+        : `${k.team_name} (prev. ${aff.contextFormerClub})`;
+    }
+    if (leagueVal !== "all" && leagueVal !== "intl" && Number(leagueVal) !== aff.currLgId && aff.currLgShort) {
+      return `${k.team_name} (${aff.currLgShort})`;
+    }
+    return k.team_name;
+  }
+
   function setupSearchableCombo(baseId, onSelectCallback) {
     const hiddenEl = document.getElementById(baseId);
     const inputEl  = document.getElementById(baseId + "_search");
@@ -2180,14 +2250,7 @@ cat(sprintf(
         nSpan.textContent = k.player_name;
         const sSpan = document.createElement("span");
         sSpan.className = "gk-search-option-sub";
-        const aff = getKeeperAffiliationMeta(k, activeLgVal);
-        if (aff.contextFormerClub && !aff.contextFormerSameClub) {
-          sSpan.textContent = `${k.team_name} (prev. ${aff.contextFormerClub})`;
-        } else if (activeLgVal !== "all" && activeLgVal !== "intl" && Number(activeLgVal) !== aff.currLgId && aff.currLgShort) {
-          sSpan.textContent = `${k.team_name} (${aff.currLgShort})`;
-        } else {
-          sSpan.textContent = k.team_name;
-        }
+        sSpan.textContent = formatKeeperSubLabel(k, activeLgVal, false);
         div.appendChild(nSpan);
         div.appendChild(sSpan);
         div.addEventListener("mousedown", (e) => {
@@ -2302,13 +2365,7 @@ cat(sprintf(
     const top = getQualifiedCohort(leagueVal).slice(0, 5);
     el.innerHTML = "";
     top.forEach((k, idx) => {
-      const aff = getKeeperAffiliationMeta(k, leagueVal);
-      let clubSub = k.team_name;
-      if (aff.contextFormerClub && !aff.contextFormerSameClub) {
-        clubSub = `${aff.contextFormerClub} (now ${k.team_name})`;
-      } else if (leagueVal !== "all" && leagueVal !== "intl" && Number(leagueVal) !== aff.currLgId && aff.currLgShort) {
-        clubSub = `${k.team_name} (${aff.currLgShort})`;
-      }
+      const clubSub = formatKeeperSubLabel(k, leagueVal, true);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "gk-top-item" + (k.keeper_id === activeKeeperId ? " active" : "");
@@ -2348,7 +2405,9 @@ cat(sprintf(
       pillBorder: "#CBD5E1",
       dietHigh: "#B2182B",
       dietMed: "#D9822B",
-      dietLow: "#4A789C"
+      dietLow: "#4A789C",
+      cqTealRamp: ["#A6D8DB", "#48A4A9", "#00747A", "#004247"],
+      cqCrimsonRamp: ["#F2BCC2", "#DC6B76", "#B2182B", "#67001F"]
     },
     dark: {
       bg: "#1D3549",
@@ -2372,9 +2431,171 @@ cat(sprintf(
       pillBorder: "#36536C",
       dietHigh: "#E57363",
       dietMed: "#E4A749",
-      dietLow: "#6BA3D6"
+      dietLow: "#6BA3D6",
+      cqTealRamp: ["#B5E9EC", "#5FCBD2", "#1C8E96", "#005A60"],
+      cqCrimsonRamp: ["#F6C3BC", "#E57363", "#C43B3A", "#8A151B"]
     }
   };
+
+  const CQ_TIER_RMS = (() => {
+    const glAvgByBin = {};
+    globalCqRows.forEach(r => { glAvgByBin[r.cq_bin] = Number(r.avg_sv_pct) * 100; });
+    const specs = [
+      { key: "High", field: "cq_high" },
+      { key: "Medium", field: "cq_med" },
+      { key: "Low", field: "cq_low" }
+    ];
+    const out = {};
+    specs.forEach(({ key, field }) => {
+      const avg = glAvgByBin[key];
+      let sumSq = 0, n = 0;
+      if (Number.isFinite(avg)) {
+        keeperById.forEach(k => {
+          if (!k.qualified) return;
+          const sp = k[field];
+          if (!sp || sp.sf < 5) return;
+          const sv = ((sp.sf - sp.ga) / sp.sf) * 100;
+          const d = sv - avg;
+          sumSq += d * d;
+          n++;
+        });
+      }
+      const rms = n > 0 ? Math.sqrt(sumSq / n) : 10;
+      out[key] = (Number.isFinite(rms) && rms > 0.1) ? rms : 10;
+    });
+    return out;
+  })();
+
+  const MATCH_GP_RMS = (() => {
+    let sumSq = 0, n = 0;
+    keeperById.forEach(k => {
+      const rows = k.matches || [];
+      for (let i = 0; i < rows.length; i++) {
+        const gp = Number(rows[i].gp);
+        if (!Number.isFinite(gp)) continue;
+        sumSq += gp * gp;
+        n++;
+      }
+    });
+    const rms = n > 0 ? Math.sqrt(sumSq / n) : 0.85;
+    return (Number.isFinite(rms) && rms > 0.05) ? rms : 0.85;
+  })();
+
+  const LEDGER_KPI_RMS = (() => {
+    const glGp10 = Number(globalGpRow.avg_gp_10xgot) || 0;
+    const glAxa  = Number(globalGpRow.avg_axa_pct) || 50;
+    let sGp = 0, sGp10 = 0, sSv = 0, sAxa = 0, n = 0;
+    keeperById.forEach(k => {
+      if (!k.qualified) return;
+      const dGp = k.total_gp;
+      const dGp10 = k.gp_10xgot - glGp10;
+      const dSv = k.sv_pct - k.x_sv_pct;
+      const dAxa = k.axa_pct - glAxa;
+      if (!Number.isFinite(dGp) || !Number.isFinite(dGp10) || !Number.isFinite(dSv) || !Number.isFinite(dAxa)) return;
+      sGp   += dGp * dGp;
+      sGp10 += dGp10 * dGp10;
+      sSv   += dSv * dSv;
+      sAxa  += dAxa * dAxa;
+      n++;
+    });
+    const safeRms = (sumSq, fb) => {
+      const v = n > 0 ? Math.sqrt(sumSq / n) : fb;
+      return (Number.isFinite(v) && v > 1e-4) ? v : fb;
+    };
+    return {
+      total_gp:  safeRms(sGp, 4.8),
+      gp_10xgot: safeRms(sGp10, 2.3),
+      sv_diff:   safeRms(sSv, 5.8),
+      axa_pct:   safeRms(sAxa, 15.0)
+    };
+  })();
+
+  function getLedgerKpiColor(diff, key, theme, neutralCol = theme.ink) {
+    const d = Number(diff);
+    const sd = LEDGER_KPI_RMS[key];
+    if (!Number.isFinite(d) || !Number.isFinite(sd) || Math.abs(d) <= 0.25 * sd) {
+      return neutralCol;
+    }
+    return d > 0 ? theme.teal : theme.crimson;
+  }
+
+  function interpolateHexRampRgb(stops, t) {
+    const clamped = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0));
+    const pos = clamped * (stops.length - 1);
+    const lo = Math.floor(pos);
+    const hi = Math.min(stops.length - 1, lo + 1);
+    const f = pos - lo;
+    const a = stops[lo];
+    const b = stops[hi];
+    const r = Math.round(parseInt(a.slice(1, 3), 16) + (parseInt(b.slice(1, 3), 16) - parseInt(a.slice(1, 3), 16)) * f);
+    const g = Math.round(parseInt(a.slice(3, 5), 16) + (parseInt(b.slice(3, 5), 16) - parseInt(a.slice(3, 5), 16)) * f);
+    const bl = Math.round(parseInt(a.slice(5, 7), 16) + (parseInt(b.slice(5, 7), 16) - parseInt(a.slice(5, 7), 16)) * f);
+    return [r, g, bl];
+  }
+
+  function interpolateHexRamp(stops, t, alpha = 1) {
+    const [r, g, bl] = interpolateHexRampRgb(stops, t);
+    if (alpha < 1) return `rgba(${r}, ${g}, ${bl}, ${Number(alpha).toFixed(3)})`;
+    return `rgb(${r}, ${g}, ${bl})`;
+  }
+
+  function getCqBarColor(diff, tierKey, theme) {
+    const d = Number(diff);
+    if (!Number.isFinite(d)) return theme.trackBg;
+    const sd = CQ_TIER_RMS[tierKey] || 10;
+    const intensity = Math.max(0, Math.min(1, 2 * pnorm(Math.abs(d), 0, sd) - 1));
+    const ramp = d >= 0 ? theme.cqTealRamp : theme.cqCrimsonRamp;
+    return interpolateHexRamp(ramp, intensity);
+  }
+
+  function getMatchGpBarColor(gp, theme) {
+    const v = Number(gp);
+    if (!Number.isFinite(v)) return theme.trackBg;
+    const intensity = Math.max(0, Math.min(1, 2 * pnorm(Math.abs(v), 0, MATCH_GP_RMS) - 1));
+    const ramp = v > 0 ? theme.cqTealRamp : theme.cqCrimsonRamp;
+    return interpolateHexRamp(ramp, intensity);
+  }
+
+  function getPosteriorDivergingColor(x, theme, isDark, mode, isPosMu) {
+    const v = Number(x);
+    if (!Number.isFinite(v)) return isPosMu ? theme.teal : theme.crimson;
+    const useTeal = (isPosMu === undefined) ? (v >= 0) : Boolean(isPosMu);
+    const signedDist = useTeal ? Math.max(0, v) : Math.max(0, -v);
+    const rawT = Math.max(0, Math.min(1, 2 * pnorm(signedDist, 0, PRIOR_SD) - 1));
+    const ramp = useTeal ? theme.cqTealRamp : theme.cqCrimsonRamp;
+    if (mode === "fill") {
+      const alpha = isDark ? 0.62 : (0.38 + 0.34 * rawT);
+      return interpolateHexRamp(ramp, rawT, alpha);
+    }
+    const stT = isDark ? (0.85 * rawT) : (0.25 + 0.75 * rawT);
+    return interpolateHexRamp(ramp, stT);
+  }
+
+  function createPosteriorXGradient(ctx, x0Px, x1Px, xMin, xMax, theme, isDark, mode, isPosMu) {
+    const grad = ctx.createLinearGradient(x0Px, 0, x1Px, 0);
+    const span = xMax - xMin;
+    if (span <= 0) {
+      grad.addColorStop(0, getPosteriorDivergingColor(xMin, theme, isDark, mode, isPosMu));
+      grad.addColorStop(1, getPosteriorDivergingColor(xMax, theme, isDark, mode, isPosMu));
+      return grad;
+    }
+    const nSamples = 40;
+    const stops = [];
+    for (let i = 0; i <= nSamples; i++) {
+      const u = i / nSamples;
+      const xv = xMin + span * u;
+      stops.push({ u, xv });
+    }
+    if (xMin < 0 && xMax > 0) {
+      const u0 = (0 - xMin) / span;
+      if (!stops.some(s => Math.abs(s.u - u0) < 1e-6)) stops.push({ u: u0, xv: 0 });
+    }
+    stops.sort((a, b) => a.u - b.u);
+    for (let i = 0; i < stops.length; i++) {
+      grad.addColorStop(stops[i].u, getPosteriorDivergingColor(stops[i].xv, theme, isDark, mode, isPosMu));
+    }
+    return grad;
+  }
 
   function roundRectPath(ctx, x, y, w, h, r) {
     const rad = Math.min(r, w * 0.5, h * 0.5);
@@ -2891,14 +3112,15 @@ cat(sprintf(
     ctx.fillStyle = theme.bg;
     ctx.fillRect(0, 0, W, H);
 
-    const clubBadge = resolveClubBadge(keeper.team_name);
+    const crestTeam = keeper.club_team_name || keeper.national_team_name || keeper.team_name;
+    const clubBadge = resolveClubBadge(crestTeam);
     ctx.fillStyle = clubBadge.color || theme.teal;
     ctx.fillRect(0, 0, W, 10);
 
     // 2. Masthead (y: 44..198)
     const redrawSafe = () => requestAnimationFrame(drawPlayerCardCanvas);
     const aff = getKeeperAffiliationMeta(keeper, leagueVal);
-    drawClubCrest(ctx, keeper.team_name, 124, 116, 120, theme, redrawSafe);
+    drawClubCrest(ctx, crestTeam, 124, 116, 120, theme, redrawSafe);
 
     ctx.save();
     ctx.textAlign = "left";
@@ -2909,14 +3131,26 @@ cat(sprintf(
     ctx.fillStyle = theme.ink;
     ctx.fillText(nameUpper, 212, hasFormerBanner ? 98 : 110);
 
-    const metaParts = [keeper.team_name.toUpperCase()];
-    if (aff.currLgShort) metaParts.push(aff.currLgShort.toUpperCase());
+    const metaParts = [];
+    if (keeper.club_team_name) {
+      const orgPrefix = (Number(aff.currLgId) === 18944) ? "COLLEGE" : "CLUB";
+      const clubUpper = keeper.club_team_name.toUpperCase();
+      metaParts.push(aff.clubLgShort ? `${orgPrefix}: ${clubUpper} (${aff.clubLgShort.toUpperCase()})` : `${orgPrefix}: ${clubUpper}`);
+    }
+    if (keeper.national_team_name) {
+      metaParts.push(`NATIONAL TEAM: ${keeper.national_team_name.toUpperCase()}`);
+    }
+    if (metaParts.length === 0) {
+      metaParts.push(keeper.team_name.toUpperCase());
+      if (aff.currLgShort) metaParts.push(aff.currLgShort.toUpperCase());
+    }
     if (keeper.age !== null) metaParts.push(`AGE ${keeper.age}`);
     metaParts.push(`${Math.round(keeper.total_minutes).toLocaleString("en-US")} MINS`);
     metaParts.push(`${keeper.n_matches} ${plural(keeper.n_matches, "MATCH", "MATCHES")}`);
-    const metaStr = metaParts.join("   \u2022   ");
+    const metaSep = (keeper.club_team_name && keeper.national_team_name) ? "  \u2022  " : "   \u2022   ";
+    const metaStr = metaParts.join(metaSep);
     ctx.fillStyle = theme.inkSub;
-    ctx.font = `600 ${hasFormerBanner ? 23 : 24}px Assistant, sans-serif`;
+    fitTextFont(ctx, metaStr, 1340, 600, hasFormerBanner ? 22 : 24, 16, "Assistant, sans-serif");
     ctx.fillText(truncateText(ctx, metaStr, 1340), 212, hasFormerBanner ? 136 : 152);
 
     if (hasFormerBanner) {
@@ -3095,6 +3329,11 @@ cat(sprintf(
     ctx.fillText("Pro Avg (0.000)", xToPx(0), pPlotTop - 6);
 
     // Visual line legend top-right of plot
+    const isDarkSave = saveTheme === "dark";
+    const postFillGrad = createPosteriorXGradient(ctx, pPlotX, pPlotX + pPlotW, xMin, xMax, theme, isDarkSave, "fill", isPosMu);
+    const postStrokeGrad = createPosteriorXGradient(ctx, pPlotX, pPlotX + pPlotW, xMin, xMax, theme, isDarkSave, "stroke", isPosMu);
+    const muStrokeCol = getPosteriorDivergingColor(keeper.mu, theme, isDarkSave, "stroke", isPosMu);
+
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.font = "600 17px Assistant, sans-serif";
@@ -3110,7 +3349,11 @@ cat(sprintf(
     ctx.fillStyle = theme.inkSub;
     ctx.fillText("Pro Prior", legR - 266, pPlotTop + 10);
 
-    ctx.strokeStyle = muColor;
+    ctx.strokeStyle = createPosteriorXGradient(
+      ctx, legR - 172, legR - 140,
+      Math.max(xMin, keeper.ci_low), Math.min(xMax, keeper.ci_high),
+      theme, isDarkSave, "stroke", isPosMu
+    );
     ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.moveTo(legR - 172, pPlotTop + 10);
@@ -3119,7 +3362,7 @@ cat(sprintf(
     ctx.fillStyle = theme.ink;
     ctx.fillText("Keeper Posterior", legR - 132, pPlotTop + 10);
 
-    // Prior Curve
+    // Prior Curve Fill
     const steps = 260;
     ctx.beginPath();
     ctx.moveTo(xToPx(xMin), pPlotBot);
@@ -3132,6 +3375,29 @@ cat(sprintf(
     ctx.fillStyle = theme.priorFill;
     ctx.fill();
 
+    // Keeper Posterior Curve Fill (single-color gradient anchored at Pro Avg 0.000)
+    ctx.beginPath();
+    ctx.moveTo(xToPx(xMin), pPlotBot);
+    for (let i = 0; i <= steps; i++) {
+      const xv = xMin + ((xMax - xMin) * i) / steps;
+      ctx.lineTo(xToPx(xv), yToPx(dnorm(xv, keeper.mu, keeper.sd)));
+    }
+    ctx.lineTo(xToPx(xMax), pPlotBot);
+    ctx.closePath();
+    ctx.fillStyle = postFillGrad;
+    ctx.fill();
+
+    // Re-stroke Pro Avg (0.000) dashed reference line over fills
+    ctx.strokeStyle = theme.needle;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.moveTo(xToPx(0), pPlotTop);
+    ctx.lineTo(xToPx(0), pPlotBot);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Pro Prior Dashed Outline above fills
     ctx.beginPath();
     for (let i = 0; i <= steps; i++) {
       const xv = xMin + ((xMax - xMin) * i) / steps;
@@ -3144,20 +3410,7 @@ cat(sprintf(
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Keeper Posterior Curve (flat translucent ggplot2 shading)
-    ctx.beginPath();
-    ctx.moveTo(xToPx(xMin), pPlotBot);
-    for (let i = 0; i <= steps; i++) {
-      const xv = xMin + ((xMax - xMin) * i) / steps;
-      ctx.lineTo(xToPx(xv), yToPx(dnorm(xv, keeper.mu, keeper.sd)));
-    }
-    ctx.lineTo(xToPx(xMax), pPlotBot);
-    ctx.closePath();
-    ctx.fillStyle = saveTheme === "dark"
-      ? (isPosMu ? "rgba(63,186,194,0.24)" : "rgba(229,115,99,0.24)")
-      : (isPosMu ? "rgba(0,116,122,0.18)" : "rgba(178,24,43,0.16)");
-    ctx.fill();
-
+    // Keeper Posterior Gradient Outline
     ctx.beginPath();
     for (let i = 0; i <= steps; i++) {
       const xv = xMin + ((xMax - xMin) * i) / steps;
@@ -3165,14 +3418,14 @@ cat(sprintf(
       if (i === 0) ctx.moveTo(xToPx(xv), py); else ctx.lineTo(xToPx(xv), py);
     }
     ctx.lineWidth = 3.5;
-    ctx.strokeStyle = muColor;
+    ctx.strokeStyle = postStrokeGrad;
     ctx.stroke();
 
     const peakX = xToPx(keeper.mu);
     const peakY = yToPx(postPeak);
     ctx.setLineDash([4, 4]);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = muColor;
+    ctx.strokeStyle = muStrokeCol;
     ctx.beginPath();
     ctx.moveTo(peakX, peakY);
     ctx.lineTo(peakX, pPlotBot);
@@ -3181,7 +3434,7 @@ cat(sprintf(
 
     ctx.beginPath();
     ctx.arc(peakX, peakY, 5.5, 0, Math.PI * 2);
-    ctx.fillStyle = muColor;
+    ctx.fillStyle = muStrokeCol;
     ctx.fill();
 
     ctx.strokeStyle = theme.ruleStrong;
@@ -3194,22 +3447,28 @@ cat(sprintf(
     const ciX0 = Math.max(pPlotX, xToPx(keeper.ci_low));
     const ciX1 = Math.min(pPlotX + pPlotW, xToPx(keeper.ci_high));
     const ciY = pPlotBot + 18;
-    ctx.strokeStyle = muColor;
+    ctx.strokeStyle = postStrokeGrad;
     ctx.lineWidth = 4.5;
     ctx.lineCap = "butt";
     ctx.beginPath();
     ctx.moveTo(ciX0, ciY);
     ctx.lineTo(ciX1, ciY);
     ctx.stroke();
+
     ctx.lineWidth = 2.5;
+    ctx.strokeStyle = getPosteriorDivergingColor(Math.max(xMin, keeper.ci_low), theme, isDarkSave, "stroke", isPosMu);
     ctx.beginPath();
     ctx.moveTo(ciX0, ciY - 7); ctx.lineTo(ciX0, ciY + 7);
+    ctx.stroke();
+
+    ctx.strokeStyle = getPosteriorDivergingColor(Math.min(xMax, keeper.ci_high), theme, isDarkSave, "stroke", isPosMu);
+    ctx.beginPath();
     ctx.moveTo(ciX1, ciY - 7); ctx.lineTo(ciX1, ciY + 7);
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(peakX, ciY, 6, 0, Math.PI * 2);
-    ctx.fillStyle = muColor;
+    ctx.fillStyle = muStrokeCol;
     ctx.fill();
 
     ctx.fillStyle = theme.inkSub;
@@ -3259,7 +3518,7 @@ cat(sprintf(
     ctx.fillStyle = theme.inkMuted;
     ctx.font = "700 17px Assistant, sans-serif";
     ctx.fillText("GOALS PREVENTED (GP)", rpX, rpY + 88);
-    ctx.fillStyle = keeper.total_gp >= 0 ? theme.teal : theme.crimson;
+    ctx.fillStyle = getLedgerKpiColor(keeper.total_gp, "total_gp", theme, theme.ink);
     ctx.font = "800 50px Assistant, sans-serif";
     ctx.fillText(formatSigned(keeper.total_gp, 2), rpX, rpY + 144);
     ctx.fillStyle = theme.inkSub;
@@ -3271,7 +3530,7 @@ cat(sprintf(
     ctx.fillStyle = theme.inkMuted;
     ctx.font = "700 17px Assistant, sans-serif";
     ctx.fillText("GP / 10 xGOT FACED", c2X, rpY + 88);
-    ctx.fillStyle = keeper.gp_10xgot >= bench.lgGp10 ? theme.teal : theme.crimson;
+    ctx.fillStyle = getLedgerKpiColor(keeper.gp_10xgot - bench.lgGp10, "gp_10xgot", theme, theme.ink);
     ctx.font = "800 50px Assistant, sans-serif";
     ctx.fillText(formatSigned(keeper.gp_10xgot, 2), c2X, rpY + 144);
     ctx.fillStyle = theme.inkSub;
@@ -3294,7 +3553,7 @@ cat(sprintf(
     ctx.fillStyle = theme.inkSub;
     ctx.font = "600 21px Assistant, sans-serif";
     ctx.fillText(`vs ${keeper.x_sv_pct.toFixed(1)}% exp.`, rpX + 12 + svW, rpY + 310);
-    ctx.fillStyle = svDiff >= 0 ? theme.teal : theme.crimson;
+    ctx.fillStyle = getLedgerKpiColor(svDiff, "sv_diff", theme, theme.inkSub);
     ctx.font = "700 19px Assistant, sans-serif";
     ctx.fillText(`${formatSigned(svDiff, 1)} pts vs Expected Save Rate`, rpX, rpY + 346);
 
@@ -3302,7 +3561,7 @@ cat(sprintf(
     ctx.fillStyle = theme.inkMuted;
     ctx.font = "700 17px Assistant, sans-serif";
     ctx.fillText("MATCH CONSISTENCY (AxA%)", c2X, rpY + 254);
-    ctx.fillStyle = keeper.axa_pct >= bench.lgAxa ? theme.teal : theme.crimson;
+    ctx.fillStyle = getLedgerKpiColor(keeper.axa_pct - bench.lgAxa, "axa_pct", theme, theme.ink);
     ctx.font = "800 50px Assistant, sans-serif";
     ctx.fillText(`${keeper.axa_pct.toFixed(1)}%`, c2X, rpY + 310);
     ctx.fillStyle = theme.inkSub;
@@ -3455,10 +3714,10 @@ cat(sprintf(
       ctx.textAlign = "right";
       if (svPct !== null) {
         const diff = svPct - lgAvg;
-        const barCol = diff >= 0 ? theme.teal : theme.crimson;
+        const diffTextCol = diff >= 0 ? theme.teal : theme.crimson;
         const diffStr = `${formatSigned(diff, 1)} pts vs ${bench.cohortLabel}`;
 
-        ctx.fillStyle = barCol;
+        ctx.fillStyle = diffTextCol;
         ctx.font = "700 20px Assistant, sans-serif";
         ctx.fillText(diffStr, barTrackX + barTrackW, ty + 24);
 
@@ -3484,12 +3743,20 @@ cat(sprintf(
 
       if (svPct !== null && svPct > 0) {
         const fw = Math.max(8, barTrackW * Math.min(1, svPct / 100));
-        const barCol = (svPct >= lgAvg) ? theme.teal : theme.crimson;
+        const barCol = getCqBarColor(svPct - lgAvg, tier.key, theme);
         ctx.fillStyle = barCol;
         ctx.fillRect(barTrackX, by, fw, barTrackH);
       }
 
       const nx = barTrackX + barTrackW * (Math.max(0, Math.min(100, lgAvg)) / 100);
+      if (svPct !== null && svPct > lgAvg) {
+        ctx.strokeStyle = theme.bg;
+        ctx.lineWidth = 6.5;
+        ctx.beginPath();
+        ctx.moveTo(nx, by);
+        ctx.lineTo(nx, by + barTrackH);
+        ctx.stroke();
+      }
       ctx.strokeStyle = theme.needle;
       ctx.lineWidth = 3.5;
       ctx.beginPath();
@@ -3598,7 +3865,7 @@ cat(sprintf(
         const bh = Math.max(2, (Math.abs(m.gp) / yBound) * fHalfH);
         const isPos = m.gp > 0;
         const by = isPos ? (fMidY - bh) : fMidY;
-        const col = isPos ? theme.teal : theme.crimson;
+        const col = getMatchGpBarColor(m.gp, theme);
 
         ctx.fillStyle = col;
         ctx.fillRect(bx, by, bw, bh);
@@ -3627,17 +3894,21 @@ cat(sprintf(
     ctx.textAlign = "center";
     ctx.fillText("Chronological Match Appearances (Oldest \u2192 Most Recent)", fPlotX + fPlotW * 0.5, brY + brH - 40);
 
-    ctx.fillStyle = theme.teal;
-    ctx.fillRect(fPlotX, brY + brH - 22, 14, 14);
+    const posLegGrad = ctx.createLinearGradient(fPlotX, 0, fPlotX + 32, 0);
+    theme.cqTealRamp.forEach((c, i, arr) => posLegGrad.addColorStop(i / (arr.length - 1), c));
+    ctx.fillStyle = posLegGrad;
+    ctx.fillRect(fPlotX, brY + brH - 21, 32, 12);
     ctx.textAlign = "left";
     ctx.fillStyle = theme.inkSub;
     ctx.font = "600 16px Assistant, sans-serif";
-    ctx.fillText("Outperformed xGOT (GP > 0)", fPlotX + 20, brY + brH - 9);
+    ctx.fillText("Outperformed xGOT (GP > 0)", fPlotX + 40, brY + brH - 9);
 
-    ctx.fillStyle = theme.crimson;
-    ctx.fillRect(fPlotX + 270, brY + brH - 22, 14, 14);
+    const negLegGrad = ctx.createLinearGradient(fPlotX + 296, 0, fPlotX + 328, 0);
+    theme.cqCrimsonRamp.forEach((c, i, arr) => negLegGrad.addColorStop(i / (arr.length - 1), c));
+    ctx.fillStyle = negLegGrad;
+    ctx.fillRect(fPlotX + 296, brY + brH - 21, 32, 12);
     ctx.fillStyle = theme.inkSub;
-    ctx.fillText("Allowed Above xGOT (GP \u2264 0)", fPlotX + 290, brY + brH - 9);
+    ctx.fillText("Allowed Above xGOT (GP \u2264 0)", fPlotX + 336, brY + brH - 9);
     ctx.restore();
 
     // 5. Card Footer Hairline + Caption
@@ -3669,16 +3940,20 @@ cat(sprintf(
     titleEl.innerHTML = `<span class="gk-name-font">${escapeHtml(keeper.player_name)}</span> \u2014 Match-by-Match Shot-Stopping Log (${keeper.n_matches} ${plural(keeper.n_matches, "match", "matches")})`;
     const rows = (keeper.matches || []).slice().reverse();
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748B;padding:1rem;">No match log records available.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748B;padding:1rem;">No match log records available.</td></tr>`;
       return;
     }
     tbody.innerHTML = rows.map((m, i) => {
       const seqNum = rows.length - i;
       const cls = m.gp > 0 ? "gk-val-pos" : "gk-val-neg";
       const cumCls = m.cumGp >= 0 ? "gk-val-pos" : "gk-val-neg";
+      const compName = (m.l != null && (LEAGUE_SHORT_BY_ID[String(m.l)] || LEAGUE_LABEL_BY_ID[String(m.l)]))
+        ? (LEAGUE_SHORT_BY_ID[String(m.l)] || LEAGUE_LABEL_BY_ID[String(m.l)])
+        : "Unknown";
       return `<tr>
         <td>${seqNum}</td>
         <td>${escapeHtml(m.df)}</td>
+        <td>${escapeHtml(compName)}</td>
         <td class="num">${m.x.toFixed(2)}</td>
         <td class="num">${m.g}</td>
         <td class="num"><span class="${cls}">${formatSigned(m.gp, 2)}</span></td>

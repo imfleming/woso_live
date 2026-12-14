@@ -70,11 +70,11 @@ schedule_payload <- master_schedule %>%
 
 nwsl_colors <- dplyr::tibble(
   team_name = c("Angel City FC", "Chicago Stars", "Houston Dash", "Kansas City Current",
-                "Gotham FC", "NJ/NY Gotham FC", "North Carolina Courage", "Seattle Reign FC", "Orlando Pride",
+                "Gotham FC", "NJ/NY Gotham FC", "North Carolina Courage", "Seattle Reign FC", "Orlando Pride", "Orlando Pride SC",
                 "Portland Thorns", "Racing Louisville", "San Diego Wave FC", "Utah Royals",
                 "Washington Spirit", "Bay FC", "Boston Legacy FC", "Denver Summit FC"),
   team_color = c("#F1B1A5", "#3AB5E8", "#FF6900", "#62CBC9",
-                 "#A9F1FD", "#A9F1FD", "#B4A269", "#5D7BA8", "#61259E",
+                 "#A9F1FD", "#A9F1FD", "#B4A269", "#5D7BA8", "#633492", "#633492",
                  "#99242B", "#C5B5F2", "#FC1896", "#FDB71A",
                  "#EDE939", "#DFDEDE", "#36E882", "#20604E")
 )

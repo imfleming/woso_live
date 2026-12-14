@@ -2641,7 +2641,11 @@
   },
   "Orlando Pride": {
     "logo": "logos/sofa_215083.png",
-    "color": "#623393"
+    "color": "#633492"
+  },
+  "Orlando Pride SC": {
+    "logo": "logos/sofa_215083.png",
+    "color": "#633492"
   },
   "Orsomarso SC": {
     "logo": "logos/sofa_409165.png",
