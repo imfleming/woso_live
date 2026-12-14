@@ -225,8 +225,8 @@ The **Wins Above Replacement (WAR)** framework connects per-minute performance w
 | **1. Per-Minute Talent** | **Net RAPM / 90** | Single-Stage Ridge Regression | Isolated player rate impact per 90 minutes. |
 | **2. Average Baseline** | **Goals Above Average (GAA)** | (Net xG per 90 &times; Nineties) &plus; Finishing Talent | Net goals produced relative to an average player over the same minutes. |
 | **3. Replacement Baseline** | **Goals Above Replacement (GAR)** | GAA &minus; (Replacement Floor &times; Nineties) | Net goals produced relative to an accessible bench or reserve replacement. |
-| **4. Standings Impact** | **Points Above Replacement (PAR)** | GAR &times; 0.65 | League table standings points delivered to the team. |
-| **5. Match Victories** | **Wins Above Replacement (WAR)** | GAR / 3.65 | Total match victories directly added by the player. |
+| **4. Standings Impact** | **Points Above Replacement (PAR)** | GAR &times; League Pts/GD | League table standings points delivered to the team (PAR = 3 &times; WAR). |
+| **5. Match Victories** | **Wins Above Replacement (WAR)** | GAR / League GPW | Total match victories directly added by the player under her competition's scoring environment. |
 | **6. Season Efficiency** | **Paced WAR (WAR/30)** | (WAR / Nineties) &times; 30 | Value paced to a full 30-match season (minimum 450 minutes). |
 
 ### Core Valuation Concepts
@@ -234,13 +234,15 @@ The **Wins Above Replacement (WAR)** framework connects per-minute performance w
 #### The "Replacement Level" Benchmark
 Average talent (`GAA = 0.0`) is not the baseline of value. If a starting central defender suffers an injury, her club cannot sign a league-average starter mid-season; they must rely on a **replacement player** - a reserve from the back end of the squad or a youth call-up.
 
-* **Outfield Replacement Floors:** Defined by the bottom 15th percentile of active rotation players in each position group (Center Back, Fullback, Midfielder, Forward), bounded between **&minus;0.25** and **&minus;0.12** goals per 90 minutes.
-* **Goalkeeper Replacement Floor:** Anchored to **&minus;0.104** goals per 90 minutes to prevent small backup samples from distorting starter ratings.
+* **Outfield Replacement Floors:** Defined by the empirical 20th percentile of active rotation players (&ge; 270 minutes in club competitions) in each position group (Center Back, Fullback, Midfielder, Forward), bounded between **&minus;0.200** and **&minus;0.005** net goals per 90 minutes.
+* **Goalkeeper Replacement Floor:** Defined by the empirical 20th percentile of qualifying rotation goalkeepers in each league, bounded between **&minus;0.250** and **&minus;0.005** goals prevented per 90 minutes to prevent small backup samples from distorting starter ratings.
 
 #### Goals to Points (PAR) and Wins (WAR)
 
-* **Points Above Replacement (PAR):** In professional soccer, each +1.0 in net goal differential historically yields approximately **0.65 standings points** (`PAR = GAR × 0.65`).
-* **Wins Above Replacement (WAR):** It takes approximately **3.65 net goals** above replacement to produce one additional team victory (`WAR = GAR / 3.65`).
+Rather than applying fixed global multipliers, WoSo.Live calibrates each competition's conversion currency directly from a **Dixon-Coles bivariate Poisson match model** (`rho` draw-correlation adjusted) integrated over that league's scoring rate, draw frequency, and team-strength dispersion (`team_gd_sd`) via Gauss-Hermite quadrature:
+
+* **Points Above Replacement (PAR):** Measures how many expected table points a player's `GAR` adds at her league's marginal points-per-goal-differential rate ($\partial \text{Pts} / \partial \text{GD}$). In a high-parity league such as the NWSL, each marginal goal differential yields roughly **0.65 standings points**; in more top-heavy competitions, blowouts saturate points per goal and compress marginal leverage.
+* **Wins Above Replacement (WAR):** Converts `GAR` into expected 3-point win equivalents using that competition's exact Goals per Win (`GPW = 3 / (Pts/GD)`), guaranteeing the exact accounting identity `PAR = 3 × WAR` across every league (for example, ~`4.64` net goals per win in high-parity NWSL vs. higher `GPW` in lower-parity tables).
 
 | WAR Range | Production Tier | Typical Profile |
 | :--- | :--- | :--- |
