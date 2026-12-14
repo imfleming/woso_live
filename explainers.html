@@ -586,14 +586,14 @@ A guide to the quantitative models across WoSo.Live.
 <tr class="even">
 <td style="text-align: left;"><strong>4. Standings Impact</strong></td>
 <td style="text-align: left;"><strong>Points Above Replacement (PAR)</strong></td>
-<td style="text-align: left;">GAR × 0.65</td>
-<td style="text-align: left;">League table standings points delivered to the team.</td>
+<td style="text-align: left;">GAR × League Pts/GD</td>
+<td style="text-align: left;">League table standings points delivered to the team (PAR = 3 × WAR).</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>5. Match Victories</strong></td>
 <td style="text-align: left;"><strong>Wins Above Replacement (WAR)</strong></td>
-<td style="text-align: left;">GAR / 3.65</td>
-<td style="text-align: left;">Total match victories directly added by the player.</td>
+<td style="text-align: left;">GAR / League GPW</td>
+<td style="text-align: left;">Total match victories directly added by the player under her competition’s scoring environment.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>6. Season Efficiency</strong></td>
@@ -610,15 +610,16 @@ A guide to the quantitative models across WoSo.Live.
 <h4 class="anchored" data-anchor-id="the-replacement-level-benchmark">The “Replacement Level” Benchmark</h4>
 <p>Average talent (<code>GAA = 0.0</code>) is not the baseline of value. If a starting central defender suffers an injury, her club cannot sign a league-average starter mid-season; they must rely on a <strong>replacement player</strong> - a reserve from the back end of the squad or a youth call-up.</p>
 <ul>
-<li><strong>Outfield Replacement Floors:</strong> Defined by the bottom 15th percentile of active rotation players in each position group (Center Back, Fullback, Midfielder, Forward), bounded between <strong>−0.25</strong> and <strong>−0.12</strong> goals per 90 minutes.</li>
-<li><strong>Goalkeeper Replacement Floor:</strong> Anchored to <strong>−0.104</strong> goals per 90 minutes to prevent small backup samples from distorting starter ratings.</li>
+<li><strong>Outfield Replacement Floors:</strong> Defined by the empirical 20th percentile of active rotation players (≥ 270 minutes in club competitions) in each position group (Center Back, Fullback, Midfielder, Forward), bounded between <strong>−0.200</strong> and <strong>−0.005</strong> net goals per 90 minutes.</li>
+<li><strong>Goalkeeper Replacement Floor:</strong> Defined by the empirical 20th percentile of qualifying rotation goalkeepers in each league, bounded between <strong>−0.250</strong> and <strong>−0.005</strong> goals prevented per 90 minutes to prevent small backup samples from distorting starter ratings.</li>
 </ul>
 </section>
 <section id="goals-to-points-par-and-wins-war" class="level4">
 <h4 class="anchored" data-anchor-id="goals-to-points-par-and-wins-war">Goals to Points (PAR) and Wins (WAR)</h4>
+<p>Rather than applying fixed global multipliers, WoSo.Live calibrates each competition’s conversion currency directly from a <strong>Dixon-Coles bivariate Poisson match model</strong> (<code>rho</code> draw-correlation adjusted) integrated over that league’s scoring rate, draw frequency, and team-strength dispersion (<code>team_gd_sd</code>) via Gauss-Hermite quadrature:</p>
 <ul>
-<li><strong>Points Above Replacement (PAR):</strong> In professional soccer, each +1.0 in net goal differential historically yields approximately <strong>0.65 standings points</strong> (<code>PAR = GAR × 0.65</code>).</li>
-<li><strong>Wins Above Replacement (WAR):</strong> It takes approximately <strong>3.65 net goals</strong> above replacement to produce one additional team victory (<code>WAR = GAR / 3.65</code>).</li>
+<li><strong>Points Above Replacement (PAR):</strong> Measures how many expected table points a player’s <code>GAR</code> adds at her league’s marginal points-per-goal-differential rate (<span class="math inline">\(\partial \text{Pts} / \partial \text{GD}\)</span>). In a high-parity league such as the NWSL, each marginal goal differential yields roughly <strong>0.65 standings points</strong>; in more top-heavy competitions, blowouts saturate points per goal and compress marginal leverage.</li>
+<li><strong>Wins Above Replacement (WAR):</strong> Converts <code>GAR</code> into expected 3-point win equivalents using that competition’s exact Goals per Win (<code>GPW = 3 / (Pts/GD)</code>), guaranteeing the exact accounting identity <code>PAR = 3 × WAR</code> across every league (for example, ~<code>4.64</code> net goals per win in high-parity NWSL vs.&nbsp;higher <code>GPW</code> in lower-parity tables).</li>
 </ul>
 <table class="caption-top table">
 <colgroup>

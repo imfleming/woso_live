@@ -978,8 +978,6 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         <div class="rapm-radio-group" id="war_metric_group">
           <label class="rapm-radio-item"><input type="radio" name="war_plot_metric" value="war" checked=""> Total WAR</label>
           <label class="rapm-radio-item"><input type="radio" name="war_plot_metric" value="war_p30"> Paced WAR (WAR/30)</label>
-          <label class="rapm-radio-item" id="war_opt_exact_wrap"><input type="radio" name="war_plot_metric" value="war_exact"> Exact DC WAR</label>
-          <label class="rapm-radio-item" id="war_opt_p30_exact_wrap"><input type="radio" name="war_plot_metric" value="war_p30_exact"> Exact DC WAR/30</label>
         </div>
 
         <label class="rapm-label" for="war_pos_filter">Position Group:</label>
@@ -1334,52 +1332,72 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     return rows;
   }
 
-  function hydrateLeagueData(rawJson) {
-    const players = unpackColumns(rawJson.players).map(p => ({
-      id:            String(p.id),
-      name:          String(p.name || ""),
-      _norm:         normSearch(p.name || ""),
-      team:          String(p.team || ""),
-      role:          String(p.role || "Central Midfielder"),
-      sec_role:      String(p.sec_role || "None"),
-      pos:           String(p.pos || "MF"),
-      age:           p.age === null || p.age === undefined ? null : Number(p.age),
-      mins:          Number(p.mins) || 0,
-      active:        Boolean(p.active),
-      last_played:   p.last_played || null,
-      last_rostered: p.last_rostered || null,
-      off:           Number(p.off) || 0,
-      def:           Number(p.def) || 0,
-      net:           Number(p.net) || 0,
-      ss:            Number(p.ss) || 0,
-      war:           p.war === null || p.war === undefined ? null : Number(p.war),
-      war_p30:       p.war_p30 === null || p.war_p30 === undefined ? null : Number(p.war_p30),
-      gar:           p.gar === null || p.gar === undefined ? null : Number(p.gar),
-      gaa:           p.gaa === null || p.gaa === undefined ? null : Number(p.gaa),
-      par:           p.par === null || p.par === undefined ? null : Number(p.par),
-      war_exact:     p.war_exact === null || p.war_exact === undefined ? null : Number(p.war_exact),
-      war_p30_exact: p.war_p30_exact === null || p.war_p30_exact === undefined ? null : Number(p.war_p30_exact),
-      spatial_idx:   Number.isInteger(p.spatial_idx) ? p.spatial_idx : -1
-    }));
+  function pickCanonicalWarFields(r) {
+    const hasExact = r.war_exact !== null && r.war_exact !== undefined && Number.isFinite(Number(r.war_exact));
+    const warVal = hasExact
+      ? Number(r.war_exact)
+      : (r.war === null || r.war === undefined ? null : Number(r.war));
+    const p30Raw = hasExact ? r.war_p30_exact : r.war_p30;
+    const p30Val = (p30Raw === null || p30Raw === undefined) ? null : Number(p30Raw);
+    let parVal = null;
+    if (r.par_exact !== null && r.par_exact !== undefined && Number.isFinite(Number(r.par_exact))) {
+      parVal = Number(r.par_exact);
+    } else if (hasExact) {
+      parVal = warVal * 3.0;
+    } else if (r.par !== null && r.par !== undefined) {
+      parVal = Number(r.par);
+    }
+    return { war: warVal, war_p30: p30Val, par: parVal };
+  }
 
-    const warRows = unpackColumns(rawJson.war_table).map(w => ({
-      id:            String(w.id),
-      name:          String(w.name || ""),
-      _norm:         normSearch(`${w.name || ""} ${w.team || ""} ${w.role || ""} ${w.comp || ""}`),
-      team:          String(w.team || ""),
-      comp:          w.comp === undefined || w.comp === null ? null : String(w.comp),
-      pos:           String(w.pos || ""),
-      role:          String(w.role || ""),
-      mins:          Number(w.mins) || 0,
-      net_xg_p90:    Number(w.net_xg_p90) || 0,
-      gaa:           Number(w.gaa) || 0,
-      gar:           Number(w.gar) || 0,
-      par:           Number(w.par) || 0,
-      war:           w.war === null || w.war === undefined ? null : Number(w.war),
-      war_p30:       w.war_p30 === null || w.war_p30 === undefined ? null : Number(w.war_p30),
-      war_exact:     w.war_exact === null || w.war_exact === undefined ? null : Number(w.war_exact),
-      war_p30_exact: w.war_p30_exact === null || w.war_p30_exact === undefined ? null : Number(w.war_p30_exact)
-    }));
+  function hydrateLeagueData(rawJson) {
+    const players = unpackColumns(rawJson.players).map(p => {
+      const canon = pickCanonicalWarFields(p);
+      return {
+        id:            String(p.id),
+        name:          String(p.name || ""),
+        _norm:         normSearch(p.name || ""),
+        team:          String(p.team || ""),
+        role:          String(p.role || "Central Midfielder"),
+        sec_role:      String(p.sec_role || "None"),
+        pos:           String(p.pos || "MF"),
+        age:           p.age === null || p.age === undefined ? null : Number(p.age),
+        mins:          Number(p.mins) || 0,
+        active:        Boolean(p.active),
+        last_played:   p.last_played || null,
+        last_rostered: p.last_rostered || null,
+        off:           Number(p.off) || 0,
+        def:           Number(p.def) || 0,
+        net:           Number(p.net) || 0,
+        ss:            Number(p.ss) || 0,
+        war:           canon.war,
+        war_p30:       canon.war_p30,
+        gar:           p.gar === null || p.gar === undefined ? null : Number(p.gar),
+        gaa:           p.gaa === null || p.gaa === undefined ? null : Number(p.gaa),
+        par:           canon.par,
+        spatial_idx:   Number.isInteger(p.spatial_idx) ? p.spatial_idx : -1
+      };
+    });
+
+    const warRows = unpackColumns(rawJson.war_table).map(w => {
+      const canon = pickCanonicalWarFields(w);
+      return {
+        id:            String(w.id),
+        name:          String(w.name || ""),
+        _norm:         normSearch(`${w.name || ""} ${w.team || ""} ${w.role || ""} ${w.comp || ""}`),
+        team:          String(w.team || ""),
+        comp:          w.comp === undefined || w.comp === null ? null : String(w.comp),
+        pos:           String(w.pos || ""),
+        role:          String(w.role || ""),
+        mins:          Number(w.mins) || 0,
+        net_xg_p90:    Number(w.net_xg_p90) || 0,
+        gaa:           Number(w.gaa) || 0,
+        gar:           Number(w.gar) || 0,
+        par:           canon.par ?? 0,
+        war:           canon.war,
+        war_p30:       canon.war_p30
+      };
+    });
 
     const sp = rawJson.spatial || {};
     const offArr = Array.isArray(sp.off_hex) ? sp.off_hex : (sp.off_hex !== undefined ? [sp.off_hex] : []);
@@ -2378,13 +2396,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
   // ---------------------------------------------------------------------------
   // 5. TAB 2: WAR FILTERING, SORTING, CSV EXPORT
   // ---------------------------------------------------------------------------
-  function resolveActiveWarMetric(meta, reqMetric) {
-    let m = reqMetric || "war";
-    if (!meta || !meta.has_war_exact) {
-      if (m === "war_exact") m = "war";
-      else if (m === "war_p30_exact") m = "war_p30";
-    }
-    return m;
+  function resolveActiveWarMetric(_meta, reqMetric) {
+    return (reqMetric === "war_p30" || reqMetric === "war_p30_exact") ? "war_p30" : "war";
   }
 
   function filterAndSortWarRows(warRows, opts) {
@@ -2405,22 +2418,13 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       return true;
     });
 
-    // Base leaderboard ranking by selected metric (matching app.R L1566-1575)
+    // Base leaderboard ranking by selected metric
     rows.sort((a, b) => {
       if (metric === "war_p30") {
         const aNa = a.war_p30 === null, bNa = b.war_p30 === null;
         if (aNa !== bNa) return aNa ? 1 : -1;
         if (!aNa && a.war_p30 !== b.war_p30) return b.war_p30 - a.war_p30;
         return (b.war ?? -999) - (a.war ?? -999);
-      }
-      if (metric === "war_p30_exact") {
-        const aNa = a.war_p30_exact === null, bNa = b.war_p30_exact === null;
-        if (aNa !== bNa) return aNa ? 1 : -1;
-        if (!aNa && a.war_p30_exact !== b.war_p30_exact) return b.war_p30_exact - a.war_p30_exact;
-        return (b.war_exact ?? -999) - (a.war_exact ?? -999);
-      }
-      if (metric === "war_exact") {
-        return (b.war_exact ?? -999) - (a.war_exact ?? -999);
       }
       return (b.war ?? -999) - (a.war ?? -999);
     });
@@ -2453,7 +2457,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
 
   function formatWarKpiLeader(rows, metric) {
     if (!rows || rows.length === 0) return "N/A";
-    const isP30 = metric === "war_p30" || metric === "war_p30_exact";
+    const isP30 = metric === "war_p30";
     const cand = isP30 ? rows.find(r => r[metric] !== null && Number.isFinite(r[metric])) : rows[0];
     if (!cand || cand[metric] === null || !Number.isFinite(cand[metric])) return "N/A";
     const valStr = cand[metric].toFixed(2);
@@ -2470,15 +2474,11 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
   }
 
   function generateWarCsv(rows, meta) {
-    const hasComp  = Boolean(meta && meta.has_comp);
-    const hasExact = Boolean(meta && meta.has_war_exact);
+    const hasComp = Boolean(meta && meta.has_comp);
     const headers = [
       "Rank", "Player", "Team",
       ...(hasComp ? ["Competition"] : []),
-      "Pos Group", "Role", "Minutes", "Net xG/90", "GAA", "GAR", "PAR", "WAR",
-      ...(hasExact ? ["WAR (Exact)"] : []),
-      "WAR/30",
-      ...(hasExact ? ["WAR/30 (Exact)"] : [])
+      "Pos Group", "Role", "Minutes", "Net xG/90", "GAA", "GAR", "PAR", "WAR", "WAR/30"
     ];
     const lines = [headers.map(csvCell).join(",")];
     for (let i = 0; i < rows.length; i++) {
@@ -2489,9 +2489,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         r.pos, r.role, Math.round(r.mins),
         r.net_xg_p90.toFixed(3), r.gaa.toFixed(2), r.gar.toFixed(2), r.par.toFixed(1),
         r.war !== null ? r.war.toFixed(2) : "",
-        ...(hasExact ? [r.war_exact !== null ? r.war_exact.toFixed(2) : ""] : []),
-        r.war_p30 !== null ? r.war_p30.toFixed(2) : "",
-        ...(hasExact ? [r.war_p30_exact !== null ? r.war_p30_exact.toFixed(2) : ""] : [])
+        r.war_p30 !== null ? r.war_p30.toFixed(2) : ""
       ];
       lines.push(vals.map(csvCell).join(","));
     }
@@ -2914,9 +2912,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     const pDt = formatActivityDate(player.last_played, "full", "Did Not Play this season");
     const rDt = formatActivityDate(player.last_rostered, "full", "N/A");
     const hasWar = Boolean(meta && meta.has_war) && player.war !== null;
-    const hasExact = Boolean(meta && meta.has_war_exact) && player.war_exact !== null;
     const p30Text = player.war_p30 !== null ? player.war_p30.toFixed(2) : "N/A (< 450 mins)";
-    const p30ExactText = player.war_p30_exact !== null ? player.war_p30_exact.toFixed(2) : "N/A (< 450 mins)";
 
     let html = `
       <h5>${escapeHtml(player.name)}</h5>
@@ -2934,9 +2930,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       html += `
         <hr class="rapm-divider">
         <p><strong>Wins Above Replacement (WAR): </strong>${player.war.toFixed(2)}</p>
-        ${hasExact ? `<p><strong>WAR (Exact DC): </strong>${player.war_exact.toFixed(2)}</p>` : ""}
         <p><strong>WAR (per 30 Matches): </strong>${p30Text}</p>
-        ${hasExact ? `<p><strong>WAR/30 (Exact DC): </strong>${p30ExactText}</p>` : ""}
         <p><strong>Goals Above Replacement (GAR): </strong>${formatSigned(player.gar, 2)}</p>
         <p><strong>Goals Above Average (GAA): </strong>${formatSigned(player.gaa, 2)}</p>
         <p><strong>Points Above Replacement (PAR): </strong>${formatSigned(player.par, 1)}</p>
@@ -3017,10 +3011,6 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     const league = getActiveLeague();
     if (!league) return;
 
-    const hasExact = Boolean(league.meta && league.meta.has_war_exact);
-    document.getElementById("war_opt_exact_wrap").style.display     = hasExact ? "flex" : "none";
-    document.getElementById("war_opt_p30_exact_wrap").style.display = hasExact ? "flex" : "none";
-
     const rawMetric = (document.querySelector('input[name="war_plot_metric"]:checked') || {}).value || "war";
     const metric = resolveActiveWarMetric(league.meta, rawMetric);
     if (metric !== rawMetric) {
@@ -3044,9 +3034,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     // KPI Cards
     const leaderLabelMap = {
       war: "Leader (Most WAR)",
-      war_p30: "Leader (WAR / 30)",
-      war_exact: "Leader (Exact DC WAR)",
-      war_p30_exact: "Leader (Exact WAR/30)"
+      war_p30: "Leader (WAR / 30)"
     };
     document.getElementById("war_kpi_leader_sub").textContent = leaderLabelMap[metric] || "Leader";
     document.getElementById("war_kpi_total_players").textContent = ranked.length.toLocaleString("en-US");
@@ -3056,7 +3044,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
 
     // Plotly Scatter Plot
     const plotEl = document.getElementById("war_scatter_plot");
-    const isP30  = metric === "war_p30" || metric === "war_p30_exact";
+    const isP30  = metric === "war_p30";
     const plotRows = isP30 ? ranked.filter(r => r[metric] !== null && Number.isFinite(r[metric])) : ranked;
 
     if (plotRows.length === 0 || typeof Plotly === "undefined") {
@@ -3068,9 +3056,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       const posNames = { GK: "Goalkeepers (GK)", CB: "Center Backs (CB)", FB: "Fullbacks (FB)", MF: "Midfielders (MF)", FWD: "Forwards (FWD)" };
       const metricTitleMap = {
         war: "Wins Above Replacement (WAR)",
-        war_p30: "Paced WAR per 30 Matches (WAR/30)",
-        war_exact: "Exact Bivariate DC Wins Above Replacement (WAR)",
-        war_p30_exact: "Exact DC Paced WAR per 30 Matches (WAR/30)"
+        war_p30: "Paced WAR per 30 Matches (WAR/30)"
       };
 
       const traces = [];
@@ -3165,9 +3151,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
   }
 
   function renderWarTable(rows, meta) {
-    const hasComp  = Boolean(meta && meta.has_comp);
-    const hasExact = Boolean(meta && meta.has_war_exact);
-    const posPal   = STATE.manifest.pos_palette || FALLBACK_MANIFEST.pos_palette;
+    const hasComp = Boolean(meta && meta.has_comp);
+    const posPal  = STATE.manifest.pos_palette || FALLBACK_MANIFEST.pos_palette;
 
     const cols = [
       { key: "rank",       label: "Rank",        num: true,  fmt: r => r.rank },
@@ -3182,7 +3167,6 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       { key: "gar",        label: "GAR",         num: true,  fmt: r => r.gar.toFixed(2) },
       { key: "par",        label: "PAR",         num: true,  fmt: r => r.par.toFixed(1) },
       { key: "war",        label: "WAR",         num: true,  fmt: r => r.war !== null ? r.war.toFixed(2) : "—" },
-      ...(hasExact ? [{ key: "war_exact", label: "WAR (Exact)", num: true, fmt: r => r.war_exact !== null ? r.war_exact.toFixed(2) : "—" }] : []),
       { key: "war_p30",    label: "WAR/30",      num: true,  fmt: r => r.war_p30 !== null ? r.war_p30.toFixed(2) : "—" }
     ];
 
