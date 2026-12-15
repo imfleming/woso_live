@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>RAPM Tools – WoSo.Live</title>
+<title>RAPM/WAR – WoSo.Live</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -108,7 +108,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./rapm-tools.html" aria-current="page"> 
-<span class="menu-text">RAPM Tools</span></a>
+<span class="menu-text">RAPM/WAR</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./goalkeepers.html"> 
@@ -153,7 +153,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">RAPM Tools</h1>
+<h1 class="title">RAPM/WAR</h1>
 </div>
 
 
@@ -173,7 +173,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
 <!--| quarto-html-table-processing: none -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=Source+Sans+3:wght@400;600;700;800&amp;display=swap">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 
 <style>
@@ -876,18 +876,283 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     border-radius: 4px;
     padding: 0.65rem 0.9rem;
   }
+
+  /* Tab 3: Outfield Player Cards */
+  .rapm-name-font {
+    font-family: 'Source Sans 3', 'Assistant', sans-serif !important;
+  }
+
+  .rapm-seg-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background-color: #E2E8F0;
+    padding: 2px;
+    border-radius: 5px;
+    margin-bottom: 0.85rem;
+  }
+
+  .rapm-seg-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: 'Assistant', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.36rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .rapm-seg-btn.active {
+    background-color: #FFFFFF;
+    color: #1D3549;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .rapm-top-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748B;
+    margin-bottom: 0.45rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .rapm-top-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 0.2rem;
+  }
+
+  .rapm-top-item {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.36rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    text-align: left;
+    font-family: 'Assistant', sans-serif;
+    width: 100%;
+    transition: background-color 0.12s ease;
+  }
+
+  .rapm-top-item:hover {
+    background-color: #EAEFF4;
+  }
+
+  .rapm-top-item.active {
+    background-color: #E6F4F4;
+    border-color: #B2DFDB;
+  }
+
+  .rapm-top-rank {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748B;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rapm-top-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1A242F;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rapm-top-name-text {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rapm-top-sub {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rapm-top-val {
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #00747A;
+  }
+
+  .rapm-top-val.neg {
+    color: #B2182B;
+  }
+
+  .rapm-stage-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.6rem;
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .rapm-stage-hint {
+    font-size: 0.84rem;
+    color: #64748B;
+  }
+
+  .rapm-canvas-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .rapm-card-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+    border: 1px solid #CFD8E0;
+    box-shadow: 0 2px 10px rgba(15, 30, 44, 0.05);
+    cursor: crosshair;
+  }
+
+  .rapm-canvas-tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    background-color: rgba(15, 30, 44, 0.94);
+    color: #FFFFFF;
+    padding: 0.48rem 0.68rem;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    z-index: 40;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rapm-copy-toast {
+    font-size: 0.8rem;
+    color: #00747A;
+    font-weight: 700;
+    text-align: center;
+    min-height: 1.05rem;
+    margin-top: 0.25rem;
+  }
+
+  .rapm-companion-box {
+    max-width: 1180px;
+    margin: 1.15rem auto 0 auto;
+    border: 1px solid #DEE2E6;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    overflow: hidden;
+  }
+
+  .rapm-companion-header {
+    background-color: #F8F9FA;
+    border-bottom: 1px solid #DEE2E6;
+    padding: 0.65rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rapm-companion-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1D3549;
+  }
+
+  .rapm-companion-toggle {
+    border: 1px solid #CED4DA;
+    background-color: #FFFFFF;
+    color: #1D3549;
+    font-family: 'Assistant', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .rapm-companion-toggle:hover {
+    border-color: #00747A;
+    color: #00747A;
+  }
+
+  .rapm-match-table-wrap {
+    max-height: 310px;
+    overflow-y: auto;
+    width: 100%;
+  }
+
+  table.rapm-match-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.rapm-match-table th {
+    position: sticky;
+    top: 0;
+    background-color: #F8F9FA;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    padding: 0.5rem 0.85rem;
+    border-bottom: 2px solid #DEE2E6;
+    white-space: nowrap;
+  }
+
+  table.rapm-match-table th.num,
+  table.rapm-match-table td.num {
+    text-align: right;
+  }
+
+  table.rapm-match-table td {
+    padding: 0.44rem 0.85rem;
+    border-bottom: 1px solid #EDF0F2;
+    color: #1E293B;
+    white-space: nowrap;
+  }
+
+  table.rapm-match-table tbody tr:hover {
+    background-color: #F4F9FA;
+  }
 </style>
 
 <div class="rapm-app-wrapper">
   <div class="rapm-subnav">
     <div class="rapm-subnav-left">
-      <span class="rapm-brand">RAPM/WAR Tools</span>
+      <span class="rapm-brand">RAPM/WAR</span>
       <div class="rapm-league-wrap">
         <select id="global_league_select" class="rapm-league-select" aria-label="Select Competition"></select>
       </div>
       <div class="rapm-tabs" role="tablist">
         <button id="rapm-tab-btn-profile" class="rapm-tab-btn active" role="tab" aria-selected="true" data-tab="profile">Player Spatial RAPM</button>
         <button id="rapm-tab-btn-war" class="rapm-tab-btn" role="tab" aria-selected="false" data-tab="war">Wins Above Replacement (WAR)</button>
+        <button id="rapm-tab-btn-card" class="rapm-tab-btn" role="tab" aria-selected="false" data-tab="card">Player Cards</button>
         <button id="rapm-tab-btn-bestxi" class="rapm-tab-btn" role="tab" aria-selected="false" data-tab="bestxi">Best XI Optimizer</button>
       </div>
     </div>
@@ -1067,7 +1332,88 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       </div>
     </div>
 
-    <!-- TAB 3: BEST XI OPTIMIZER -->
+    <!-- TAB 3: OUTFIELD PLAYER CARDS -->
+    <div id="rapm-panel-card" class="rapm-layout" style="display: none;">
+      <div class="rapm-sidebar">
+        <h4>Player Cards</h4>
+        <p class="rapm-help">Shareable scouting card uniting spatial 11v11 RAPM surfaces, repeatable win-driving metrics, and on-pitch xG match form.</p>
+
+        <label class="rapm-label" for="card_pos_filter">Position Group:</label>
+        <select id="card_pos_filter" class="rapm-select">
+          <option value="All">All Outfield</option>
+          <option value="FWD">Forwards (FWD)</option>
+          <option value="MF">Midfielders (MF)</option>
+          <option value="FB">Fullbacks (FB)</option>
+          <option value="CB">Center Backs (CB)</option>
+        </select>
+
+        <label class="rapm-label" for="card_player_select_search">Select Outfield Player:</label>
+        <input type="hidden" id="card_player_select">
+        <div class="rapm-search-wrap" id="wrap_card_player_select">
+          <input type="text" id="card_player_select_search" class="rapm-search-input" placeholder="Search name or club..." autocomplete="off">
+          <span class="rapm-search-chevron">▾</span>
+          <div id="card_player_select_menu" class="rapm-search-menu"></div>
+        </div>
+
+        <div class="rapm-top-title">
+          <span>Top Qualified (450+ min)</span>
+          <span>WAR</span>
+        </div>
+        <div id="card_top_list" class="rapm-top-list"></div>
+
+        <hr class="rapm-divider">
+
+        <label class="rapm-label">Card Appearance:</label>
+        <div class="rapm-seg-group" id="card_theme_seg">
+          <button type="button" class="rapm-seg-btn active" data-theme="light">Light</button>
+          <button type="button" class="rapm-seg-btn" data-theme="dark">Navy</button>
+        </div>
+
+        <button id="download_player_card" class="rapm-btn-dark" type="button">Download Player Card (PNG)</button>
+        <button id="copy_player_card" class="rapm-btn-outline" type="button" style="margin-bottom:0;">Copy Image</button>
+        <div id="card_copy_toast" class="rapm-copy-toast"></div>
+      </div>
+
+      <div class="rapm-main-panel">
+        <div class="rapm-stage-bar">
+          <span class="rapm-stage-hint">Hover metric bars or match bars to inspect values</span>
+          <span class="rapm-stage-hint" id="card_cohort_caption"></span>
+        </div>
+
+        <div class="rapm-canvas-stage" id="card_stage">
+          <canvas id="outfield_card_canvas" width="2400" height="1500" class="rapm-card-canvas"></canvas>
+          <div id="card_canvas_tooltip" class="rapm-canvas-tooltip"></div>
+        </div>
+
+        <div class="rapm-companion-box">
+          <div class="rapm-companion-header">
+            <span class="rapm-companion-title" id="card_log_title">Match-by-Match On-Pitch xG Log</span>
+            <button type="button" id="card_log_toggle" class="rapm-companion-toggle">Show Match Log</button>
+          </div>
+          <div id="card_log_body" style="display: none;">
+            <div class="rapm-match-table-wrap">
+              <table class="rapm-match-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Match Date</th>
+                    <th>Opponent</th>
+                    <th class="num">Mins</th>
+                    <th class="num">On-Pitch xGF</th>
+                    <th class="num">On-Pitch xGA</th>
+                    <th class="num">On-Pitch xGD</th>
+                    <th class="num">Cumulative xGD</th>
+                  </tr>
+                </thead>
+                <tbody id="card_match_tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BEST XI OPTIMIZER -->
     <div id="rapm-panel-bestxi" class="rapm-layout" style="display: none;">
       <div class="rapm-sidebar">
         <h4>Squad Optimization</h4>
@@ -1223,6 +1569,56 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     return normSearch(name).replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
   }
 
+  function normClubKey(str) {
+    return normSearch(str).replace(/[-\u2013\u2014']/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function stripClubAffix(str) {
+    return normClubKey(str)
+      .replace(/\b(fc|wfc|afc|sc|cf|w f c|women|ladies|lfc|dff|fk|if|bk|ik|sk|kvinner|ac|cd|ud)\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function cleanOppName(str) {
+    return String(str || "Unknown").replace(/\s*\(W\)\s*$/i, "").trim() || "Unknown";
+  }
+
+  function plural(n, singular, pluralWord) {
+    return n === 1 ? singular : (pluralWord || singular + "s");
+  }
+
+  function optNum(v) {
+    if (v === null || v === undefined || v === "") return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function toFlatArr(v) {
+    if (v === undefined || v === null) return [];
+    return Array.isArray(v) ? v : [v];
+  }
+
+  const INV_SQRT_2PI = 1 / Math.sqrt(2 * Math.PI);
+  function pnorm(x, mu, sd) {
+    const z = (x - mu) / (Math.max(sd, 1e-6) * Math.SQRT2);
+    const t = 1 / (1 + 0.3275911 * Math.abs(z));
+    const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429;
+    const erf = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-z * z);
+    return 0.5 * (1 + (z < 0 ? -1 : 1) * erf);
+  }
+
+  function interpolateHexRamp(stops, t) {
+    const clamped = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0));
+    const pos = clamped * (stops.length - 1);
+    const lo = Math.floor(pos);
+    const hi = Math.min(stops.length - 1, lo + 1);
+    const f = pos - lo;
+    const a = stops[lo], b = stops[hi];
+    const ch = (s, e) => Math.round(parseInt(a.slice(s, e), 16) + (parseInt(b.slice(s, e), 16) - parseInt(a.slice(s, e), 16)) * f);
+    return `rgb(${ch(1, 3)}, ${ch(3, 5)}, ${ch(5, 7)})`;
+  }
+
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -1358,11 +1754,13 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         name:          String(p.name || ""),
         _norm:         normSearch(p.name || ""),
         team:          String(p.team || ""),
+        nt:            (p.nt && p.nt !== "NA") ? String(p.nt) : null,
         role:          String(p.role || "Central Midfielder"),
         sec_role:      String(p.sec_role || "None"),
         pos:           String(p.pos || "MF"),
         age:           p.age === null || p.age === undefined ? null : Number(p.age),
         mins:          Number(p.mins) || 0,
+        matches:       optNum(p.matches) ?? 0,
         active:        Boolean(p.active),
         last_played:   p.last_played || null,
         last_rostered: p.last_rostered || null,
@@ -1375,7 +1773,25 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         gar:           p.gar === null || p.gar === undefined ? null : Number(p.gar),
         gaa:           p.gaa === null || p.gaa === undefined ? null : Number(p.gaa),
         par:           canon.par,
-        spatial_idx:   Number.isInteger(p.spatial_idx) ? p.spatial_idx : -1
+        spatial_idx:   Number.isInteger(p.spatial_idx) ? p.spatial_idx : -1,
+        npxg_p90:      optNum(p.npxg_p90),
+        xa_p90:        optNum(p.xa_p90),
+        npxg_xa_p90:   optNum(p.npxg_xa_p90),
+        box_sh_p90:    optNum(p.box_sh_p90),
+        cc_p90:        optNum(p.cc_p90),
+        pass_p90:      optNum(p.pass_p90),
+        pass_sh:       optNum(p.pass_sh),
+        padj_bw_p90:   optNum(p.padj_bw_p90),
+        padj_rec_p90:  optNum(p.padj_rec_p90),
+        padj_ti_p90:   optNum(p.padj_ti_p90),
+        on_xgf_p90:    optNum(p.on_xgf_p90),
+        on_xga_p90:    optNum(p.on_xga_p90),
+        on_xgd_p90:    optNum(p.on_xgd_p90),
+        pos_m:         optNum(p.pos_m) ?? 0,
+        elig_m:        optNum(p.elig_m) ?? 0,
+        xgd_cons_pct:  optNum(p.xgd_cons_pct),
+        ml_off:        Number.isInteger(p.ml_off) ? p.ml_off : 0,
+        ml_len:        Number.isInteger(p.ml_len) ? p.ml_len : 0
       };
     });
 
@@ -1403,6 +1819,16 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     const offArr = Array.isArray(sp.off_hex) ? sp.off_hex : (sp.off_hex !== undefined ? [sp.off_hex] : []);
     const defArr = Array.isArray(sp.def_hex) ? sp.def_hex : (sp.def_hex !== undefined ? [sp.def_hex] : []);
 
+    const mlRaw = rawJson.match_log || null;
+    const matchLog = (mlRaw && mlRaw.d !== undefined) ? {
+      teams: toFlatArr(mlRaw.teams).map(String),
+      d:     toFlatArr(mlRaw.d).map(String),
+      o:     toFlatArr(mlRaw.o).map(Number),
+      m:     toFlatArr(mlRaw.m).map(Number),
+      f:     toFlatArr(mlRaw.f).map(Number),
+      a:     toFlatArr(mlRaw.a).map(Number)
+    } : null;
+
     return {
       meta: rawJson.meta || {},
       players,
@@ -1410,7 +1836,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       warRows,
       nHex: Number(sp.n_hex) || 90,
       offHexFlat: Float32Array.from(offArr, v => Number(v) || 0),
-      defHexFlat: Float32Array.from(defArr, v => Number(v) || 0)
+      defHexFlat: Float32Array.from(defArr, v => Number(v) || 0),
+      matchLog
     };
   }
 
@@ -1856,15 +2283,15 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     return c;
   }
 
-  function makeViewportMapper(width, height, bounds, invert) {
+  function makeBoxViewportMapper(boxX, boxY, boxW, boxH, bounds, invert) {
     const { xMin, xMax, yMin, yMax, marginTop, marginBottom, marginX } = bounds;
-    const availW = width - 2 * marginX;
-    const availH = height - marginTop - marginBottom;
+    const availW = boxW - 2 * marginX;
+    const availH = boxH - marginTop - marginBottom;
     const pxPerM = Math.min(availW / (xMax - xMin), availH / (yMax - yMin));
     const usedW = (xMax - xMin) * pxPerM;
     const usedH = (yMax - yMin) * pxPerM;
-    const leftEdge = (width - usedW) * 0.5;
-    const topEdge  = marginTop + (availH - usedH) * 0.5;
+    const leftEdge = boxX + (boxW - usedW) * 0.5;
+    const topEdge  = boxY + marginTop + (availH - usedH) * 0.5;
 
     return {
       pxPerM,
@@ -1881,6 +2308,10 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       wPx(dx) { return dx * pxPerM; },
       hPx(dy) { return dy * pxPerM; }
     };
+  }
+
+  function makeViewportMapper(width, height, bounds, invert) {
+    return makeBoxViewportMapper(0, 0, width, height, bounds, invert);
   }
 
   function strokePitchRect(ctx, vp, xmin, xmax, ymin, ymax, color, lw, alpha = 1.0) {
@@ -2077,6 +2508,63 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     return { posPlural, netLg, offLg, defLg, netPos, offPos, defPos };
   }
 
+  function drawFullPitchBaseMarkings(ctx, vp, lwScale, dotScale = 1.0, lineCol = "#444444") {
+    strokePitchSegment(ctx, vp, 0, 68, 52.5, 52.5, lineCol, 0.9 * lwScale);
+    strokePitchArcPath(ctx, vp, 34, 52.5, 9.15, 0, 2 * Math.PI, 60, lineCol, 0.8 * lwScale);
+    fillPitchDot(ctx, vp, 34, 52.5, 4.5 * dotScale, lineCol);
+
+    strokePitchRect(ctx, vp, 13.84, 54.16, 88.5, 105, lineCol, 0.8 * lwScale, 1.0);
+    strokePitchRect(ctx, vp, 24.84, 43.16, 99.5, 105, lineCol, 0.8 * lwScale, 1.0);
+    fillPitchDot(ctx, vp, 34, 94, 4.0 * dotScale, lineCol, 0.5);
+    strokePitchArcPath(ctx, vp, 34, 94, 9.15, 3.786, 5.638, 30, lineCol, 0.7 * lwScale, 0.5);
+
+    strokePitchRect(ctx, vp, 13.84, 54.16, 0, 16.5, lineCol, 0.8 * lwScale, 1.0);
+    strokePitchRect(ctx, vp, 24.84, 43.16, 0, 5.5, lineCol, 0.8 * lwScale, 1.0);
+    fillPitchDot(ctx, vp, 34, 11, 4.0 * dotScale, lineCol, 0.5);
+    strokePitchArcPath(ctx, vp, 34, 11, 9.15, 0.644, 2.498, 30, lineCol, 0.7 * lwScale, 0.5);
+  }
+
+  function compositeNorthSouthTpsLayers(ctx, vp, w, h, tps, league, player, palette19, dpi = 300) {
+    if (!(tps && tps.north && tps.south && player.spatial_idx >= 0)) return;
+    const sOff = player.spatial_idx * league.nHex;
+    const offCoefs = league.offHexFlat.subarray(sOff, sOff + league.nHex);
+    const defRaw   = league.defHexFlat.subarray(sOff, sOff + league.nHex);
+    const defCoefs = new Float32Array(league.nHex);
+    for (let i = 0; i < league.nHex; i++) defCoefs[i] = -defRaw[i];
+
+    const limit = Number(league.meta.spatial_limit) || 0.02;
+    const clampL = limit - 1e-6;
+    const zNorth = evaluateTpsMesh(tps.north, offCoefs, clampL, null, false);
+    const zSouth = evaluateTpsMesh(tps.south.mirroredFromNorth ? tps.north : tps.south, defCoefs, clampL, null, Boolean(tps.south.mirroredFromNorth));
+
+    const fillC = getWorkCanvas("fill", w, h);
+    const tanC  = getWorkCanvas("tanaka", w, h);
+    const fCtx  = fillC.getContext("2d");
+    const tCtx  = tanC.getContext("2d");
+
+    fCtx.save(); clipToPitchRect(fCtx, vp, 0, 68, 70, 105);
+    tCtx.save(); clipToPitchRect(tCtx, vp, 0, 68, 70, 105);
+    renderSurfaceContoursOnLayers(fCtx, tCtx, vp, zNorth, tps.north.nx, tps.north.ny, 0, 68, 70, 105, limit, palette19, false, dpi);
+    fCtx.restore();
+    tCtx.restore();
+
+    fCtx.save(); clipToPitchRect(fCtx, vp, 0, 68, 0, 35);
+    tCtx.save(); clipToPitchRect(tCtx, vp, 0, 68, 0, 35);
+    renderSurfaceContoursOnLayers(fCtx, tCtx, vp, zSouth, tps.south.nx, tps.south.ny, 0, 68, 0, 35, limit, palette19, false, dpi);
+    fCtx.restore();
+    tCtx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = 0.70;
+    ctx.drawImage(fillC, 0, 0);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = 0.90;
+    ctx.drawImage(tanC, 0, 0);
+    ctx.restore();
+  }
+
   function renderFullImpactCanvas(canvas, tps, league, leagueMeta, player, palette19) {
     const W = 2160, H = 3240;
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
@@ -2093,63 +2581,10 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     }, false);
 
     // 2. Interior Base Pitch Lines (drawn BEFORE contours, matching ggplot2 alpha=0.5 layering)
-    // Center circle / halfway line
-    strokePitchSegment(ctx, vp, 0, 68, 52.5, 52.5, "#444444", 0.9 * LW_SCALE);
-    strokePitchArcPath(ctx, vp, 34, 52.5, 9.15, 0, 2 * Math.PI, 60, "#444444", 0.8 * LW_SCALE);
-    fillPitchDot(ctx, vp, 34, 52.5, 4.5, "#444444");
-
-    // North Penalty Boxes, Spot & Arc (ggplot2 geom_rect alpha only affects fill, leaving stroke opaque under 0.70 contour veil)
-    strokePitchRect(ctx, vp, 13.84, 54.16, 88.5, 105, "#444444", 0.8 * LW_SCALE, 1.0);
-    strokePitchRect(ctx, vp, 24.84, 43.16, 99.5, 105, "#444444", 0.8 * LW_SCALE, 1.0);
-    fillPitchDot(ctx, vp, 34, 94, 4.0, "#444444", 0.5);
-    strokePitchArcPath(ctx, vp, 34, 94, 9.15, 3.786, 5.638, 30, "#444444", 0.7 * LW_SCALE, 0.5);
-
-    // South Penalty Boxes, Spot & Arc
-    strokePitchRect(ctx, vp, 13.84, 54.16, 0, 16.5, "#444444", 0.8 * LW_SCALE, 1.0);
-    strokePitchRect(ctx, vp, 24.84, 43.16, 0, 5.5, "#444444", 0.8 * LW_SCALE, 1.0);
-    fillPitchDot(ctx, vp, 34, 11, 4.0, "#444444", 0.5);
-    strokePitchArcPath(ctx, vp, 34, 11, 9.15, 0.644, 2.498, 30, "#444444", 0.7 * LW_SCALE, 0.5);
+    drawFullPitchBaseMarkings(ctx, vp, LW_SCALE, 1.0, "#444444");
 
     // 3 & 4. Contours + Smooth Tanaka rendered onto offscreen buffers & composited cleanly
-    if (tps && tps.north && tps.south && player.spatial_idx >= 0) {
-      const sOff = player.spatial_idx * league.nHex;
-      const offCoefs = league.offHexFlat.subarray(sOff, sOff + league.nHex);
-      const defRaw   = league.defHexFlat.subarray(sOff, sOff + league.nHex);
-      const defCoefs = new Float32Array(league.nHex);
-      for (let i = 0; i < league.nHex; i++) defCoefs[i] = -defRaw[i];
-
-      const limit = Number(league.meta.spatial_limit) || 0.02;
-      const clampL = limit - 1e-6;
-      const zNorth = evaluateTpsMesh(tps.north, offCoefs, clampL, null, false);
-      const zSouth = evaluateTpsMesh(tps.south.mirroredFromNorth ? tps.north : tps.south, defCoefs, clampL, null, Boolean(tps.south.mirroredFromNorth));
-
-      const fillC = getWorkCanvas("fill", W, H);
-      const tanC  = getWorkCanvas("tanaka", W, H);
-      const fCtx  = fillC.getContext("2d");
-      const tCtx  = tanC.getContext("2d");
-
-      fCtx.save(); clipToPitchRect(fCtx, vp, 0, 68, 70, 105);
-      tCtx.save(); clipToPitchRect(tCtx, vp, 0, 68, 70, 105);
-      renderSurfaceContoursOnLayers(fCtx, tCtx, vp, zNorth, tps.north.nx, tps.north.ny, 0, 68, 70, 105, limit, palette19, false, 300);
-      fCtx.restore();
-      tCtx.restore();
-
-      fCtx.save(); clipToPitchRect(fCtx, vp, 0, 68, 0, 35);
-      tCtx.save(); clipToPitchRect(tCtx, vp, 0, 68, 0, 35);
-      renderSurfaceContoursOnLayers(fCtx, tCtx, vp, zSouth, tps.south.nx, tps.south.ny, 0, 68, 0, 35, limit, palette19, false, 300);
-      fCtx.restore();
-      tCtx.restore();
-
-      ctx.save();
-      ctx.globalAlpha = 0.70;
-      ctx.drawImage(fillC, 0, 0);
-      ctx.restore();
-
-      ctx.save();
-      ctx.globalAlpha = 0.90;
-      ctx.drawImage(tanC, 0, 0);
-      ctx.restore();
-    }
+    compositeNorthSouthTpsLayers(ctx, vp, W, H, tps, league, player, palette19, 300);
 
     // 5. Foreground Pitch Borders, Goals & Enclosed Scorecard (opaque alpha = 1.0)
     strokePitchRect(ctx, vp, 0, 68, 0, 105, "#444444", 0.9 * LW_SCALE);
@@ -2672,7 +3107,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     solveHungarianMinCost,
     solveBestXI,
     renderFullImpactCanvas,
-    renderHalfPitchCanvas
+    renderHalfPitchCanvas,
+    cleanOppName
   };
   if (typeof globalThis !== "undefined") {
     globalThis.__RAPM_TEST_API__ = TEST_API;
@@ -2695,26 +3131,40 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     activeTab: "profile",
     fontsReadyPromise: null,
     playerCombo: null,
+    cardCombo: null,
     // Tab 2 state
     warSortCol: null,
     warSortDir: "desc",
     warPage: 1,
     warFilteredCache: [],
-    // Tab 3 state
+    // Tab 3 Player Cards state
+    cardTheme: "light",
+    cardHitboxes: [],
+    clubBadgesMerged: null,
+    clubBadgesNorm: new Map(),
+    clubBadgesKey: new Map(),
+    clubBadgesStrip: new Map(),
+    logoImageCache: new Map(),
+    // Tab 4 Best XI state
     benchPage: 1,
     lastBestXi: null
   };
 
   function ensureFontsPromise() {
     if (!STATE.fontsReadyPromise) {
+      const NAME_SAMPLE = "AZ\u0106\u010C\u0110\u0141\u0143\u0145\u0158\u0160\u017D\u1EA6\u1EB0\u1ECA\u1ED4\u2019";
       const waitFonts = (document.fonts && document.fonts.ready)
         ? Promise.all([
+            document.fonts.load("800 60px Assistant").catch(() => {}),
             document.fonts.load("700 48px Assistant").catch(() => {}),
             document.fonts.load("400 26px Assistant").catch(() => {}),
+            document.fonts.load("800 60px 'Source Sans 3'", NAME_SAMPLE).catch(() => {}),
+            document.fonts.load("700 24px 'Source Sans 3'", NAME_SAMPLE).catch(() => {}),
+            document.fonts.load("600 22px 'Source Sans 3'", NAME_SAMPLE).catch(() => {}),
             document.fonts.ready
           ])
         : Promise.resolve();
-      const timeout = new Promise(res => setTimeout(res, 1200));
+      const timeout = new Promise(res => setTimeout(res, 1500));
       STATE.fontsReadyPromise = Promise.race([waitFonts, timeout]);
     }
     return STATE.fontsReadyPromise;
@@ -2747,12 +3197,12 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     return (STATE.manifest.leagues || []).find(l => l.id === STATE.activeLeagueId) || null;
   }
 
-  // Custom searchable combobox matching goalkeepers.qmd UX
-  function initPlayerCombobox(onChange) {
-    const hiddenEl = document.getElementById("prof_player_select");
-    const inputEl  = document.getElementById("prof_player_select_search");
-    const menuEl   = document.getElementById("prof_player_select_menu");
-    const wrapEl   = document.getElementById("wrap_prof_player_select");
+  // Custom searchable combobox shared by Tab 1 and Tab 3 (Player Cards)
+  function initSearchablePlayerCombo({ hiddenId, inputId, menuId, wrapId, onChange, formatSub }) {
+    const hiddenEl = document.getElementById(hiddenId);
+    const inputEl  = document.getElementById(inputId);
+    const menuEl   = document.getElementById(menuId);
+    const wrapEl   = document.getElementById(wrapId);
 
     const comboState = {
       items: [],
@@ -2776,7 +3226,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     function renderMenu(query) {
       const q = normSearch(query).trim();
       comboState.filtered = q
-        ? comboState.items.filter(p => p._norm.includes(q) || normSearch(p.team).includes(q))
+        ? comboState.items.filter(p => p._norm.includes(q) || normSearch(p.team).includes(q) || normSearch(p.role).includes(q))
         : comboState.items;
 
       menuEl.innerHTML = "";
@@ -2800,7 +3250,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         mainSpan.textContent = p.name;
         const subSpan = document.createElement("span");
         subSpan.className = "rapm-search-option-sub";
-        subSpan.textContent = p.team;
+        subSpan.textContent = formatSub ? formatSub(p) : p.team;
         row.appendChild(mainSpan);
         row.appendChild(subSpan);
         frag.appendChild(row);
@@ -2884,8 +3334,13 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     document.addEventListener("click", closeMenu);
 
     return {
-      setPlayers(list) {
+      setPlayers(list, preferredId = null) {
         comboState.items = list;
+        const pref = preferredId ? list.find(p => p.id === preferredId) : null;
+        if (pref) {
+          selectPlayer(pref.id, pref.name, false);
+          return;
+        }
         const kept = list.find(p => p.id === comboState.selectedId);
         if (kept) {
           selectPlayer(kept.id, kept.name, false);
@@ -2894,6 +3349,10 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
         } else {
           selectPlayer("", "", false);
         }
+      },
+      setSelected(id) {
+        const hit = comboState.items.find(p => p.id === id);
+        if (hit) selectPlayer(hit.id, hit.name, false);
       },
       getSelectedId() {
         return comboState.selectedId;
@@ -3269,7 +3728,1121 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  // --- TAB 3 RENDERING ---
+  // --- TAB 3: OUTFIELD PLAYER CARD ENGINE (2400 x 1500 HIGH-DPI CANVAS) ---
+  const CURATED_CLUB_BADGES = {
+    "Adelaide United": { logo: "logos/fm_675725.png", color: "#E30043" },
+    "Angel City FC": { logo: "logos/fm_1335914.png", color: "#E58B7B" },
+    "Arsenal": { logo: "logos/fm_258657.png", color: "#EF0107" },
+    "Aston Villa": { logo: "logos/fm_231494.png", color: "#670E36" },
+    "Bay FC": { logo: "logos/fm_1607273.png", color: "#1B2A4A" },
+    "Boston Legacy FC": { logo: "logos/fm_1795723.png", color: "#0A8754" },
+    "Brighton": { logo: "logos/fm_231505.png", color: "#0057B8" },
+    "Brisbane Roar FC": { logo: "logos/fm_675726.png", color: "#F26522" },
+    "Brooklyn FC": { logo: "logos/sofa_938778.png", color: "#1F2937" },
+    "Carolina Ascent": { logo: "logos/sofa_507682.png", color: "#7B3F77" },
+    "Carolina Ascent FC": { logo: "logos/sofa_507682.png", color: "#7B3F77" },
+    "Chelsea": { logo: "logos/fm_258661.png", color: "#034694" },
+    "Chelsea FC": { logo: "logos/fm_258661.png", color: "#034694" },
+    "Chicago Stars": { logo: "logos/fm_189393.png", color: "#1B75BC" },
+    "Dallas Trinity": { logo: "logos/sofa_938069.png", color: "#54052B" },
+    "Dallas Trinity FC": { logo: "logos/sofa_938069.png", color: "#54052B" },
+    "Denver Summit FC": { logo: "logos/fm_1795705.png", color: "#20604E" },
+    "Everton": { logo: "logos/fm_258663.png", color: "#003399" },
+    "Fort Lauderdale United": { logo: "logos/sofa_1041471.png", color: "#007A6E" },
+    "Gotham FC": { logo: "logos/fm_189397.png", color: "#008EA8" },
+    "NJ/NY Gotham FC": { logo: "logos/fm_189397.png", color: "#008EA8" },
+    "Houston Dash": { logo: "logos/fm_521233.png", color: "#FF6900" },
+    "Kansas City Current": { logo: "logos/fm_1237561.png", color: "#008B8B" },
+    "Lexington SC": { logo: "logos/sofa_465515.png", color: "#007A33" },
+    "Liverpool": { logo: "logos/fm_258665.png", color: "#C8102E" },
+    "London City Lionesses": { logo: "logos/fm_1075419.png", color: "#006B8F" },
+    "Manchester City": { logo: "logos/fm_231488.png", color: "#3A7CA5" },
+    "Manchester United": { logo: "logos/fm_954396.png", color: "#DA291C" },
+    "North Carolina Courage": { logo: "logos/fm_243295.png", color: "#9C8446" },
+    "OL Lyonnes": { logo: "logos/fm_394119.png", color: "#0E3C75" },
+    "Orlando Pride": { logo: "logos/fm_728922.png", color: "#633492" },
+    "Orlando Pride SC": { logo: "logos/fm_728922.png", color: "#633492" },
+    "Paris FC": { logo: "logos/fm_862893.png", color: "#0F1626" },
+    "Paris Saint-Germain": { logo: "logos/fm_294858.png", color: "#004170" },
+    "Portland Thorns": { logo: "logos/fm_433029.png", color: "#99242B" },
+    "Racing Louisville": { logo: "logos/fm_1237244.png", color: "#6B4C9A" },
+    "San Diego Wave FC": { logo: "logos/fm_1335917.png", color: "#D6246E" },
+    "Seattle Reign FC": { logo: "logos/fm_433031.png", color: "#2D476E" },
+    "Sporting JAX": { logo: "logos/sofa_1077193.png", color: "#0082B3" },
+    "Sporting Jacksonville": { logo: "logos/sofa_1077193.png", color: "#0082B3" },
+    "Tampa Bay Sun FC": { logo: "logos/sofa_1112821.png", color: "#C69214" },
+    "Tottenham Hotspur": { logo: "logos/fm_628117.png", color: "#132257" },
+    "Utah Royals": { logo: "logos/fm_923654.png", color: "#D49B1A" },
+    "Washington Spirit": { logo: "logos/fm_433030.png", color: "#1C2D42" },
+    "West Ham United": { logo: "logos/fm_231497.png", color: "#7A263A" }
+  };
+
+  function initCardBadgeRegistry(extraBadges) {
+    const merged = Object.assign({}, extraBadges || {}, CURATED_CLUB_BADGES);
+    STATE.clubBadgesMerged = merged;
+    STATE.clubBadgesNorm.clear();
+    STATE.clubBadgesKey.clear();
+    STATE.clubBadgesStrip.clear();
+    for (const [k, v] of Object.entries(merged)) {
+      const ns = normSearch(k);
+      if (ns && !STATE.clubBadgesNorm.has(ns)) STATE.clubBadgesNorm.set(ns, v);
+      const nk = normClubKey(k);
+      if (nk && !STATE.clubBadgesKey.has(nk)) STATE.clubBadgesKey.set(nk, v);
+      const st = stripClubAffix(k);
+      if (st && !STATE.clubBadgesStrip.has(st)) STATE.clubBadgesStrip.set(st, v);
+    }
+  }
+
+  function resolveCardClubBadge(teamName) {
+    if (!STATE.clubBadgesMerged) initCardBadgeRegistry(null);
+    if (!teamName) return { logo: null, color: "#00747A" };
+    if (Object.prototype.hasOwnProperty.call(STATE.clubBadgesMerged, teamName)) return STATE.clubBadgesMerged[teamName];
+    const ns = normSearch(teamName);
+    if (STATE.clubBadgesNorm.has(ns)) return STATE.clubBadgesNorm.get(ns);
+    const nk = normClubKey(teamName);
+    if (STATE.clubBadgesKey.has(nk)) return STATE.clubBadgesKey.get(nk);
+    const st = stripClubAffix(teamName);
+    if (st && STATE.clubBadgesStrip.has(st)) return STATE.clubBadgesStrip.get(st);
+    return { logo: null, color: "#00747A" };
+  }
+
+  function getLoadedCardLogo(logoPath, onReady) {
+    if (!logoPath) return null;
+    const entry = STATE.logoImageCache.get(logoPath);
+    if (entry) {
+      if (entry.status === "loaded") return entry.img;
+      if (entry.status === "loading" && onReady) entry.waiters.push(onReady);
+      return null;
+    }
+    const img = new Image();
+    const rec = { status: "loading", img, waiters: onReady ? [onReady] : [] };
+    STATE.logoImageCache.set(logoPath, rec);
+    img.onload = () => {
+      rec.status = "loaded";
+      const ws = rec.waiters.slice();
+      rec.waiters.length = 0;
+      ws.forEach(fn => fn());
+    };
+    img.onerror = () => {
+      rec.status = "error";
+      rec.waiters.length = 0;
+    };
+    img.src = logoPath;
+    return null;
+  }
+
+  const CARD_THEMES = {
+    light: {
+      bg: "#FFFFFF", cardBg: "#FFFFFF", cardBorder: "#DEE2E6", subBg: "#F8F9FA",
+      crestPlate: "#F8F9FA", crestBorder: "#DEE2E6", pitchPlate: "#FFFFFF",
+      ink: "#111111", inkSub: "#495057", inkMuted: "#6C757D",
+      rule: "#DEE2E6", ruleStrong: "#1D3549",
+      teal: "#00747A", crimson: "#B2182B",
+      trackBg: "#E9ECEF", needle: "#1D3549",
+      cqTealRamp: ["#A6D8DB", "#48A4A9", "#00747A", "#004247"],
+      cqCrimsonRamp: ["#F2BCC2", "#DC6B76", "#B2182B", "#67001F"]
+    },
+    dark: {
+      bg: "#1D3549", cardBg: "#1D3549", cardBorder: "#36536C", subBg: "#162A3B",
+      crestPlate: "#F4F5EF", crestBorder: "#36536C", pitchPlate: "#F6F7F2",
+      ink: "#EEEDCE", inkSub: "#C7D2D9", inkMuted: "#95AAB8",
+      rule: "#36536C", ruleStrong: "#EEEDCE",
+      teal: "#3FBAC2", crimson: "#E57363",
+      trackBg: "#28435B", needle: "#EEEDCE",
+      cqTealRamp: ["#B5E9EC", "#5FCBD2", "#1C8E96", "#005A60"],
+      cqCrimsonRamp: ["#F6C3BC", "#E57363", "#C43B3A", "#8A151B"]
+    }
+  };
+
+  const CARD_NAME_FONT = "'Source Sans 3', 'Assistant', sans-serif";
+  const POS_LONG_PLURAL = {
+    FWD: "Forwards",
+    MF: "Midfielders",
+    FB: "Fullbacks",
+    CB: "Center Backs"
+  };
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function fillStrokeRoundRect(ctx, x, y, w, h, r, fill, stroke, lw = 2) {
+    roundRectPath(ctx, x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); }
+  }
+
+  function fitTextFont(ctx, text, maxW, weight, startPx, minPx, family = "Assistant, sans-serif") {
+    let px = startPx;
+    while (px > minPx) {
+      ctx.font = `${weight} ${px}px ${family}`;
+      if (ctx.measureText(text).width <= maxW) break;
+      px -= 2;
+    }
+    ctx.font = `${weight} ${px}px ${family}`;
+    return px;
+  }
+
+  function truncateText(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    let t = text;
+    while (t.length > 2 && ctx.measureText(t + "\u2026").width > maxW) t = t.slice(0, -1);
+    return t + "\u2026";
+  }
+
+  function clubInitials(teamName) {
+    const words = String(teamName || "PL")
+      .replace(/\b(FC|WFC|AFC|SC|CF|W\.F\.C\.)\b/gi, "")
+      .trim().split(/\s+/).filter(Boolean);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return "PL";
+  }
+
+  function drawCardClubCrest(ctx, teamName, cx, cy, size, theme, onImageLoaded) {
+    const badge = resolveCardClubBadge(teamName);
+    const half = size * 0.5;
+    const img = badge.logo ? getLoadedCardLogo(badge.logo, onImageLoaded) : null;
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      fillStrokeRoundRect(ctx, cx - half, cy - half, size, size, 2, theme.crestPlate, theme.crestBorder, 1.5);
+      const pad = size * 0.13;
+      const box = size - pad * 2;
+      const ratio = Math.min(box / img.naturalWidth, box / img.naturalHeight);
+      const dw = img.naturalWidth * ratio, dh = img.naturalHeight * ratio;
+      ctx.drawImage(img, cx - dw * 0.5, cy - dh * 0.5, dw, dh);
+      return badge.color;
+    }
+
+    fillStrokeRoundRect(ctx, cx - half, cy - half, size, size, 2, theme.subBg, theme.cardBorder, 1.5);
+    ctx.save();
+    const sw = size * 0.62, sh = size * 0.68;
+    const sx = cx - sw * 0.5, sy = cy - sh * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy + 6);
+    ctx.lineTo(sx + sw, sy + 6);
+    ctx.lineTo(sx + sw, sy + sh * 0.58);
+    ctx.quadraticCurveTo(sx + sw, sy + sh * 0.88, cx, sy + sh);
+    ctx.quadraticCurveTo(sx, sy + sh * 0.88, sx, sy + sh * 0.58);
+    ctx.closePath();
+    ctx.fillStyle = badge.color || "#1D3549";
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = theme.cardBorder;
+    ctx.stroke();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 ${Math.round(size * 0.29)}px Assistant, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(clubInitials(teamName), cx, cy + 1);
+    ctx.restore();
+    return badge.color;
+  }
+
+  function getMatchXgdRms(league) {
+    if (Number.isFinite(league._matchXgdRms)) return league._matchXgdRms;
+    const ml = league.matchLog;
+    let sumSq = 0, n = 0;
+    if (ml && Array.isArray(ml.m)) {
+      for (let i = 0; i < ml.m.length; i++) {
+        if (ml.m[i] < 30) continue;
+        const xgd = ml.f[i] - ml.a[i];
+        if (!Number.isFinite(xgd)) continue;
+        sumSq += xgd * xgd;
+        n++;
+      }
+    }
+    const rms = n > 0 ? Math.sqrt(sumSq / n) : 0.90;
+    league._matchXgdRms = (Number.isFinite(rms) && rms > 0.1) ? rms : 0.90;
+    return league._matchXgdRms;
+  }
+
+  function getPlayerMatchRows(league, player) {
+    const ml = league.matchLog;
+    if (!ml || !player || !player.ml_len) return [];
+    const off = player.ml_off || 0;
+    const len = player.ml_len || 0;
+    const out = new Array(len);
+    let cum = 0;
+    for (let i = 0; i < len; i++) {
+      const idx = off + i;
+      const d = ml.d[idx] || "";
+      const opp = cleanOppName(ml.teams[ml.o[idx]] || "Unknown");
+      const m = Number(ml.m[idx]) || 0;
+      const f = Number(ml.f[idx]) || 0;
+      const a = Number(ml.a[idx]) || 0;
+      const xgd = f - a;
+      cum += xgd;
+      out[i] = {
+        seq: i + 1,
+        d,
+        df: d ? formatActivityDate(d, "short", d) : "Unknown Date",
+        opp,
+        m,
+        f,
+        a,
+        xgd,
+        cumXgd: cum
+      };
+    }
+    return out;
+  }
+
+  function computeCardBenchmark(league, player) {
+    if (!league._cardBenchCache) league._cardBenchCache = {};
+    const posKey = player.pos || "MF";
+    let cache = league._cardBenchCache[posKey];
+    if (!cache) {
+      const allQual = league.players.filter(p => p.role !== "Goalkeeper" && p.mins >= 450 && p.spatial_idx >= 0);
+      const posQual = allQual.filter(p => p.pos === posKey);
+      const cohort = posQual.length >= 5 ? posQual : allQual;
+      const posPlural = POS_LONG_PLURAL[posKey] || "Outfielders";
+      const netSorted = [...cohort].sort((a, b) => b.net - a.net);
+      const warSorted = [...cohort].sort((a, b) => (b.war ?? -999) - (a.war ?? -999));
+
+      const statKeys = [
+        "war", "net", "off", "def", "on_xgd_p90", "xgd_cons_pct",
+        "npxg_xa_p90", "npxg_p90", "xa_p90", "box_sh_p90", "cc_p90",
+        "pass_p90", "padj_bw_p90", "padj_rec_p90", "padj_ti_p90"
+      ];
+      const stats = {};
+      statKeys.forEach(k => {
+        const vals = [];
+        for (let i = 0; i < cohort.length; i++) {
+          const v = cohort[i][k];
+          if (v !== null && v !== undefined && Number.isFinite(v)) vals.push(v);
+        }
+        if (vals.length === 0) {
+          stats[k] = { vals: [], mean: null, rms: 1, avgPctl: 50 };
+          return;
+        }
+        let s = 0;
+        for (let i = 0; i < vals.length; i++) s += vals[i];
+        const mean = s / vals.length;
+        let sq = 0;
+        for (let i = 0; i < vals.length; i++) {
+          const d = vals[i] - mean;
+          sq += d * d;
+        }
+        const rms = Math.max(1e-4, Math.sqrt(sq / vals.length));
+        stats[k] = {
+          vals,
+          mean,
+          rms,
+          avgPctl: ecdfPercentile(vals, mean)
+        };
+      });
+
+      cache = { cohort, cohortSize: cohort.length, posPlural, netSorted, warSorted, stats };
+      league._cardBenchCache[posKey] = cache;
+    }
+
+    const qualified = player.mins >= 450 && player.role !== "Goalkeeper";
+    const netRankIdx = cache.netSorted.findIndex(p => p.id === player.id);
+    const warRankIdx = cache.warSorted.findIndex(p => p.id === player.id);
+    const netPctl = cache.stats.net.vals.length > 0 ? ecdfPercentile(cache.stats.net.vals, player.net) : 50;
+
+    return {
+      qualified,
+      cohortSize: cache.cohortSize,
+      posPlural: cache.posPlural,
+      netRank: netRankIdx >= 0 ? netRankIdx + 1 : null,
+      warRank: warRankIdx >= 0 ? warRankIdx + 1 : null,
+      netPctl,
+      stats: cache.stats
+    };
+  }
+
+  function getCardMetricSpecs(player, league) {
+    const hasXa = Boolean(league.meta && league.meta.has_xa && player.npxg_xa_p90 !== null);
+    const npxgStr = player.npxg_p90 !== null ? player.npxg_p90.toFixed(2) : "0.00";
+    const xaSub = (hasXa && player.xa_p90 !== null)
+      ? `Key passes /90 (${player.xa_p90.toFixed(2)} xA/90)`
+      : "Key passes leading to shots /90";
+
+    const core = [
+      hasXa
+        ? {
+            key: "npxg_xa_p90",
+            title: "Expected Goal Involvement",
+            sub: `npxG ${npxgStr} + xA ${player.xa_p90 !== null ? player.xa_p90.toFixed(2) : "0.00"} per 90`,
+            fmt: v => `${v.toFixed(2)} /90`
+          }
+        : {
+            key: "npxg_p90",
+            title: "Non-Penalty xG (npxG)",
+            sub: "Shot quality created /90 (xA N/A)",
+            fmt: v => `${v.toFixed(2)} /90`
+          },
+      {
+        key: "pass_p90",
+        title: "Passing Volume",
+        sub: player.pass_sh !== null
+          ? `Accurate passes /90 (${player.pass_sh.toFixed(1)}% team share)`
+          : "Accurate passes per 90",
+        fmt: v => `${v.toFixed(1)} /90`
+      },
+      {
+        key: "padj_bw_p90",
+        title: "PAdj Ball Wins",
+        sub: "Rec + Tkl + Int /90 (50% opp. poss.)",
+        fmt: v => `${v.toFixed(2)} /90`
+      }
+    ];
+
+    const pos = player.pos || "MF";
+    let specific;
+    if (pos === "FWD") {
+      specific = [
+        hasXa
+          ? { key: "npxg_p90", title: "Non-Penalty xG", sub: "Individual chance quality /90", fmt: v => `${v.toFixed(2)} /90` }
+          : { key: "off", title: "Offensive RAPM", sub: "11v11 offensive xGF added /90", fmt: v => formatSigned(v, 3) },
+        { key: "box_sh_p90", title: "Penalty Box Shots", sub: "Non-penalty box attempts /90", fmt: v => `${v.toFixed(2)} /90` },
+        { key: "cc_p90", title: "Chances Created", sub: xaSub, fmt: v => `${v.toFixed(2)} /90` }
+      ];
+    } else if (pos === "MF") {
+      specific = [
+        { key: "cc_p90", title: "Chances Created", sub: xaSub, fmt: v => `${v.toFixed(2)} /90` },
+        { key: "npxg_p90", title: "Non-Penalty xG", sub: "Goal-scoring threat /90", fmt: v => `${v.toFixed(2)} /90` },
+        { key: "padj_ti_p90", title: "PAdj Disruptions", sub: "Tackles + Int /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` }
+      ];
+    } else if (pos === "FB") {
+      specific = [
+        { key: "cc_p90", title: "Chances Created", sub: xaSub, fmt: v => `${v.toFixed(2)} /90` },
+        { key: "padj_rec_p90", title: "PAdj Recoveries", sub: "Loose-ball regains /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` },
+        { key: "def", title: "Defensive RAPM", sub: "11v11 opp. xGA suppressed /90 (+ = good)", fmt: v => formatSigned(v, 3) }
+      ];
+    } else {
+      specific = [
+        { key: "def", title: "Defensive RAPM", sub: "11v11 opp. xGA suppressed /90 (+ = good)", fmt: v => formatSigned(v, 3) },
+        { key: "padj_rec_p90", title: "PAdj Recoveries", sub: "Loose-ball regains /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` },
+        { key: "padj_ti_p90", title: "PAdj Disruptions", sub: "Tackles + Int /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` }
+      ];
+    }
+
+    return { core, specific };
+  }
+
+  function getCardDivergingColor(diff, sd, theme) {
+    const d = Number(diff);
+    if (!Number.isFinite(d)) return theme.trackBg;
+    const s = (Number.isFinite(sd) && sd > 1e-6) ? sd : 1;
+    const intensity = Math.max(0, Math.min(1, 2 * pnorm(Math.abs(d), 0, s) - 1));
+    const ramp = d >= 0 ? theme.cqTealRamp : theme.cqCrimsonRamp;
+    return interpolateHexRamp(ramp, intensity);
+  }
+
+  function getCardKpiColor(diff, sd, theme) {
+    const d = Number(diff);
+    if (!Number.isFinite(d) || !Number.isFinite(sd) || Math.abs(d) <= 0.25 * sd) return theme.ink;
+    return d > 0 ? theme.teal : theme.crimson;
+  }
+
+  function drawEmbeddedSpatialPitch(ctx, box, tps, league, leagueMeta, player, palette19, theme, bench) {
+    const { x, y, w, h } = box;
+    fillStrokeRoundRect(ctx, x, y, w, h, 4, theme.pitchPlate, theme.cardBorder, 1.5);
+
+    const vp = makeBoxViewportMapper(x, y, w, h, {
+      xMin: -1.5, xMax: 69.5, yMin: -2.0, yMax: 107.0,
+      marginTop: 18, marginBottom: 18, marginX: 18
+    }, false);
+
+    const lwRef = 5.2 * (vp.pxPerM / 27.0);
+    ctx.save();
+    roundRectPath(ctx, x + 1, y + 1, w - 2, h - 2, 3);
+    ctx.clip();
+
+    drawFullPitchBaseMarkings(ctx, vp, lwRef, 0.45, "#444444");
+    compositeNorthSouthTpsLayers(ctx, vp, 2400, 1500, tps, league, player, palette19, 130);
+
+    // Pitch frame & goals
+    strokePitchRect(ctx, vp, 0, 68, 0, 105, "#444444", 0.9 * lwRef);
+    fillPitchRect(ctx, vp, 30.34, 37.66, 105, 106.4, "#333333", "#333333", 1.5);
+    fillPitchRect(ctx, vp, 30.34, 37.66, -1.4, 0, "#333333", "#333333", 1.5);
+
+    // Enclosed Scorecard [0, 68] x [36.0, 69.0]
+    fillPitchRect(ctx, vp, 0, 68, 36.0, 69.0, "#FFFFFF");
+    strokePitchSegment(ctx, vp, 0, 68, 69.0, 69.0, "#444444", 0.9 * lwRef);
+    strokePitchSegment(ctx, vp, 0, 68, 36.0, 36.0, "#444444", 0.9 * lwRef);
+    strokePitchSegment(ctx, vp, 0, 0, 0, 105, "#444444", 0.9 * lwRef);
+    strokePitchSegment(ctx, vp, 68, 68, 0, 105, "#444444", 0.9 * lwRef);
+
+    fillPitchRect(ctx, vp, 0, 68, 66.2, 69.0, "#00747A");
+    fillPitchRect(ctx, vp, 0, 68, 36.0, 38.8, "#1D3549");
+
+    const pct = computePlayerPercentiles(league, player);
+    const shortLg = leagueMeta ? leagueMeta.short : (league.meta.label || "League");
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 15px Assistant, sans-serif";
+    ctx.fillText("ATTACKING THIRD   \u2022   OFFENSIVE THREAT", vp.xPx(34), vp.yPx(67.6));
+    ctx.fillText("DEFENSIVE THIRD   \u2022   THREAT SUPPRESSION", vp.xPx(34), vp.yPx(37.4));
+
+    ctx.fillStyle = player.net >= 0 ? "#00747A" : "#B2182B";
+    ctx.font = "800 36px Assistant, sans-serif";
+    ctx.fillText(`${formatSigned(player.net, 3)} Net xG/90`, vp.xPx(34), vp.yPx(62.4));
+
+    ctx.fillStyle = "#495057";
+    ctx.font = "700 18px Assistant, sans-serif";
+    ctx.fillText(`${getOrdinalSuffix(bench.netPctl)} Pctl Among ${shortLg} ${bench.posPlural}`, vp.xPx(34), vp.yPx(57.8));
+
+    strokePitchSegment(ctx, vp, 6, 62, 54.6, 54.6, "#E5E7EB", 1.2);
+    strokePitchSegment(ctx, vp, 34, 34, 40.6, 53.2, "#E5E7EB", 1.2);
+
+    ctx.fillStyle = "#6C757D";
+    ctx.font = "800 15px Assistant, sans-serif";
+    ctx.fillText("OFFENSIVE THREAT", vp.xPx(17), vp.yPx(51.4));
+    ctx.fillText("DEFENSIVE SUPPRESSION", vp.xPx(51), vp.yPx(51.4));
+
+    ctx.fillStyle = "#111111";
+    ctx.font = "800 26px Assistant, sans-serif";
+    ctx.fillText(`${formatSigned(player.off, 3)} xGF/90`, vp.xPx(17), vp.yPx(46.8));
+    ctx.fillText(`${formatSigned(-player.def, 3)} xGA/90`, vp.xPx(51), vp.yPx(46.8));
+
+    ctx.fillStyle = "#00747A";
+    ctx.font = "700 17px Assistant, sans-serif";
+    ctx.fillText(`${getOrdinalSuffix(pct.offPos)} Pctl`, vp.xPx(17), vp.yPx(42.2));
+    ctx.fillText(`${getOrdinalSuffix(pct.defPos)} Pctl`, vp.xPx(51), vp.yPx(42.2));
+
+    ctx.restore();
+
+    // Spatial scale gradient bar below pitch frame
+    const legX = x + 110, legW = w - 220, legY = y + h + 22, legH = 12;
+    const spLimit = Number(league.meta.spatial_limit) || 0.02;
+    const grad = ctx.createLinearGradient(legX, 0, legX + legW, 0);
+    if (palette19 && palette19.length >= 3) {
+      for (let i = 0; i < palette19.length; i++) {
+        grad.addColorStop(i / (palette19.length - 1), palette19[i]);
+      }
+    }
+    ctx.save();
+    ctx.fillStyle = grad;
+    ctx.fillRect(legX, legY, legW, legH);
+    ctx.strokeStyle = theme.cardBorder;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(legX, legY, legW, legH);
+
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = theme.inkSub;
+    ctx.font = "700 15px Assistant, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(`\u2212${spLimit.toFixed(3)}`, legX - 10, legY + legH * 0.5);
+    ctx.textAlign = "left";
+    ctx.fillText(`+${spLimit.toFixed(3)}`, legX + legW + 10, legY + legH * 0.5);
+    ctx.restore();
+  }
+
+  function renderOutfieldCardCanvas(canvas, league, leagueMeta, player) {
+    if (!canvas || !league || !player) return;
+    const theme = CARD_THEMES[STATE.cardTheme] || CARD_THEMES.light;
+    const W = 2400, H = 1500;
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const ctx = canvas.getContext("2d");
+    STATE.cardHitboxes = [];
+
+    const bench = computeCardBenchmark(league, player);
+    const shortLg = leagueMeta ? leagueMeta.short : (league.meta.label || "League");
+    const capEl = document.getElementById("card_cohort_caption");
+    if (capEl) {
+      capEl.textContent = `Benchmark: ${shortLg} ${bench.posPlural} (${bench.cohortSize} qualified 450+ min)`;
+    }
+
+    // 1. Background + Top Club Accent Stripe
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const crestTeam = (player.team && player.team !== "Unknown") ? player.team : (player.nt || "Club");
+    const clubBadge = resolveCardClubBadge(crestTeam);
+    ctx.fillStyle = clubBadge.color || theme.teal;
+    ctx.fillRect(0, 0, W, 10);
+
+    const redrawSafe = () => requestAnimationFrame(() => drawActiveOutfieldCard());
+    drawCardClubCrest(ctx, crestTeam, 124, 116, 120, theme, redrawSafe);
+
+    // 2. Masthead (y: 44..198)
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    const nameUpper = player.name.toUpperCase();
+    fitTextFont(ctx, nameUpper, 1260, 800, 60, 36, CARD_NAME_FONT);
+    ctx.fillStyle = theme.ink;
+    ctx.fillText(nameUpper, 212, 110);
+
+    const metaParts = [];
+    if (player.team && player.team !== "Unknown") {
+      metaParts.push(`CLUB: ${player.team.toUpperCase()} (${shortLg.toUpperCase()})`);
+    }
+    if (player.nt) {
+      metaParts.push(`NATIONAL TEAM: ${player.nt.toUpperCase()}`);
+    }
+    metaParts.push(player.role.toUpperCase());
+    if (player.age !== null && Number.isFinite(player.age)) metaParts.push(`AGE ${Math.round(player.age)}`);
+    metaParts.push(`${Math.round(player.mins).toLocaleString("en-US")} MINS`);
+    if (player.matches > 0) metaParts.push(`${player.matches} ${plural(player.matches, "MATCH", "MATCHES")}`);
+
+    const metaSep = "   \u2022   ";
+    const metaStr = metaParts.join(metaSep);
+    ctx.fillStyle = theme.inkSub;
+    fitTextFont(ctx, metaStr, 1340, 600, 22, 15, "Assistant, sans-serif");
+    ctx.fillText(truncateText(ctx, metaStr, 1340), 212, 152);
+    ctx.restore();
+
+    // Right Masthead
+    ctx.save();
+    ctx.textAlign = "right";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = theme.teal;
+    ctx.font = "800 20px Assistant, sans-serif";
+    ctx.fillText("WOSO.LIVE", 2336, 68);
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = "800 38px Assistant, sans-serif";
+    ctx.fillText("PLAYER CARD", 2336, 110);
+
+    const rankStr = bench.qualified && bench.netRank !== null
+      ? `${getOrdinalSuffix(bench.netPctl)} Percentile   \u2022   #${bench.netRank} of ${bench.cohortSize} ${bench.posPlural} in ${shortLg}`
+      : `Unqualified (<450 min)   \u2022   ${bench.posPlural}`;
+    ctx.font = "700 22px Assistant, sans-serif";
+    ctx.fillStyle = bench.qualified
+      ? (bench.netPctl >= 50 ? theme.teal : theme.crimson)
+      : theme.inkSub;
+    ctx.fillText(truncateText(ctx, rankStr, 780), 2336, 152);
+    ctx.restore();
+
+    // Header & vertical split hairlines
+    ctx.strokeStyle = theme.ruleStrong;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(64, 198);
+    ctx.lineTo(2336, 198);
+    ctx.stroke();
+
+    ctx.strokeStyle = theme.rule;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(960, 222);
+    ctx.lineTo(960, 1412);
+    ctx.stroke();
+
+    // 3. LEFT COLUMN: UNIFIED SPATIAL RAPM (x: 64..932)
+    ctx.save();
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillStyle = theme.inkMuted;
+    ctx.font = "800 20px Assistant, sans-serif";
+    ctx.fillText("UNIFIED SPATIAL RAPM", 64, 248);
+    ctx.textAlign = "right";
+    ctx.font = "600 18px Assistant, sans-serif";
+    ctx.fillText("11V11 ISOLATED IMPACT", 932, 248);
+    ctx.restore();
+
+    drawEmbeddedSpatialPitch(
+      ctx,
+      { x: 64, y: 266, w: 868, h: 1102 },
+      STATE.tps,
+      league,
+      leagueMeta,
+      player,
+      STATE.palette19,
+      theme,
+      bench
+    );
+
+    // 4. RIGHT COLUMN BAND 1: VALUE & IMPACT LEDGER (x: 988..2336, y: 220..448)
+    const rpX = 988, rpW = 1348;
+    ctx.save();
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillStyle = theme.inkMuted;
+    ctx.font = "800 20px Assistant, sans-serif";
+    ctx.fillText("VALUE & IMPACT LEDGER", rpX, 248);
+    ctx.textAlign = "right";
+    ctx.font = "600 18px Assistant, sans-serif";
+    ctx.fillText(`BENCHMARK: ${shortLg.toUpperCase()} ${bench.posPlural.toUpperCase()} AVG`, rpX + rpW, 248);
+
+    const podW = rpW / 4;
+    ctx.strokeStyle = theme.rule;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let k = 1; k <= 3; k++) {
+      const pxLine = rpX + podW * k;
+      ctx.moveTo(pxLine, 274);
+      ctx.lineTo(pxLine, 428);
+    }
+    ctx.moveTo(rpX, 448);
+    ctx.lineTo(rpX + rpW, 448);
+    ctx.stroke();
+
+    const sWar = bench.stats.war;
+    const sNet = bench.stats.net;
+    const sXgd = bench.stats.on_xgd_p90;
+    const sCon = bench.stats.xgd_cons_pct;
+
+    const ledgerPods = [
+      {
+        label: "WINS ABOVE REPL. (WAR)",
+        hero: player.war !== null ? player.war.toFixed(2) : "\u2014",
+        col: (player.war !== null && sWar.mean !== null) ? getCardKpiColor(player.war - sWar.mean, sWar.rms, theme) : theme.ink,
+        sub1: player.par !== null
+          ? `PAR: ${formatSigned(player.par, 1)}  \u2022  WAR/30: ${player.war_p30 !== null ? player.war_p30.toFixed(2) : "N/A"}`
+          : "Sample below WAR threshold",
+        sub2: bench.warRank !== null && sWar.mean !== null
+          ? `#${bench.warRank} ${bench.posPlural}  \u2022  Pos Avg: ${sWar.mean.toFixed(2)}`
+          : ""
+      },
+      {
+        label: "NET RAPM / 90",
+        hero: formatSigned(player.net, 3),
+        col: sNet.mean !== null ? getCardKpiColor(player.net - sNet.mean, sNet.rms, theme) : theme.ink,
+        sub1: `Off: ${formatSigned(player.off, 3)}  \u2022  Def: ${formatSigned(player.def, 3)}`,
+        sub2: sNet.mean !== null
+          ? `${getOrdinalSuffix(bench.netPctl)} Pctl  \u2022  Pos Avg: ${formatSigned(sNet.mean, 3)}`
+          : ""
+      },
+      {
+        label: "ON-PITCH xGD / 90",
+        hero: player.on_xgd_p90 !== null ? formatSigned(player.on_xgd_p90, 2) : "\u2014",
+        col: (player.on_xgd_p90 !== null && sXgd.mean !== null) ? getCardKpiColor(player.on_xgd_p90 - sXgd.mean, sXgd.rms, theme) : theme.ink,
+        sub1: (player.on_xgf_p90 !== null && player.on_xga_p90 !== null)
+          ? `${player.on_xgf_p90.toFixed(2)} xGF \u2212 ${player.on_xga_p90.toFixed(2)} xGA`
+          : "Stint data unavailable",
+        sub2: (player.gar !== null && player.gaa !== null)
+          ? `GAR: ${formatSigned(player.gar, 1)}  \u2022  GAA: ${formatSigned(player.gaa, 1)}`
+          : (sXgd.mean !== null ? `Pos Avg: ${formatSigned(sXgd.mean, 2)}` : "")
+      },
+      {
+        label: "MATCH CONSISTENCY",
+        hero: player.xgd_cons_pct !== null ? `${player.xgd_cons_pct.toFixed(1)}%` : "\u2014",
+        col: (player.xgd_cons_pct !== null && sCon.mean !== null) ? getCardKpiColor(player.xgd_cons_pct - sCon.mean, sCon.rms, theme) : theme.ink,
+        sub1: player.elig_m > 0
+          ? `${player.pos_m} of ${player.elig_m} ${plural(player.elig_m, "Match", "Matches")} > 0 xGD`
+          : "No 30+ min appearances",
+        sub2: sCon.mean !== null ? `${bench.posPlural} Avg: ${sCon.mean.toFixed(1)}%` : ""
+      }
+    ];
+
+    ctx.textAlign = "left";
+    ledgerPods.forEach((pod, idx) => {
+      const px0 = rpX + idx * podW + (idx === 0 ? 0 : 22);
+      const maxPodW = podW - (idx === 0 ? 18 : 26);
+      ctx.fillStyle = theme.inkMuted;
+      ctx.font = "700 16px Assistant, sans-serif";
+      ctx.fillText(truncateText(ctx, pod.label, maxPodW), px0, 298);
+
+      ctx.fillStyle = pod.col;
+      ctx.font = "800 46px Assistant, sans-serif";
+      ctx.fillText(pod.hero, px0, 354);
+
+      ctx.fillStyle = theme.inkSub;
+      ctx.font = "600 18px Assistant, sans-serif";
+      ctx.fillText(truncateText(ctx, pod.sub1, maxPodW), px0, 392);
+
+      if (pod.sub2) {
+        ctx.fillStyle = theme.inkMuted;
+        ctx.font = "600 17px Assistant, sans-serif";
+        ctx.fillText(truncateText(ctx, pod.sub2, maxPodW), px0, 419);
+      }
+    });
+    ctx.restore();
+
+    // 5. RIGHT COLUMN BAND 2: REPEATABLE WIN-DRIVING METRICS (x: 988..2336, y: 472..934)
+    ctx.save();
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillStyle = theme.inkMuted;
+    ctx.font = "800 20px Assistant, sans-serif";
+    ctx.fillText("REPEATABLE WIN-DRIVING METRICS", rpX, 496);
+    ctx.textAlign = "right";
+    ctx.font = "600 18px Assistant, sans-serif";
+    ctx.fillText(`BAR = POSITIONAL PCTL   \u2022   NEEDLE = ${bench.posPlural.toUpperCase()} AVG`, rpX + rpW, 496);
+
+    const specs = getCardMetricSpecs(player, league);
+    const subColW = (rpW - 44) * 0.5;
+    const colsMeta = [
+      { x: rpX, w: subColW, hdr: "ALL-POSITION CORE", hdrCol: theme.teal, items: specs.core },
+      { x: rpX + subColW + 44, w: subColW, hdr: `POSITION-SPECIFIC: ${bench.posPlural.toUpperCase()}`, hdrCol: theme.inkSub, items: specs.specific }
+    ];
+
+    colsMeta.forEach((cm) => {
+      ctx.textAlign = "left";
+      ctx.fillStyle = cm.hdrCol;
+      ctx.font = "800 16px Assistant, sans-serif";
+      ctx.fillText(cm.hdr, cm.x, 526);
+
+      cm.items.forEach((spec, rIdx) => {
+        const ty = 562 + rIdx * 124;
+        const val = player[spec.key];
+        const stObj = bench.stats[spec.key] || { vals: [], mean: null, rms: 1, avgPctl: 50 };
+        const hasVal = val !== null && val !== undefined && Number.isFinite(val);
+        const hasMean = stObj.mean !== null && Number.isFinite(stObj.mean);
+        const pctl = (hasVal && stObj.vals.length > 0) ? ecdfPercentile(stObj.vals, val) : null;
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = theme.ink;
+        ctx.font = "700 21px Assistant, sans-serif";
+        ctx.fillText(truncateText(ctx, spec.title, cm.w - 190), cm.x, ty);
+
+        ctx.fillStyle = theme.inkMuted;
+        ctx.font = "600 16px Assistant, sans-serif";
+        ctx.fillText(truncateText(ctx, spec.sub, cm.w - 190), cm.x, ty + 23);
+
+        ctx.textAlign = "right";
+        if (hasVal) {
+          const valStr = spec.fmt(val);
+          const pctlStr = pctl !== null ? ` (${getOrdinalSuffix(pctl)})` : "";
+          ctx.fillStyle = theme.inkSub;
+          ctx.font = "600 17px Assistant, sans-serif";
+          const pW = ctx.measureText(pctlStr).width;
+          ctx.fillText(pctlStr, cm.x + cm.w, ty);
+
+          ctx.fillStyle = theme.ink;
+          ctx.font = "800 25px Assistant, sans-serif";
+          ctx.fillText(valStr, cm.x + cm.w - pW, ty);
+
+          if (hasMean) {
+            const diff = val - stObj.mean;
+            const dCol = diff >= 0 ? theme.teal : theme.crimson;
+            const dPrefix = spec.key === "off" || spec.key === "def" ? formatSigned(diff, 3) : formatSigned(diff, 2);
+            ctx.fillStyle = dCol;
+            ctx.font = "700 17px Assistant, sans-serif";
+            ctx.fillText(`${dPrefix} vs Avg`, cm.x + cm.w, ty + 23);
+          }
+        } else {
+          ctx.fillStyle = theme.inkMuted;
+          ctx.font = "700 20px Assistant, sans-serif";
+          ctx.fillText("N/A", cm.x + cm.w, ty);
+        }
+
+        const by = ty + 35, barH = 26;
+        ctx.fillStyle = theme.trackBg;
+        ctx.fillRect(cm.x, by, cm.w, barH);
+
+        if (hasVal && pctl !== null && pctl > 0) {
+          const fw = Math.max(8, cm.w * (pctl / 100));
+          const barCol = hasMean ? getCardDivergingColor(val - stObj.mean, stObj.rms, theme) : theme.teal;
+          ctx.fillStyle = barCol;
+          ctx.fillRect(cm.x, by, fw, barH);
+        }
+
+        if (hasMean) {
+          const avgPctl = stObj.avgPctl;
+          const nx = cm.x + cm.w * (Math.max(0, Math.min(100, avgPctl)) / 100);
+          if (pctl !== null && pctl > avgPctl) {
+            ctx.strokeStyle = theme.bg;
+            ctx.lineWidth = 5.5;
+            ctx.beginPath();
+            ctx.moveTo(nx, by);
+            ctx.lineTo(nx, by + barH);
+            ctx.stroke();
+          }
+          ctx.strokeStyle = theme.needle;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(nx, by - 6);
+          ctx.lineTo(nx, by + barH + 6);
+          ctx.stroke();
+
+          ctx.fillStyle = theme.inkSub;
+          ctx.font = "700 15px Assistant, sans-serif";
+          ctx.textAlign = nx > cm.x + cm.w - 86 ? "right" : (nx < cm.x + 86 ? "left" : "center");
+          ctx.textBaseline = "top";
+          const avgFmt = spec.fmt(stObj.mean).replace(" /90", "");
+          ctx.fillText(`Avg: ${avgFmt}`, nx, by + barH + 8);
+        }
+
+        STATE.cardHitboxes.push({
+          x: cm.x, y: by - 8, w: cm.w, h: barH + 22,
+          text: hasVal
+            ? `<b>${escapeHtml(spec.title)}</b><br>Value: <b>${escapeHtml(spec.fmt(val))}</b> (${pctl !== null ? getOrdinalSuffix(pctl) + " Percentile" : "Unranked"})` +
+              (hasMean ? `<br>${escapeHtml(bench.posPlural)} Avg: ${escapeHtml(spec.fmt(stObj.mean))}` : "")
+            : `<b>${escapeHtml(spec.title)}</b><br>Data unavailable in this league`
+        });
+      });
+    });
+
+    ctx.strokeStyle = theme.rule;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(rpX, 932);
+    ctx.lineTo(rpX + rpW, 932);
+    ctx.stroke();
+    ctx.restore();
+
+    // 6. RIGHT COLUMN BAND 3: GAME-BY-GAME ON-PITCH xG DIFFERENTIAL (x: 988..2336, y: 954..1414)
+    const brX = rpX, brY = 954, brW = rpW, brH = 460;
+    const mRows = getPlayerMatchRows(league, player);
+    const matchXgdRms = getMatchXgdRms(league);
+    let bestM = null, worstM = null, maxAbsM = 1.5;
+    mRows.forEach(m => {
+      if (!bestM || m.xgd > bestM.xgd) bestM = m;
+      if (!worstM || m.xgd < worstM.xgd) worstM = m;
+      if (Math.abs(m.xgd) > maxAbsM) maxAbsM = Math.abs(m.xgd);
+    });
+    const yBound = Math.ceil(maxAbsM * 1.15 * 2) / 2;
+    const validDates = mRows.filter(m => m.d).map(m => m.df);
+    const spanStr = validDates.length >= 2
+      ? `${validDates[0]} \u2013 ${validDates[validDates.length - 1]}`
+      : (validDates.length === 1 ? validDates[0] : "Date Range Unavailable");
+
+    ctx.save();
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillStyle = theme.inkMuted;
+    ctx.font = "800 20px Assistant, sans-serif";
+    ctx.fillText("GAME-BY-GAME ON-PITCH xG DIFFERENTIAL", brX, brY + 26);
+
+    ctx.textAlign = "right";
+    ctx.font = "600 18px Assistant, sans-serif";
+    const posXgdCount = mRows.filter(m => m.xgd > 0).length;
+    ctx.fillText(`${mRows.length} ${plural(mRows.length, "APPEARANCE", "APPEARANCES").toUpperCase()}  \u2022  ${posXgdCount} POSITIVE xGD`, brX + brW, brY + 26);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = theme.inkSub;
+    ctx.font = "600 18px Assistant, sans-serif";
+    ctx.fillText(spanStr, brX, brY + 58);
+
+    if (bestM && worstM) {
+      ctx.textAlign = "right";
+      ctx.fillText(`Peak: ${formatSigned(bestM.xgd, 2)} xGD   \u2022   Low: ${formatSigned(worstM.xgd, 2)} xGD`, brX + brW, brY + 58);
+    }
+
+    const fPlotX = brX + 56, fPlotW = brW - 56;
+    const fPlotTop = brY + 86, fPlotBot = brY + 382;
+    const fMidY = (fPlotTop + fPlotBot) * 0.5;
+    const fHalfH = (fPlotBot - fPlotTop) * 0.5;
+
+    [yBound, yBound * 0.5, 0, -yBound * 0.5, -yBound].forEach(lvl => {
+      const gy = fMidY - (lvl / yBound) * fHalfH;
+      ctx.strokeStyle = (lvl === 0) ? theme.needle : theme.rule;
+      ctx.lineWidth = (lvl === 0) ? 2.2 : 1.1;
+      ctx.beginPath();
+      ctx.moveTo(fPlotX, gy);
+      ctx.lineTo(fPlotX + fPlotW, gy);
+      ctx.stroke();
+
+      ctx.fillStyle = theme.inkMuted;
+      ctx.font = "600 16px Assistant, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(lvl === 0 ? "0.0" : formatSigned(lvl, 1), fPlotX - 10, gy);
+    });
+
+    if (mRows.length > 0) {
+      const slotW = fPlotW / mRows.length;
+      const gap = slotW > 14 ? Math.min(6, slotW * 0.22) : (slotW > 6 ? 1.5 : 0.8);
+      const bw = Math.max(2, Math.min(34, slotW - gap));
+      const startOff = mRows.length * slotW < fPlotW ? (fPlotW - mRows.length * slotW) * 0.5 : 0;
+
+      mRows.forEach((m, idx) => {
+        const cx = fPlotX + startOff + (idx + 0.5) * slotW;
+        const bx = cx - bw * 0.5;
+        const bh = Math.max(2, (Math.abs(m.xgd) / yBound) * fHalfH);
+        const isPos = m.xgd > 0;
+        const by = isPos ? (fMidY - bh) : fMidY;
+        const col = getCardDivergingColor(m.xgd, matchXgdRms, theme);
+
+        ctx.fillStyle = col;
+        ctx.fillRect(bx, by, bw, bh);
+
+        STATE.cardHitboxes.push({
+          x: bx - gap * 0.5, y: fPlotTop, w: bw + gap, h: fPlotBot - fPlotTop,
+          text: `<b>Match ${idx + 1} (${escapeHtml(m.df)})</b><br>vs. ${escapeHtml(m.opp)} (${m.m} mins)<br>On-Pitch xGD: <b>${formatSigned(m.xgd, 2)}</b><br>xGF: ${m.f.toFixed(2)}  |  xGA: ${m.a.toFixed(2)}`
+        });
+      });
+    } else {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = theme.inkMuted;
+      ctx.font = "600 18px Assistant, sans-serif";
+      ctx.fillText("No match-level stint logs available for this player", fPlotX + fPlotW * 0.5, fMidY - 24);
+    }
+
+    ctx.strokeStyle = theme.needle;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(fPlotX, fMidY);
+    ctx.lineTo(fPlotX + fPlotW, fMidY);
+    ctx.stroke();
+
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = theme.inkMuted;
+    ctx.font = "600 16px Assistant, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Chronological On-Pitch Appearances (Oldest \u2192 Most Recent)  \u2022  Team xGF \u2212 xGA While on Pitch", fPlotX + fPlotW * 0.5, brY + brH - 38);
+
+    const posGrad = ctx.createLinearGradient(fPlotX, 0, fPlotX + 32, 0);
+    theme.cqTealRamp.forEach((c, i, arr) => posGrad.addColorStop(i / (arr.length - 1), c));
+    ctx.fillStyle = posGrad;
+    ctx.fillRect(fPlotX, brY + brH - 20, 32, 11);
+    ctx.textAlign = "left";
+    ctx.fillStyle = theme.inkSub;
+    ctx.font = "600 16px Assistant, sans-serif";
+    ctx.fillText("Outscored Opponent (xGD > 0)", fPlotX + 40, brY + brH - 9);
+
+    const negGrad = ctx.createLinearGradient(fPlotX + 310, 0, fPlotX + 342, 0);
+    theme.cqCrimsonRamp.forEach((c, i, arr) => negGrad.addColorStop(i / (arr.length - 1), c));
+    ctx.fillStyle = negGrad;
+    ctx.fillRect(fPlotX + 310, brY + brH - 20, 32, 11);
+    ctx.fillStyle = theme.inkSub;
+    ctx.fillText("Outchanced (xGD \u2264 0)", fPlotX + 350, brY + brH - 9);
+    ctx.restore();
+
+    // 7. Footer Hairline & Captions
+    ctx.save();
+    ctx.strokeStyle = theme.rule;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(64, 1432);
+    ctx.lineTo(2336, 1432);
+    ctx.stroke();
+
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = theme.inkMuted;
+    ctx.font = "700 18px Assistant, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("WOSO.LIVE   \u2022   OUTFIELD PLAYER CARD", 64, 1468);
+
+    const xaNote = (league.meta && league.meta.has_xa) ? "Non-Penalty xG & xA" : "Non-Penalty xG";
+    const lastDateStr = validDates.length > 0 ? `   \u2022   Latest Match: ${validDates[validDates.length - 1]}` : "";
+    ctx.textAlign = "right";
+    ctx.font = "600 18px Assistant, sans-serif";
+    ctx.fillText(`${xaNote}   \u2022   PAdj Defense (50% Opp. Poss.)${lastDateStr}`, 2336, 1468);
+    ctx.restore();
+  }
+
+  function renderCardMatchTable(league, player) {
+    const tbody = document.getElementById("card_match_tbody");
+    const titleEl = document.getElementById("card_log_title");
+    if (!tbody || !player) return;
+    const rows = getPlayerMatchRows(league, player).slice().reverse();
+    titleEl.innerHTML = `<span class="rapm-name-font">${escapeHtml(player.name)}</span> \u2014 Match-by-Match On-Pitch xG Log (${rows.length} ${plural(rows.length, "match", "matches")})`;
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748B;padding:1rem;">No match log records available.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows.map(r => {
+      const cls = r.xgd > 0 ? "rapm-val-pos" : "rapm-val-neg";
+      const cumCls = r.cumXgd >= 0 ? "rapm-val-pos" : "rapm-val-neg";
+      return `<tr>
+        <td>${r.seq}</td>
+        <td>${escapeHtml(r.df)}</td>
+        <td>${escapeHtml(r.opp)}</td>
+        <td class="num">${r.m}</td>
+        <td class="num">${r.f.toFixed(2)}</td>
+        <td class="num">${r.a.toFixed(2)}</td>
+        <td class="num"><span class="${cls}">${formatSigned(r.xgd, 2)}</span></td>
+        <td class="num"><span class="${cumCls}">${formatSigned(r.cumXgd, 2)}</span></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function getCardFilteredPlayers(league, posFilter) {
+    if (!league) return [];
+    return league.players
+      .filter(p => p.role !== "Goalkeeper" && p.spatial_idx >= 0 && (posFilter === "All" || p.pos === posFilter))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  function renderCardTopList(league, posFilter, activeId) {
+    const el = document.getElementById("card_top_list");
+    if (!el || !league) return;
+    const top = league.players
+      .filter(p => p.role !== "Goalkeeper" && p.spatial_idx >= 0 && p.mins >= 450 && (posFilter === "All" || p.pos === posFilter))
+      .sort((a, b) => ((b.war ?? -999) - (a.war ?? -999)) || (b.net - a.net))
+      .slice(0, 5);
+    el.innerHTML = "";
+    top.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rapm-top-item" + (p.id === activeId ? " active" : "");
+      const wStr = p.war !== null ? p.war.toFixed(2) : formatSigned(p.net, 3);
+      btn.innerHTML = `
+        <span class="rapm-top-rank">#${idx + 1}</span>
+        <span class="rapm-top-name"><span class="rapm-top-name-text rapm-name-font">${escapeHtml(p.name)}</span><span class="rapm-top-sub">${escapeHtml(p.team)} \u2022 ${escapeHtml(p.pos)}</span></span>
+        <span class="rapm-top-val ${(p.war !== null ? p.war < 0 : p.net < 0) ? "neg" : ""}">${wStr}</span>
+      `;
+      btn.addEventListener("click", () => {
+        if (STATE.cardCombo) STATE.cardCombo.setSelected(p.id);
+        renderCardTab();
+      });
+      el.appendChild(btn);
+    });
+  }
+
+  async function drawActiveOutfieldCard() {
+    const league = getActiveLeague();
+    if (!league || !STATE.tps) return;
+    const playerId = STATE.cardCombo ? STATE.cardCombo.getSelectedId() : "";
+    const player = league.playersById.get(playerId) || null;
+    const canvas = document.getElementById("outfield_card_canvas");
+    if (!player || !canvas) return;
+    await ensureFontsPromise();
+    renderOutfieldCardCanvas(canvas, league, getActiveLeagueMeta(), player);
+  }
+
+  async function renderCardTab() {
+    const league = getActiveLeague();
+    if (!league) return;
+    const posFilter = document.getElementById("card_pos_filter").value || "All";
+    const playerId = STATE.cardCombo ? STATE.cardCombo.getSelectedId() : "";
+    renderCardTopList(league, posFilter, playerId);
+    const player = league.playersById.get(playerId) || null;
+    if (!player) return;
+    renderCardMatchTable(league, player);
+    await drawActiveOutfieldCard();
+  }
+
+  function downloadCanvasEl(canvas, filename) {
+    if (!canvas) return;
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }, "image/png");
+  }
+
+  function copyCanvasEl(canvas, toastEl) {
+    if (!canvas || !toastEl) return;
+    const showToast = (msg) => {
+      toastEl.textContent = msg;
+      setTimeout(() => { if (toastEl.textContent === msg) toastEl.textContent = ""; }, 2600);
+    };
+    if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+      showToast("Use Download PNG (clipboard unsupported here)");
+      return;
+    }
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        showToast("Copied PNG to clipboard");
+      } catch (_err) {
+        showToast("Clipboard blocked \u2014 use Download PNG");
+      }
+    }, "image/png");
+  }
+
+  // --- TAB 4 BEST XI RENDERING ---
   function renderTab3(resetPage = true) {
     const league = getActiveLeague();
     if (!league) return;
@@ -3394,6 +4967,15 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       .sort((a, b) => a.name.localeCompare(b.name));
     if (STATE.playerCombo) STATE.playerCombo.setPlayers(outfield);
 
+    // Tab 3 Player Cards dropdown (default to top qualified WAR leader in active pos filter)
+    const cardPosSel = document.getElementById("card_pos_filter");
+    const posFilter = cardPosSel ? cardPosSel.value : "All";
+    const cardList = getCardFilteredPlayers(league, posFilter);
+    const cardDefault = league.players
+      .filter(p => p.role !== "Goalkeeper" && p.spatial_idx >= 0 && p.mins >= 450 && (posFilter === "All" || p.pos === posFilter))
+      .sort((a, b) => ((b.war ?? -999) - (a.war ?? -999)) || (b.net - a.net))[0];
+    if (STATE.cardCombo) STATE.cardCombo.setPlayers(cardList, cardDefault ? cardDefault.id : null);
+
     // Tab 2 Teams
     const warTeams = Array.from(new Set(league.warRows.map(w => w.team).filter(Boolean))).sort((a, b) => a.localeCompare(b));
     const warTeamSel = document.getElementById("war_team_filter");
@@ -3448,6 +5030,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       renderTab2();
       const plotEl = document.getElementById("war_scatter_plot");
       if (plotEl && typeof Plotly !== "undefined") Plotly.Plots.resize(plotEl);
+    } else if (STATE.activeTab === "card") {
+      await renderCardTab();
     } else if (STATE.activeTab === "bestxi") {
       renderTab3();
     }
@@ -3455,7 +5039,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
 
   function switchTab(tab) {
     STATE.activeTab = tab;
-    const panels = ["profile", "war", "bestxi"];
+    const panels = ["profile", "war", "card", "bestxi"];
     panels.forEach(p => {
       document.getElementById(`rapm-panel-${p}`).style.display = (p === tab) ? "grid" : "none";
       const btn = document.getElementById(`rapm-tab-btn-${p}`);
@@ -3466,7 +5050,23 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
   }
 
   async function bootstrap() {
-    STATE.playerCombo = initPlayerCombobox(() => renderTab1());
+    STATE.playerCombo = initSearchablePlayerCombo({
+      hiddenId: "prof_player_select",
+      inputId: "prof_player_select_search",
+      menuId: "prof_player_select_menu",
+      wrapId: "wrap_prof_player_select",
+      onChange: () => renderTab1(),
+      formatSub: (p) => p.team
+    });
+
+    STATE.cardCombo = initSearchablePlayerCombo({
+      hiddenId: "card_player_select",
+      inputId: "card_player_select_search",
+      menuId: "card_player_select_menu",
+      wrapId: "wrap_card_player_select",
+      onChange: () => renderCardTab(),
+      formatSub: (p) => `${p.team} \u2022 ${p.pos}`
+    });
 
     // Wire Tab buttons
     document.querySelectorAll(".rapm-tab-btn").forEach(btn => {
@@ -3496,17 +5096,98 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     document.getElementById("war_table_search").addEventListener("input", () => { STATE.warPage = 1; renderTab2(); });
     document.getElementById("download_war_csv").addEventListener("click", downloadWarCsv);
 
-    // Wire Tab 3 controls
+    // Wire Tab 3 Player Cards controls
+    document.getElementById("card_pos_filter").addEventListener("change", () => {
+      const league = getActiveLeague();
+      if (!league || !STATE.cardCombo) return;
+      const posFilter = document.getElementById("card_pos_filter").value || "All";
+      const list = getCardFilteredPlayers(league, posFilter);
+      const topPick = league.players
+        .filter(p => p.role !== "Goalkeeper" && p.spatial_idx >= 0 && p.mins >= 450 && (posFilter === "All" || p.pos === posFilter))
+        .sort((a, b) => ((b.war ?? -999) - (a.war ?? -999)) || (b.net - a.net))[0];
+      STATE.cardCombo.setPlayers(list, topPick ? topPick.id : null);
+      renderCardTab();
+    });
+
+    const themeSeg = document.getElementById("card_theme_seg");
+    if (themeSeg) {
+      themeSeg.querySelectorAll(".rapm-seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          themeSeg.querySelectorAll(".rapm-seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          STATE.cardTheme = btn.dataset.theme === "dark" ? "dark" : "light";
+          drawActiveOutfieldCard();
+        });
+      });
+    }
+
+    document.getElementById("download_player_card").addEventListener("click", () => {
+      const league = getActiveLeague();
+      const pid = STATE.cardCombo ? STATE.cardCombo.getSelectedId() : "";
+      const pl = league ? league.playersById.get(pid) : null;
+      const fname = `${slugifyPlayerName(pl ? pl.name : "player") || "player"}_player_card.png`;
+      downloadCanvasEl(document.getElementById("outfield_card_canvas"), fname);
+    });
+
+    document.getElementById("copy_player_card").addEventListener("click", () => {
+      copyCanvasEl(document.getElementById("outfield_card_canvas"), document.getElementById("card_copy_toast"));
+    });
+
+    document.getElementById("card_log_toggle").addEventListener("click", () => {
+      const body = document.getElementById("card_log_body");
+      const btn  = document.getElementById("card_log_toggle");
+      const open = body.style.display === "none";
+      body.style.display = open ? "block" : "none";
+      btn.textContent = open ? "Hide Match Log" : "Show Match Log";
+    });
+
+    const cardCanvas = document.getElementById("outfield_card_canvas");
+    const cardTip = document.getElementById("card_canvas_tooltip");
+    if (cardCanvas && cardTip) {
+      cardCanvas.addEventListener("mousemove", (e) => {
+        const rect = cardCanvas.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const cx = (e.clientX - rect.left) * (cardCanvas.width / rect.width);
+        const cy = (e.clientY - rect.top) * (cardCanvas.height / rect.height);
+        let html = null;
+        for (let i = STATE.cardHitboxes.length - 1; i >= 0; i--) {
+          const h = STATE.cardHitboxes[i];
+          if (cx >= h.x && cx <= h.x + h.w && cy >= h.y && cy <= h.y + h.h) {
+            html = h.text;
+            break;
+          }
+        }
+        if (!html) {
+          cardTip.style.display = "none";
+          return;
+        }
+        cardTip.innerHTML = html;
+        cardTip.style.display = "block";
+        const localX = e.clientX - rect.left;
+        const localY = e.clientY - rect.top;
+        const tipW = cardTip.offsetWidth || 180;
+        cardTip.style.left = `${(localX + 16 + tipW > rect.width) ? Math.max(8, localX - tipW - 14) : (localX + 14)}px`;
+        cardTip.style.top = `${Math.max(8, localY - 14)}px`;
+      });
+      cardCanvas.addEventListener("mouseleave", () => {
+        cardTip.style.display = "none";
+      });
+    }
+
+    // Wire Tab 4 Best XI controls
     ["opt_team_select", "opt_formation_select", "opt_metric_select"].forEach(id => {
       document.getElementById(id).addEventListener("change", () => renderTab3(true));
     });
     document.getElementById("opt_run_btn").addEventListener("click", () => renderTab3(true));
 
-    // Fetch live manifest (fallback to inline defaults if unavailable)
+    // Fetch live manifest & club badges cleanly
     setStatus("loading", "Loading spatial basis & NWSL...");
     try {
-      const mResp = await fetch(`data/rapm/manifest.json?ts=${Date.now()}`, { cache: "no-store" });
-      if (mResp.ok) {
+      const [mResp, bResp] = await Promise.all([
+        fetch(`data/rapm/manifest.json?ts=${Date.now()}`, { cache: "no-store" }),
+        fetch("data/club_badges.json").catch(() => null)
+      ]);
+      if (mResp && mResp.ok) {
         const liveManifest = await mResp.json();
         if (liveManifest && Array.isArray(liveManifest.leagues) && liveManifest.leagues.length > 0) {
           STATE.manifest = liveManifest;
@@ -3515,11 +5196,23 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
           }
         }
       }
+      if (bResp && bResp.ok) {
+        const badgesJson = await bResp.json();
+        initCardBadgeRegistry(badgesJson);
+      } else {
+        initCardBadgeRegistry(null);
+      }
     } catch (_ignored) {
-      // Retain FALLBACK_MANIFEST cleanly
+      initCardBadgeRegistry(null);
     }
 
     populateLeagueSelect();
+
+    const params = new URLSearchParams(window.location.search);
+    const reqTabRaw = (params.get("tab") || window.location.hash.replace("#", "") || "").toLowerCase();
+    const reqTab = (reqTabRaw === "card" || reqTabRaw === "cards")
+      ? "card"
+      : (reqTabRaw === "war" || reqTabRaw === "bestxi" || reqTabRaw === "profile" ? reqTabRaw : null);
 
     try {
       const tpsUrl = STATE.manifest.tps_player_url || "data/rapm/tps_player.bin";
@@ -3532,7 +5225,11 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
       ]);
       STATE.tps = parseWtpsBinary(tpsResp);
       syncDropdownsForActiveLeague();
-      await renderActiveTab();
+      if (reqTab && reqTab !== STATE.activeTab) {
+        switchTab(reqTab);
+      } else {
+        await renderActiveTab();
+      }
       const lgMeta = getActiveLeagueMeta();
       const lg = getActiveLeague();
       setStatus("ready", `${lgMeta ? lgMeta.short : "NWSL"} Ready (${lg ? lg.players.length : 0} players)`);
@@ -3623,7 +5320,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/woso\.live");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
