@@ -3851,9 +3851,12 @@ execute:
       const posPlural = POS_LONG_PLURAL[posKey] || "Outfielders";
       const netSorted = [...cohort].sort((a, b) => b.net - a.net);
       const warSorted = [...cohort].sort((a, b) => (b.war ?? -999) - (a.war ?? -999));
+      const warP30Sorted = [...cohort]
+        .filter(p => p.war_p30 !== null && Number.isFinite(p.war_p30))
+        .sort((a, b) => b.war_p30 - a.war_p30);
 
       const statKeys = [
-        "war", "net", "off", "def", "on_xgd_p90", "xgd_cons_pct",
+        "war", "war_p30", "net", "off", "def", "on_xgd_p90", "xgd_cons_pct",
         "npxg_xa_p90", "npxg_p90", "xa_p90", "box_sh_p90", "cc_p90",
         "pass_p90", "padj_bw_p90", "padj_rec_p90", "padj_ti_p90"
       ];
@@ -3885,13 +3888,14 @@ execute:
         };
       });
 
-      cache = { cohort, cohortSize: cohort.length, posPlural, netSorted, warSorted, stats };
+      cache = { cohort, cohortSize: cohort.length, posPlural, netSorted, warSorted, warP30Sorted, stats };
       league._cardBenchCache[posKey] = cache;
     }
 
     const qualified = player.mins >= 450 && player.role !== "Goalkeeper";
     const netRankIdx = cache.netSorted.findIndex(p => p.id === player.id);
     const warRankIdx = cache.warSorted.findIndex(p => p.id === player.id);
+    const warP30RankIdx = cache.warP30Sorted.findIndex(p => p.id === player.id);
     const netPctl = cache.stats.net.vals.length > 0 ? ecdfPercentile(cache.stats.net.vals, player.net) : 50;
 
     return {
@@ -3900,6 +3904,7 @@ execute:
       posPlural: cache.posPlural,
       netRank: netRankIdx >= 0 ? netRankIdx + 1 : null,
       warRank: warRankIdx >= 0 ? warRankIdx + 1 : null,
+      warP30Rank: warP30RankIdx >= 0 ? warP30RankIdx + 1 : null,
       netPctl,
       stats: cache.stats
     };
@@ -4227,21 +4232,23 @@ execute:
     ctx.lineTo(rpX + rpW, 448);
     ctx.stroke();
 
-    const sWar = bench.stats.war;
+    const sWarP30 = bench.stats.war_p30;
     const sNet = bench.stats.net;
     const sXgd = bench.stats.on_xgd_p90;
     const sCon = bench.stats.xgd_cons_pct;
 
     const ledgerPods = [
       {
-        label: "WINS ABOVE REPL. (WAR)",
-        hero: player.war !== null ? player.war.toFixed(2) : "\u2014",
-        col: (player.war !== null && sWar.mean !== null) ? getCardKpiColor(player.war - sWar.mean, sWar.rms, theme) : theme.ink,
-        sub1: player.par !== null
-          ? `PAR: ${formatSigned(player.par, 1)}  \u2022  WAR/30: ${player.war_p30 !== null ? player.war_p30.toFixed(2) : "N/A"}`
+        label: "WINS PER 30 MATCHES",
+        hero: player.war_p30 !== null ? player.war_p30.toFixed(2) : "\u2014",
+        col: (player.war_p30 !== null && sWarP30.mean !== null) ? getCardKpiColor(player.war_p30 - sWarP30.mean, sWarP30.rms, theme) : theme.ink,
+        sub1: (player.par !== null || player.war !== null)
+          ? `PAR: ${player.par !== null ? formatSigned(player.par, 1) : "N/A"}  \u2022  Total WAR: ${player.war !== null ? player.war.toFixed(2) : "N/A"}`
           : "Sample below WAR threshold",
-        sub2: bench.warRank !== null && sWar.mean !== null
-          ? `#${bench.warRank} ${bench.posPlural}  \u2022  Pos Avg: ${sWar.mean.toFixed(2)}`
+        sub2: sWarP30.mean !== null
+          ? (bench.warP30Rank !== null
+              ? `#${bench.warP30Rank} ${bench.posPlural}  \u2022  Pos Avg: ${sWarP30.mean.toFixed(2)}`
+              : `Pos Avg: ${sWarP30.mean.toFixed(2)}`)
           : ""
       },
       {
