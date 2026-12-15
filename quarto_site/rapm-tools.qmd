@@ -1197,7 +1197,7 @@ execute:
         </div>
 
         <div class="rapm-top-title">
-          <span>Top Qualified (450+ min)</span>
+          <span>Top Qualified (450+ Minutes)</span>
           <span>WAR</span>
         </div>
         <div id="card_top_list" class="rapm-top-list"></div>
@@ -1239,11 +1239,11 @@ execute:
                     <th>#</th>
                     <th>Match Date</th>
                     <th>Opponent</th>
-                    <th class="num">Mins</th>
+                    <th class="num">Minutes</th>
                     <th class="num">On-Pitch xGF</th>
                     <th class="num">On-Pitch xGA</th>
-                    <th class="num">On-Pitch xGD</th>
-                    <th class="num">Cumulative xGD</th>
+                    <th class="num">On-Pitch xG Differential</th>
+                    <th class="num">Cumulative xG Differential</th>
                   </tr>
                 </thead>
                 <tbody id="card_match_tbody"></tbody>
@@ -2502,11 +2502,11 @@ execute:
 
     ctx.fillStyle = "#666666";
     ctx.font = `400 ${Math.round(8.2 * MM_PX)}px Assistant, sans-serif`;
-    ctx.fillText(`${getOrdinalSuffix(pct.offLg)} Pctl in ${shortLg}`, vp.xPx(17), vp.yPx(45.4));
+    ctx.fillText(`${getOrdinalSuffix(pct.offLg)} Percentile in ${shortLg}`, vp.xPx(17), vp.yPx(45.4));
 
     ctx.fillStyle = "#00747A";
     ctx.font = `700 ${Math.round(9.0 * MM_PX)}px Assistant, sans-serif`;
-    ctx.fillText(`${getOrdinalSuffix(pct.offPos)} Pctl Among ${pct.posPlural}`, vp.xPx(17), vp.yPx(43.0));
+    ctx.fillText(`${getOrdinalSuffix(pct.offPos)} Percentile Among ${pct.posPlural}`, vp.xPx(17), vp.yPx(43.0));
 
     // Right Pod: Defensive Suppression
     ctx.fillStyle = "#555555";
@@ -2519,11 +2519,11 @@ execute:
 
     ctx.fillStyle = "#666666";
     ctx.font = `400 ${Math.round(8.2 * MM_PX)}px Assistant, sans-serif`;
-    ctx.fillText(`${getOrdinalSuffix(pct.defLg)} Pctl in ${shortLg}`, vp.xPx(51), vp.yPx(45.4));
+    ctx.fillText(`${getOrdinalSuffix(pct.defLg)} Percentile in ${shortLg}`, vp.xPx(51), vp.yPx(45.4));
 
     ctx.fillStyle = "#00747A";
     ctx.font = `700 ${Math.round(9.0 * MM_PX)}px Assistant, sans-serif`;
-    ctx.fillText(`${getOrdinalSuffix(pct.defPos)} Pctl Among ${pct.posPlural}`, vp.xPx(51), vp.yPx(43.0));
+    ctx.fillText(`${getOrdinalSuffix(pct.defPos)} Percentile Among ${pct.posPlural}`, vp.xPx(51), vp.yPx(43.0));
 
     // Footer rule & brand
     strokePitchSegment(ctx, vp, 8, 60, 40.2, 40.2, "#E5E7EB", 0.6 * LW_SCALE);
@@ -3914,8 +3914,8 @@ execute:
     const hasXa = Boolean(league.meta && league.meta.has_xa && player.npxg_xa_p90 !== null);
     const npxgStr = player.npxg_p90 !== null ? player.npxg_p90.toFixed(2) : "0.00";
     const xaSub = (hasXa && player.xa_p90 !== null)
-      ? `Key passes /90 (${player.xa_p90.toFixed(2)} xA/90)`
-      : "Key passes leading to shots /90";
+      ? `Key passes per 90 (${player.xa_p90.toFixed(2)} xA per 90)`
+      : "Key passes leading to shots per 90";
 
     const core = [
       hasXa
@@ -3927,22 +3927,22 @@ execute:
           }
         : {
             key: "npxg_p90",
-            title: "Non-Penalty xG (npxG)",
-            sub: "Shot quality created /90 (xA N/A)",
+            title: "Non-Penalty xG",
+            sub: "Non-penalty shot quality per 90",
             fmt: v => `${v.toFixed(2)} /90`
           },
       {
         key: "pass_p90",
         title: "Passing Volume",
         sub: player.pass_sh !== null
-          ? `Accurate passes /90 (${player.pass_sh.toFixed(1)}% team share)`
+          ? `Accurate passes per 90 (${player.pass_sh.toFixed(1)}% team share)`
           : "Accurate passes per 90",
         fmt: v => `${v.toFixed(1)} /90`
       },
       {
         key: "padj_bw_p90",
-        title: "PAdj Ball Wins",
-        sub: "Rec + Tkl + Int /90 (50% opp. poss.)",
+        title: "Possession-Adjusted Ball Wins",
+        sub: "Recoveries, tackles & interceptions per 90",
         fmt: v => `${v.toFixed(2)} /90`
       }
     ];
@@ -3952,28 +3952,30 @@ execute:
     if (pos === "FWD") {
       specific = [
         hasXa
-          ? { key: "npxg_p90", title: "Non-Penalty xG", sub: "Individual chance quality /90", fmt: v => `${v.toFixed(2)} /90` }
-          : { key: "off", title: "Offensive RAPM", sub: "11v11 offensive xGF added /90", fmt: v => formatSigned(v, 3) },
-        { key: "box_sh_p90", title: "Penalty Box Shots", sub: "Non-penalty box attempts /90", fmt: v => `${v.toFixed(2)} /90` },
+          ? { key: "npxg_p90", title: "Non-Penalty xG", sub: "Individual shot quality per 90", fmt: v => `${v.toFixed(2)} /90` }
+          : { key: "off", title: "Offensive RAPM", sub: "11v11 offensive xGF added per 90", fmt: v => formatSigned(v, 3) },
+        { key: "box_sh_p90", title: "Penalty Box Shots", sub: "Non-penalty box attempts per 90", fmt: v => `${v.toFixed(2)} /90` },
         { key: "cc_p90", title: "Chances Created", sub: xaSub, fmt: v => `${v.toFixed(2)} /90` }
       ];
     } else if (pos === "MF") {
       specific = [
         { key: "cc_p90", title: "Chances Created", sub: xaSub, fmt: v => `${v.toFixed(2)} /90` },
-        { key: "npxg_p90", title: "Non-Penalty xG", sub: "Goal-scoring threat /90", fmt: v => `${v.toFixed(2)} /90` },
-        { key: "padj_ti_p90", title: "PAdj Disruptions", sub: "Tackles + Int /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` }
+        hasXa
+          ? { key: "npxg_p90", title: "Non-Penalty xG", sub: "Goal-scoring threat per 90", fmt: v => `${v.toFixed(2)} /90` }
+          : { key: "off", title: "Offensive RAPM", sub: "11v11 offensive xGF added per 90", fmt: v => formatSigned(v, 3) },
+        { key: "padj_ti_p90", title: "Possession-Adjusted Disruptions", sub: "Tackles + interceptions per 90 (adjusted)", fmt: v => `${v.toFixed(2)} /90` }
       ];
     } else if (pos === "FB") {
       specific = [
         { key: "cc_p90", title: "Chances Created", sub: xaSub, fmt: v => `${v.toFixed(2)} /90` },
-        { key: "padj_rec_p90", title: "PAdj Recoveries", sub: "Loose-ball regains /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` },
-        { key: "def", title: "Defensive RAPM", sub: "11v11 opp. xGA suppressed /90 (+ = good)", fmt: v => formatSigned(v, 3) }
+        { key: "padj_rec_p90", title: "Possession-Adjusted Recoveries", sub: "Loose-ball regains per 90 (adjusted)", fmt: v => `${v.toFixed(2)} /90` },
+        { key: "def", title: "Defensive RAPM", sub: "11v11 opponent xGA suppressed per 90", fmt: v => formatSigned(v, 3) }
       ];
     } else {
       specific = [
-        { key: "def", title: "Defensive RAPM", sub: "11v11 opp. xGA suppressed /90 (+ = good)", fmt: v => formatSigned(v, 3) },
-        { key: "padj_rec_p90", title: "PAdj Recoveries", sub: "Loose-ball regains /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` },
-        { key: "padj_ti_p90", title: "PAdj Disruptions", sub: "Tackles + Int /90 (50% opp. poss.)", fmt: v => `${v.toFixed(2)} /90` }
+        { key: "def", title: "Defensive RAPM", sub: "11v11 opponent xGA suppressed per 90", fmt: v => formatSigned(v, 3) },
+        { key: "padj_rec_p90", title: "Possession-Adjusted Recoveries", sub: "Loose-ball regains per 90 (adjusted)", fmt: v => `${v.toFixed(2)} /90` },
+        { key: "padj_ti_p90", title: "Possession-Adjusted Disruptions", sub: "Tackles + interceptions per 90 (adjusted)", fmt: v => `${v.toFixed(2)} /90` }
       ];
     }
 
@@ -4042,8 +4044,9 @@ execute:
     ctx.fillText(`${formatSigned(player.net, 3)} Net xG/90`, vp.xPx(34), vp.yPx(62.4));
 
     ctx.fillStyle = "#495057";
-    ctx.font = "700 18px Assistant, sans-serif";
-    ctx.fillText(`${getOrdinalSuffix(bench.netPctl)} Pctl Among ${shortLg} ${bench.posPlural}`, vp.xPx(34), vp.yPx(57.8));
+    const pitchSubStr = `${getOrdinalSuffix(bench.netPctl)} Percentile Among ${shortLg} ${bench.posPlural}`;
+    fitTextFont(ctx, pitchSubStr, vp.wPx(62), 700, 18, 13, "Assistant, sans-serif");
+    ctx.fillText(pitchSubStr, vp.xPx(34), vp.yPx(57.8));
 
     strokePitchSegment(ctx, vp, 6, 62, 54.6, 54.6, "#E5E7EB", 1.2);
     strokePitchSegment(ctx, vp, 34, 34, 40.6, 53.2, "#E5E7EB", 1.2);
@@ -4060,8 +4063,8 @@ execute:
 
     ctx.fillStyle = "#00747A";
     ctx.font = "700 17px Assistant, sans-serif";
-    ctx.fillText(`${getOrdinalSuffix(pct.offPos)} Pctl`, vp.xPx(17), vp.yPx(42.2));
-    ctx.fillText(`${getOrdinalSuffix(pct.defPos)} Pctl`, vp.xPx(51), vp.yPx(42.2));
+    ctx.fillText(`${getOrdinalSuffix(pct.offPos)} Percentile`, vp.xPx(17), vp.yPx(42.2));
+    ctx.fillText(`${getOrdinalSuffix(pct.defPos)} Percentile`, vp.xPx(51), vp.yPx(42.2));
 
     ctx.restore();
 
@@ -4103,7 +4106,7 @@ execute:
     const shortLg = leagueMeta ? leagueMeta.short : (league.meta.label || "League");
     const capEl = document.getElementById("card_cohort_caption");
     if (capEl) {
-      capEl.textContent = `Benchmark: ${shortLg} ${bench.posPlural} (${bench.cohortSize} qualified 450+ min)`;
+      capEl.textContent = `Benchmark: ${shortLg} ${bench.posPlural} (${bench.cohortSize} qualified 450+ minutes)`;
     }
 
     // 1. Background + Top Club Accent Stripe
@@ -4136,7 +4139,7 @@ execute:
     }
     metaParts.push(player.role.toUpperCase());
     if (player.age !== null && Number.isFinite(player.age)) metaParts.push(`AGE ${Math.round(player.age)}`);
-    metaParts.push(`${Math.round(player.mins).toLocaleString("en-US")} MINS`);
+    metaParts.push(`${Math.round(player.mins).toLocaleString("en-US")} MINUTES`);
     if (player.matches > 0) metaParts.push(`${player.matches} ${plural(player.matches, "MATCH", "MATCHES")}`);
 
     const metaSep = "   \u2022   ";
@@ -4159,13 +4162,13 @@ execute:
     ctx.fillText("PLAYER CARD", 2336, 110);
 
     const rankStr = bench.qualified && bench.netRank !== null
-      ? `${getOrdinalSuffix(bench.netPctl)} Percentile   \u2022   #${bench.netRank} of ${bench.cohortSize} ${bench.posPlural} in ${shortLg}`
-      : `Unqualified (<450 min)   \u2022   ${bench.posPlural}`;
-    ctx.font = "700 22px Assistant, sans-serif";
+      ? `${getOrdinalSuffix(bench.netPctl)} Percentile RAPM   \u2022   #${bench.netRank} of ${bench.cohortSize} ${bench.posPlural} in ${shortLg}`
+      : `Unqualified (<450 minutes)   \u2022   ${bench.posPlural}`;
+    fitTextFont(ctx, rankStr, 860, 700, 22, 16, "Assistant, sans-serif");
     ctx.fillStyle = bench.qualified
       ? (bench.netPctl >= 50 ? theme.teal : theme.crimson)
       : theme.inkSub;
-    ctx.fillText(truncateText(ctx, rankStr, 780), 2336, 152);
+    ctx.fillText(truncateText(ctx, rankStr, 860), 2336, 152);
     ctx.restore();
 
     // Header & vertical split hairlines
@@ -4183,13 +4186,13 @@ execute:
     ctx.lineTo(960, 1412);
     ctx.stroke();
 
-    // 3. LEFT COLUMN: UNIFIED SPATIAL RAPM (x: 64..932)
+    // 3. LEFT COLUMN: SPATIAL RAPM (x: 64..932)
     ctx.save();
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
     ctx.fillStyle = theme.inkMuted;
     ctx.font = "800 20px Assistant, sans-serif";
-    ctx.fillText("UNIFIED SPATIAL RAPM", 64, 248);
+    ctx.fillText("SPATIAL RAPM", 64, 248);
     ctx.textAlign = "right";
     ctx.font = "600 18px Assistant, sans-serif";
     ctx.fillText("11V11 ISOLATED IMPACT", 932, 248);
@@ -4217,7 +4220,7 @@ execute:
     ctx.fillText("VALUE & IMPACT LEDGER", rpX, 248);
     ctx.textAlign = "right";
     ctx.font = "600 18px Assistant, sans-serif";
-    ctx.fillText(`BENCHMARK: ${shortLg.toUpperCase()} ${bench.posPlural.toUpperCase()} AVG`, rpX + rpW, 248);
+    ctx.fillText(`BENCHMARK: ${shortLg.toUpperCase()} ${bench.posPlural.toUpperCase()} AVERAGE`, rpX + rpW, 248);
 
     const podW = rpW / 4;
     ctx.strokeStyle = theme.rule;
@@ -4247,21 +4250,21 @@ execute:
           : "Sample below WAR threshold",
         sub2: sWarP30.mean !== null
           ? (bench.warP30Rank !== null
-              ? `#${bench.warP30Rank} ${bench.posPlural}  \u2022  Pos Avg: ${sWarP30.mean.toFixed(2)}`
-              : `Pos Avg: ${sWarP30.mean.toFixed(2)}`)
+              ? `#${bench.warP30Rank} ${bench.posPlural}  \u2022  Average: ${sWarP30.mean.toFixed(2)}`
+              : `Position Average: ${sWarP30.mean.toFixed(2)}`)
           : ""
       },
       {
         label: "NET RAPM / 90",
         hero: formatSigned(player.net, 3),
         col: sNet.mean !== null ? getCardKpiColor(player.net - sNet.mean, sNet.rms, theme) : theme.ink,
-        sub1: `Off: ${formatSigned(player.off, 3)}  \u2022  Def: ${formatSigned(player.def, 3)}`,
+        sub1: `Offense: ${formatSigned(player.off, 3)}  \u2022  Defense: ${formatSigned(player.def, 3)}`,
         sub2: sNet.mean !== null
-          ? `${getOrdinalSuffix(bench.netPctl)} Pctl  \u2022  Pos Avg: ${formatSigned(sNet.mean, 3)}`
+          ? `${getOrdinalSuffix(bench.netPctl)} Percentile  \u2022  Average: ${formatSigned(sNet.mean, 3)}`
           : ""
       },
       {
-        label: "ON-PITCH xGD / 90",
+        label: "ON-PITCH xG DIFFERENTIAL / 90",
         hero: player.on_xgd_p90 !== null ? formatSigned(player.on_xgd_p90, 2) : "\u2014",
         col: (player.on_xgd_p90 !== null && sXgd.mean !== null) ? getCardKpiColor(player.on_xgd_p90 - sXgd.mean, sXgd.rms, theme) : theme.ink,
         sub1: (player.on_xgf_p90 !== null && player.on_xga_p90 !== null)
@@ -4269,16 +4272,16 @@ execute:
           : "Stint data unavailable",
         sub2: (player.gar !== null && player.gaa !== null)
           ? `GAR: ${formatSigned(player.gar, 1)}  \u2022  GAA: ${formatSigned(player.gaa, 1)}`
-          : (sXgd.mean !== null ? `Pos Avg: ${formatSigned(sXgd.mean, 2)}` : "")
+          : (sXgd.mean !== null ? `Position Average: ${formatSigned(sXgd.mean, 2)}` : "")
       },
       {
         label: "MATCH CONSISTENCY",
         hero: player.xgd_cons_pct !== null ? `${player.xgd_cons_pct.toFixed(1)}%` : "\u2014",
         col: (player.xgd_cons_pct !== null && sCon.mean !== null) ? getCardKpiColor(player.xgd_cons_pct - sCon.mean, sCon.rms, theme) : theme.ink,
         sub1: player.elig_m > 0
-          ? `${player.pos_m} of ${player.elig_m} ${plural(player.elig_m, "Match", "Matches")} > 0 xGD`
-          : "No 30+ min appearances",
-        sub2: sCon.mean !== null ? `${bench.posPlural} Avg: ${sCon.mean.toFixed(1)}%` : ""
+          ? `${player.pos_m} of ${player.elig_m} ${plural(player.elig_m, "Match", "Matches")} (xGF > xGA)`
+          : "No 30+ minute appearances",
+        sub2: sCon.mean !== null ? `${bench.posPlural} Average: ${sCon.mean.toFixed(1)}%` : ""
       }
     ];
 
@@ -4315,7 +4318,7 @@ execute:
     ctx.fillText("REPEATABLE WIN-DRIVING METRICS", rpX, 496);
     ctx.textAlign = "right";
     ctx.font = "600 18px Assistant, sans-serif";
-    ctx.fillText(`BAR = POSITIONAL PCTL   \u2022   NEEDLE = ${bench.posPlural.toUpperCase()} AVG`, rpX + rpW, 496);
+    ctx.fillText(`BAR = POSITIONAL PERCENTILE   \u2022   NEEDLE = ${bench.posPlural.toUpperCase()} AVERAGE`, rpX + rpW, 496);
 
     const specs = getCardMetricSpecs(player, league);
     const subColW = (rpW - 44) * 0.5;
@@ -4367,7 +4370,7 @@ execute:
             const dPrefix = spec.key === "off" || spec.key === "def" ? formatSigned(diff, 3) : formatSigned(diff, 2);
             ctx.fillStyle = dCol;
             ctx.font = "700 17px Assistant, sans-serif";
-            ctx.fillText(`${dPrefix} vs Avg`, cm.x + cm.w, ty + 23);
+            ctx.fillText(`${dPrefix} vs Average`, cm.x + cm.w, ty + 23);
           }
         } else {
           ctx.fillStyle = theme.inkMuted;
@@ -4406,17 +4409,17 @@ execute:
 
           ctx.fillStyle = theme.inkSub;
           ctx.font = "700 15px Assistant, sans-serif";
-          ctx.textAlign = nx > cm.x + cm.w - 86 ? "right" : (nx < cm.x + 86 ? "left" : "center");
+          ctx.textAlign = nx > cm.x + cm.w - 108 ? "right" : (nx < cm.x + 108 ? "left" : "center");
           ctx.textBaseline = "top";
           const avgFmt = spec.fmt(stObj.mean).replace(" /90", "");
-          ctx.fillText(`Avg: ${avgFmt}`, nx, by + barH + 8);
+          ctx.fillText(`Average: ${avgFmt}`, nx, by + barH + 8);
         }
 
         STATE.cardHitboxes.push({
           x: cm.x, y: by - 8, w: cm.w, h: barH + 22,
           text: hasVal
             ? `<b>${escapeHtml(spec.title)}</b><br>Value: <b>${escapeHtml(spec.fmt(val))}</b> (${pctl !== null ? getOrdinalSuffix(pctl) + " Percentile" : "Unranked"})` +
-              (hasMean ? `<br>${escapeHtml(bench.posPlural)} Avg: ${escapeHtml(spec.fmt(stObj.mean))}` : "")
+              (hasMean ? `<br>${escapeHtml(bench.posPlural)} Average: ${escapeHtml(spec.fmt(stObj.mean))}` : "")
             : `<b>${escapeHtml(spec.title)}</b><br>Data unavailable in this league`
         });
       });
@@ -4456,7 +4459,7 @@ execute:
     ctx.textAlign = "right";
     ctx.font = "600 18px Assistant, sans-serif";
     const posXgdCount = mRows.filter(m => m.xgd > 0).length;
-    ctx.fillText(`${mRows.length} ${plural(mRows.length, "APPEARANCE", "APPEARANCES").toUpperCase()}  \u2022  ${posXgdCount} POSITIVE xGD`, brX + brW, brY + 26);
+    ctx.fillText(`${mRows.length} ${plural(mRows.length, "APPEARANCE", "APPEARANCES").toUpperCase()}  \u2022  ${posXgdCount} WITH xGF > xGA`, brX + brW, brY + 26);
 
     ctx.textAlign = "left";
     ctx.fillStyle = theme.inkSub;
@@ -4465,7 +4468,7 @@ execute:
 
     if (bestM && worstM) {
       ctx.textAlign = "right";
-      ctx.fillText(`Peak: ${formatSigned(bestM.xgd, 2)} xGD   \u2022   Low: ${formatSigned(worstM.xgd, 2)} xGD`, brX + brW, brY + 58);
+      ctx.fillText(`Peak: ${formatSigned(bestM.xgd, 2)} xG   \u2022   Low: ${formatSigned(worstM.xgd, 2)} xG`, brX + brW, brY + 58);
     }
 
     const fPlotX = brX + 56, fPlotW = brW - 56;
@@ -4508,7 +4511,7 @@ execute:
 
         STATE.cardHitboxes.push({
           x: bx - gap * 0.5, y: fPlotTop, w: bw + gap, h: fPlotBot - fPlotTop,
-          text: `<b>Match ${idx + 1} (${escapeHtml(m.df)})</b><br>vs. ${escapeHtml(m.opp)} (${m.m} mins)<br>On-Pitch xGD: <b>${formatSigned(m.xgd, 2)}</b><br>xGF: ${m.f.toFixed(2)}  |  xGA: ${m.a.toFixed(2)}`
+          text: `<b>Match ${idx + 1} (${escapeHtml(m.df)})</b><br>vs. ${escapeHtml(m.opp)} (${m.m} minutes)<br>On-Pitch xG Differential: <b>${formatSigned(m.xgd, 2)}</b><br>xGF: ${m.f.toFixed(2)}  |  xGA: ${m.a.toFixed(2)}`
         });
       });
     } else {
@@ -4539,14 +4542,14 @@ execute:
     ctx.textAlign = "left";
     ctx.fillStyle = theme.inkSub;
     ctx.font = "600 16px Assistant, sans-serif";
-    ctx.fillText("Outscored Opponent (xGD > 0)", fPlotX + 40, brY + brH - 9);
+    ctx.fillText("Outscored Opponent (xGF > xGA)", fPlotX + 40, brY + brH - 9);
 
-    const negGrad = ctx.createLinearGradient(fPlotX + 310, 0, fPlotX + 342, 0);
+    const negGrad = ctx.createLinearGradient(fPlotX + 320, 0, fPlotX + 352, 0);
     theme.cqCrimsonRamp.forEach((c, i, arr) => negGrad.addColorStop(i / (arr.length - 1), c));
     ctx.fillStyle = negGrad;
-    ctx.fillRect(fPlotX + 310, brY + brH - 20, 32, 11);
+    ctx.fillRect(fPlotX + 320, brY + brH - 20, 32, 11);
     ctx.fillStyle = theme.inkSub;
-    ctx.fillText("Outchanced (xGD \u2264 0)", fPlotX + 350, brY + brH - 9);
+    ctx.fillText("Outchanced (xGF \u2264 xGA)", fPlotX + 360, brY + brH - 9);
     ctx.restore();
 
     // 7. Footer Hairline & Captions
@@ -4564,11 +4567,14 @@ execute:
     ctx.textAlign = "left";
     ctx.fillText("WOSO.LIVE   \u2022   OUTFIELD PLAYER CARD", 64, 1468);
 
-    const xaNote = (league.meta && league.meta.has_xa) ? "Non-Penalty xG & xA" : "Non-Penalty xG";
-    const lastDateStr = validDates.length > 0 ? `   \u2022   Latest Match: ${validDates[validDates.length - 1]}` : "";
-    ctx.textAlign = "right";
-    ctx.font = "600 18px Assistant, sans-serif";
-    ctx.fillText(`${xaNote}   \u2022   PAdj Defense (50% Opp. Poss.)${lastDateStr}`, 2336, 1468);
+    const latestMatchDate = validDates.length > 0
+      ? validDates[validDates.length - 1]
+      : (player.last_played ? formatActivityDate(player.last_played, "short", "") : "");
+    if (latestMatchDate) {
+      ctx.textAlign = "right";
+      ctx.font = "600 18px Assistant, sans-serif";
+      ctx.fillText(`Latest Match: ${latestMatchDate}`, 2336, 1468);
+    }
     ctx.restore();
   }
 
