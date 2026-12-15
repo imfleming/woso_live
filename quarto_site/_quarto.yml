@@ -11,6 +11,7 @@ project:
     - logos/*.png
     - data/rapm/*
     - data/wwc/*
+    - data/club_badges.json
 
 website:
   title: "WoSo.Live"
@@ -22,7 +23,7 @@ website:
     left:
       - text: "Home"
         href: index.qmd
-      - text: "RAPM Tools"
+      - text: "RAPM/WAR"
         href: rapm-tools.qmd
       - text: "Goalkeepers"
         href: goalkeepers.qmd
