@@ -208,6 +208,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     align-items: stretch;
     gap: 1.25rem;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .sim-brand {
@@ -226,6 +228,8 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     list-style: none;
     margin: 0;
     padding: 0;
+    flex-wrap: wrap;
+    max-width: 100%;
   }
 
   .sim-tab-btn {
@@ -235,12 +239,13 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     color: rgba(255, 255, 255, 0.78);
     font-size: 0.95rem;
     font-weight: 400;
-    padding: 0 0.85rem;
+    padding: 0.7rem 0.85rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     transition: all 0.15s ease;
     font-family: 'Assistant', sans-serif;
+    white-space: nowrap;
   }
 
   .sim-tab-btn:hover {
@@ -266,7 +271,26 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
 
   @media (max-width: 768px) {
     .sim-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sim-subnav {
+      padding: 0.45rem 0.9rem;
+      min-height: 0;
+    }
+    .sim-subnav-left {
+      gap: 0.35rem 0.75rem;
+      width: 100%;
+    }
+    .sim-tabs {
+      width: 100%;
+      gap: 0.15rem 0.25rem;
+    }
+    .sim-tab-btn {
+      padding: 0.5rem 0.7rem;
+      font-size: 0.88rem;
+    }
+    .sim-body-container {
+      padding: 0 0.85rem;
     }
   }
 
@@ -1067,7 +1091,7 @@ gtag('config', 'G-HV5N2DMVZR', { 'anonymize_ip': true});
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/woso\.live");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
