@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "tournament_title": "2027 Women's World Cup Simulator",
-  "as_of_label": "Live Sync · 2026-12-22 (29/32 Qualified · Groups Drawn)",
-  "last_results_sync_utc": "2026-12-22T07:10:29Z",
+  "as_of_label": "Live Sync · 2026-12-23 (29/32 Qualified · Groups Drawn)",
+  "last_results_sync_utc": "2026-12-23T07:08:21Z",
   "results_source": "FIFA API v3",
   "host_team": "Brazil",
   "fallback_lambda": 1.25,
@@ -1723,7 +1723,7 @@
       {
         "path": 1,
         "target_group": "A",
-        "date": "Feb–Mar 2027",
+        "date": "2027-02-26",
         "t1": "Austria",
         "t2": "El Salvador",
         "g1": null,
@@ -1732,12 +1732,13 @@
         "pen1": null,
         "pen2": null,
         "winner": null,
-        "status": "upcoming"
+        "status": "upcoming",
+        "match_number": null
       },
       {
         "path": 2,
         "target_group": "D",
-        "date": "Feb–Mar 2027",
+        "date": "2027-02-26",
         "t1": "Venezuela",
         "t2": "South Africa",
         "g1": null,
@@ -1746,12 +1747,13 @@
         "pen1": null,
         "pen2": null,
         "winner": null,
-        "status": "upcoming"
+        "status": "upcoming",
+        "match_number": null
       },
       {
         "path": 3,
         "target_group": "E",
-        "date": "Feb–Mar 2027",
+        "date": "2027-02-26",
         "t1": "Haiti",
         "t2": "Ghana",
         "g1": null,
@@ -1760,7 +1762,8 @@
         "pen1": null,
         "pen2": null,
         "winner": null,
-        "status": "upcoming"
+        "status": "upcoming",
+        "match_number": null
       }
     ],
     "qualifiers": null,
