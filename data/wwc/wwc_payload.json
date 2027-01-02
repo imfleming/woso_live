@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generated_utc": "2027-01-01T07:16:13Z",
+    "generated_utc": "2027-01-02T07:17:01Z",
     "source_mode": "live_refit",
     "source_qs2": "martj42+fifa_api_v3",
     "model_data_max_date": "2026-12-05",
     "n_intl_matches": 5544,
     "n_fifa_supplement_matches": 12,
     "corpus_fingerprint": "5544|2026-12-05|19592|12",
-    "last_results_sync_utc": "2027-01-01T07:15:29Z",
+    "last_results_sync_utc": "2027-01-02T07:16:20Z",
     "results_source": "FIFA API v3",
     "n_model_teams": 203,
     "n_wwr_teams": 231,
@@ -3703,9 +3703,9 @@
     "Kazakhstan": 32
   },
   "precomputed_odds": {
-    "generated_utc": "2027-01-01T07:16:18Z",
+    "generated_utc": "2027-01-02T07:17:06Z",
     "iterations": 10000,
-    "as_of_label": "Live Sync · 2027-01-01 (29/32 Qualified · Groups Drawn)",
+    "as_of_label": "Live Sync · 2027-01-02 (29/32 Qualified · Groups Drawn)",
     "playoff_3slots": [
       {
         "team": "Austria",
@@ -3778,11 +3778,11 @@
         "prob": 1
       },
       {
-        "team": "Norway",
+        "team": "Japan",
         "prob": 1
       },
       {
-        "team": "Japan",
+        "team": "Norway",
         "prob": 1
       },
       {
@@ -3790,11 +3790,11 @@
         "prob": 1
       },
       {
-        "team": "Canada",
+        "team": "Italy",
         "prob": 1
       },
       {
-        "team": "Italy",
+        "team": "Canada",
         "prob": 1
       },
       {
@@ -3807,10 +3807,6 @@
       },
       {
         "team": "Iceland",
-        "prob": 1
-      },
-      {
-        "team": "Republic of Ireland",
         "prob": 1
       },
       {
@@ -3830,11 +3826,15 @@
         "prob": 1
       },
       {
-        "team": "Algeria",
+        "team": "Republic of Ireland",
         "prob": 1
       },
       {
         "team": "Cameroon",
+        "prob": 1
+      },
+      {
+        "team": "Algeria",
         "prob": 1
       },
       {
@@ -3867,121 +3867,117 @@
       },
       {
         "team": "Austria",
-        "prob": 0.8028
+        "prob": 0.806
       },
       {
         "team": "Ghana",
-        "prob": 0.6492
+        "prob": 0.647
       },
       {
         "team": "Venezuela",
-        "prob": 0.6079
+        "prob": 0.6104
       },
       {
         "team": "South Africa",
-        "prob": 0.3921
+        "prob": 0.3896
       },
       {
         "team": "Haiti",
-        "prob": 0.3508
+        "prob": 0.353
       },
       {
         "team": "El Salvador",
-        "prob": 0.1972
+        "prob": 0.194
       }
     ],
     "champions": [
       {
         "team": "Spain",
-        "win_prob": 0.2835
+        "win_prob": 0.2792
       },
       {
         "team": "England",
-        "win_prob": 0.1549
+        "win_prob": 0.1584
       },
       {
         "team": "United States",
-        "win_prob": 0.1437
+        "win_prob": 0.1384
       },
       {
         "team": "Germany",
-        "win_prob": 0.1193
+        "win_prob": 0.1228
       },
       {
         "team": "France",
-        "win_prob": 0.0665
+        "win_prob": 0.0624
       },
       {
         "team": "Sweden",
-        "win_prob": 0.0405
+        "win_prob": 0.043
       },
       {
         "team": "Denmark",
-        "win_prob": 0.035
-      },
-      {
-        "team": "Norway",
-        "win_prob": 0.0269
+        "win_prob": 0.0343
       },
       {
         "team": "Japan",
-        "win_prob": 0.0268
+        "win_prob": 0.0309
+      },
+      {
+        "team": "Norway",
+        "win_prob": 0.0277
       },
       {
         "team": "Netherlands",
-        "win_prob": 0.0254
-      },
-      {
-        "team": "Canada",
-        "win_prob": 0.0231
+        "win_prob": 0.026
       },
       {
         "team": "Italy",
-        "win_prob": 0.0228
+        "win_prob": 0.0239
+      },
+      {
+        "team": "Canada",
+        "win_prob": 0.0224
       },
       {
         "team": "Brazil",
-        "win_prob": 0.0208
+        "win_prob": 0.0188
       },
       {
         "team": "Australia",
-        "win_prob": 0.0041
+        "win_prob": 0.0037
       },
       {
         "team": "Iceland",
-        "win_prob": 0.0029
-      },
-      {
-        "team": "Republic of Ireland",
-        "win_prob": 0.0014
+        "win_prob": 0.0034
       },
       {
         "team": "Argentina",
-        "win_prob": 0.0006
+        "win_prob": 0.001
       },
       {
         "team": "Colombia",
+        "win_prob": 0.001
+      },
+      {
+        "team": "Mexico",
+        "win_prob": 0.0007
+      },
+      {
+        "team": "North Korea",
+        "win_prob": 0.0006
+      },
+      {
+        "team": "Republic of Ireland",
         "win_prob": 0.0006
       },
       {
         "team": "Austria",
-        "win_prob": 0.0004
+        "win_prob": 0.0005
       },
       {
-        "team": "Mexico",
+        "team": "Cameroon",
         "win_prob": 0.0003
-      },
-      {
-        "team": "North Korea",
-        "win_prob": 0.0003
-      },
-      {
-        "team": "Ghana",
-        "win_prob": 0.0001
-      },
-      {
-        "team": "Venezuela",
-        "win_prob": 0.0001
       }
     ],
     "conditioned_table": [
@@ -3990,324 +3986,298 @@
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 93.13,
-        "grp2Pct": 5.93,
-        "r16Pct": 99.06,
-        "qfPct": 80.37,
-        "sfPct": 61.4,
-        "finPct": 42.27,
-        "champPct": 28.35
+        "grp1Pct": 92.65,
+        "grp2Pct": 6.55,
+        "r16Pct": 99.2,
+        "qfPct": 80.23,
+        "sfPct": 60.27,
+        "finPct": 41.3,
+        "champPct": 27.92
       },
       {
         "team": "England",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 68.05,
-        "grp2Pct": 26.79,
-        "r16Pct": 94.84,
-        "qfPct": 77.2,
-        "sfPct": 50,
-        "finPct": 28.97,
-        "champPct": 15.49
+        "grp1Pct": 67.58,
+        "grp2Pct": 27.58,
+        "r16Pct": 95.16,
+        "qfPct": 78.15,
+        "sfPct": 51.39,
+        "finPct": 30.14,
+        "champPct": 15.84
       },
       {
         "team": "United States",
         "confed": "CONCACAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 63.93,
-        "grp2Pct": 29.13,
-        "r16Pct": 93.06,
-        "qfPct": 65.03,
-        "sfPct": 41.42,
-        "finPct": 25.25,
-        "champPct": 14.37
+        "grp1Pct": 63.09,
+        "grp2Pct": 29.27,
+        "r16Pct": 92.36,
+        "qfPct": 64.74,
+        "sfPct": 40.86,
+        "finPct": 24.16,
+        "champPct": 13.84
       },
       {
         "team": "Germany",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 73.03,
-        "grp2Pct": 25.35,
-        "r16Pct": 98.38,
-        "qfPct": 73.47,
-        "sfPct": 43.64,
-        "finPct": 21.97,
-        "champPct": 11.93
+        "grp1Pct": 72.28,
+        "grp2Pct": 26.14,
+        "r16Pct": 98.42,
+        "qfPct": 72.7,
+        "sfPct": 43.82,
+        "finPct": 22.27,
+        "champPct": 12.28
       },
       {
         "team": "France",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 80.65,
-        "grp2Pct": 16.87,
-        "r16Pct": 97.52,
-        "qfPct": 55.22,
-        "sfPct": 28.03,
-        "finPct": 14.79,
-        "champPct": 6.65
+        "grp1Pct": 80.26,
+        "grp2Pct": 17.14,
+        "r16Pct": 97.4,
+        "qfPct": 55.28,
+        "sfPct": 28.09,
+        "finPct": 14.95,
+        "champPct": 6.24
       },
       {
         "team": "Sweden",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 30.66,
-        "grp2Pct": 49.67,
-        "r16Pct": 80.33,
-        "qfPct": 45.22,
-        "sfPct": 22.5,
-        "finPct": 10.03,
-        "champPct": 4.05
+        "grp1Pct": 30.54,
+        "grp2Pct": 49.76,
+        "r16Pct": 80.3,
+        "qfPct": 44.5,
+        "sfPct": 21.97,
+        "finPct": 10.02,
+        "champPct": 4.3
       },
       {
         "team": "Denmark",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 28.53,
-        "grp2Pct": 54.53,
-        "r16Pct": 83.06,
-        "qfPct": 53.68,
-        "sfPct": 22.85,
-        "finPct": 9.61,
-        "champPct": 3.5
-      },
-      {
-        "team": "Norway",
-        "confed": "UEFA",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "grp1Pct": 26.24,
-        "grp2Pct": 65.42,
-        "r16Pct": 91.66,
-        "qfPct": 47.16,
-        "sfPct": 19.75,
-        "finPct": 8.06,
-        "champPct": 2.69
+        "grp1Pct": 29,
+        "grp2Pct": 53.98,
+        "r16Pct": 82.98,
+        "qfPct": 53.45,
+        "sfPct": 22.66,
+        "finPct": 9.3,
+        "champPct": 3.43
       },
       {
         "team": "Japan",
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 47.99,
-        "grp2Pct": 39.24,
-        "r16Pct": 87.23,
-        "qfPct": 38.93,
-        "sfPct": 17.94,
-        "finPct": 7.15,
-        "champPct": 2.68
+        "grp1Pct": 48.12,
+        "grp2Pct": 39.29,
+        "r16Pct": 87.41,
+        "qfPct": 39.54,
+        "sfPct": 18.46,
+        "finPct": 7.58,
+        "champPct": 3.09
+      },
+      {
+        "team": "Norway",
+        "confed": "UEFA",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "grp1Pct": 26.94,
+        "grp2Pct": 64.6,
+        "r16Pct": 91.54,
+        "qfPct": 46.91,
+        "sfPct": 19.66,
+        "finPct": 7.67,
+        "champPct": 2.77
       },
       {
         "team": "Netherlands",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 45.35,
-        "grp2Pct": 40.52,
-        "r16Pct": 85.87,
-        "qfPct": 36.62,
-        "sfPct": 16.6,
-        "finPct": 6.53,
-        "champPct": 2.54
-      },
-      {
-        "team": "Canada",
-        "confed": "CONCACAF",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "grp1Pct": 46.83,
-        "grp2Pct": 38.16,
-        "r16Pct": 84.99,
-        "qfPct": 39.13,
-        "sfPct": 16.89,
-        "finPct": 6.56,
-        "champPct": 2.31
+        "grp1Pct": 45.73,
+        "grp2Pct": 40.05,
+        "r16Pct": 85.78,
+        "qfPct": 36.89,
+        "sfPct": 16.87,
+        "finPct": 6.88,
+        "champPct": 2.6
       },
       {
         "team": "Italy",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 45.93,
-        "grp2Pct": 38.88,
-        "r16Pct": 84.81,
-        "qfPct": 39.39,
-        "sfPct": 17.14,
-        "finPct": 6.87,
-        "champPct": 2.28
+        "grp1Pct": 46.4,
+        "grp2Pct": 38.69,
+        "r16Pct": 85.09,
+        "qfPct": 40.09,
+        "sfPct": 17.88,
+        "finPct": 7.59,
+        "champPct": 2.39
+      },
+      {
+        "team": "Canada",
+        "confed": "CONCACAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "grp1Pct": 46.89,
+        "grp2Pct": 37.97,
+        "r16Pct": 84.86,
+        "qfPct": 39.09,
+        "sfPct": 17.11,
+        "finPct": 6.92,
+        "champPct": 2.24
       },
       {
         "team": "Brazil",
         "confed": "CONMEBOL",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 78.94,
-        "grp2Pct": 16.33,
-        "r16Pct": 95.27,
-        "qfPct": 43.59,
-        "sfPct": 14.14,
-        "finPct": 5.74,
-        "champPct": 2.08
+        "grp1Pct": 79.48,
+        "grp2Pct": 15.38,
+        "r16Pct": 94.86,
+        "qfPct": 43.1,
+        "sfPct": 13.89,
+        "finPct": 5.37,
+        "champPct": 1.88
       },
       {
         "team": "Australia",
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 4.8,
-        "grp2Pct": 61.76,
-        "r16Pct": 66.56,
-        "qfPct": 26.28,
-        "sfPct": 7.89,
-        "finPct": 2.15,
-        "champPct": 0.41
+        "grp1Pct": 5.13,
+        "grp2Pct": 60.37,
+        "r16Pct": 65.5,
+        "qfPct": 26.07,
+        "sfPct": 7.3,
+        "finPct": 1.92,
+        "champPct": 0.37
       },
       {
         "team": "Iceland",
         "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 16.79,
-        "grp2Pct": 58.61,
-        "r16Pct": 75.4,
-        "qfPct": 19.75,
-        "sfPct": 5.95,
-        "finPct": 1.35,
-        "champPct": 0.29
-      },
-      {
-        "team": "Republic of Ireland",
-        "confed": "UEFA",
-        "qualPct": 100,
-        "playoffPct": 0,
-        "grp1Pct": 5.41,
-        "grp2Pct": 21.17,
-        "r16Pct": 26.58,
-        "qfPct": 8.55,
-        "sfPct": 2.26,
-        "finPct": 0.45,
-        "champPct": 0.14
+        "grp1Pct": 17.23,
+        "grp2Pct": 58.58,
+        "r16Pct": 75.81,
+        "qfPct": 20.81,
+        "sfPct": 5.93,
+        "finPct": 1.36,
+        "champPct": 0.34
       },
       {
         "team": "Argentina",
         "confed": "CONMEBOL",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 2.07,
-        "grp2Pct": 31.92,
-        "r16Pct": 33.99,
-        "qfPct": 11.13,
-        "sfPct": 2.65,
+        "grp1Pct": 2.22,
+        "grp2Pct": 32.62,
+        "r16Pct": 34.84,
+        "qfPct": 11.08,
+        "sfPct": 2.66,
         "finPct": 0.48,
-        "champPct": 0.06
+        "champPct": 0.1
       },
       {
         "team": "Colombia",
         "confed": "CONMEBOL",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 3.18,
-        "grp2Pct": 16.07,
-        "r16Pct": 19.25,
-        "qfPct": 7.36,
-        "sfPct": 1.58,
-        "finPct": 0.39,
-        "champPct": 0.06
-      },
-      {
-        "team": "Austria",
-        "confed": "UEFA",
-        "qualPct": 80.28,
-        "playoffPct": 100,
-        "grp1Pct": 8.9,
-        "grp2Pct": 31.72,
-        "r16Pct": 40.62,
-        "qfPct": 7.77,
-        "sfPct": 2.19,
-        "finPct": 0.46,
-        "champPct": 0.04
+        "grp1Pct": 3.12,
+        "grp2Pct": 16.04,
+        "r16Pct": 19.16,
+        "qfPct": 7.1,
+        "sfPct": 1.52,
+        "finPct": 0.25,
+        "champPct": 0.1
       },
       {
         "team": "Mexico",
         "confed": "CONCACAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 6.53,
-        "grp2Pct": 19.32,
-        "r16Pct": 25.85,
-        "qfPct": 5.61,
-        "sfPct": 1.34,
+        "grp1Pct": 6.01,
+        "grp2Pct": 19.67,
+        "r16Pct": 25.68,
+        "qfPct": 5.55,
+        "sfPct": 1.25,
         "finPct": 0.3,
-        "champPct": 0.03
+        "champPct": 0.07
       },
       {
         "team": "North Korea",
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 11.04,
-        "grp2Pct": 42.34,
-        "r16Pct": 53.38,
-        "qfPct": 9.42,
-        "sfPct": 2.58,
-        "finPct": 0.52,
-        "champPct": 0.03
+        "grp1Pct": 10.97,
+        "grp2Pct": 42.85,
+        "r16Pct": 53.82,
+        "qfPct": 9.83,
+        "sfPct": 2.71,
+        "finPct": 0.44,
+        "champPct": 0.06
       },
       {
-        "team": "Ghana",
-        "confed": "CAF",
-        "qualPct": 64.92,
-        "playoffPct": 100,
-        "grp1Pct": 0.31,
-        "grp2Pct": 3.77,
-        "r16Pct": 4.08,
-        "qfPct": 0.63,
-        "sfPct": 0.08,
-        "finPct": 0.01,
-        "champPct": 0.01
-      },
-      {
-        "team": "Venezuela",
-        "confed": "CONMEBOL",
-        "qualPct": 60.79,
-        "playoffPct": 100,
-        "grp1Pct": 2.5,
-        "grp2Pct": 7.34,
-        "r16Pct": 9.84,
-        "qfPct": 1.18,
-        "sfPct": 0.23,
-        "finPct": 0.04,
-        "champPct": 0.01
-      },
-      {
-        "team": "Algeria",
-        "confed": "CAF",
+        "team": "Republic of Ireland",
+        "confed": "UEFA",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 0.13,
-        "grp2Pct": 0.92,
-        "r16Pct": 1.05,
-        "qfPct": 0.04,
-        "sfPct": 0,
-        "finPct": 0,
-        "champPct": 0
+        "grp1Pct": 6.37,
+        "grp2Pct": 20.94,
+        "r16Pct": 27.31,
+        "qfPct": 8.73,
+        "sfPct": 2.55,
+        "finPct": 0.53,
+        "champPct": 0.06
+      },
+      {
+        "team": "Austria",
+        "confed": "UEFA",
+        "qualPct": 80.6,
+        "playoffPct": 100,
+        "grp1Pct": 8.62,
+        "grp2Pct": 31.61,
+        "r16Pct": 40.23,
+        "qfPct": 7.42,
+        "sfPct": 2,
+        "finPct": 0.42,
+        "champPct": 0.05
       },
       {
         "team": "Cameroon",
         "confed": "CAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 2.14,
-        "grp2Pct": 17.76,
-        "r16Pct": 19.9,
-        "qfPct": 2.62,
-        "sfPct": 0.43,
-        "finPct": 0.01,
+        "grp1Pct": 2,
+        "grp2Pct": 17.33,
+        "r16Pct": 19.33,
+        "qfPct": 2.44,
+        "sfPct": 0.44,
+        "finPct": 0.05,
+        "champPct": 0.03
+      },
+      {
+        "team": "Algeria",
+        "confed": "CAF",
+        "qualPct": 100,
+        "playoffPct": 0,
+        "grp1Pct": 0.14,
+        "grp2Pct": 0.99,
+        "r16Pct": 1.13,
+        "qfPct": 0.05,
+        "sfPct": 0,
+        "finPct": 0,
         "champPct": 0
       },
       {
@@ -4315,12 +4285,12 @@
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 4.06,
-        "grp2Pct": 12.57,
-        "r16Pct": 16.63,
-        "qfPct": 2.12,
-        "sfPct": 0.31,
-        "finPct": 0,
+        "grp1Pct": 4.08,
+        "grp2Pct": 12.92,
+        "r16Pct": 17,
+        "qfPct": 2.17,
+        "sfPct": 0.4,
+        "finPct": 0.07,
         "champPct": 0
       },
       {
@@ -4328,12 +4298,12 @@
         "confed": "CONCACAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 0.42,
-        "grp2Pct": 6.76,
-        "r16Pct": 7.18,
-        "qfPct": 0.33,
-        "sfPct": 0.01,
-        "finPct": 0.01,
+        "grp1Pct": 0.51,
+        "grp2Pct": 6.95,
+        "r16Pct": 7.46,
+        "qfPct": 0.35,
+        "sfPct": 0,
+        "finPct": 0,
         "champPct": 0
       },
       {
@@ -4342,9 +4312,9 @@
         "qualPct": 100,
         "playoffPct": 0,
         "grp1Pct": 0,
-        "grp2Pct": 0.39,
-        "r16Pct": 0.39,
-        "qfPct": 0,
+        "grp2Pct": 0.46,
+        "r16Pct": 0.46,
+        "qfPct": 0.03,
         "sfPct": 0,
         "finPct": 0,
         "champPct": 0
@@ -4354,12 +4324,12 @@
         "confed": "CAF",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 0.24,
-        "grp2Pct": 2.61,
-        "r16Pct": 2.85,
-        "qfPct": 0.51,
-        "sfPct": 0.05,
-        "finPct": 0.02,
+        "grp1Pct": 0.3,
+        "grp2Pct": 2.4,
+        "r16Pct": 2.7,
+        "qfPct": 0.44,
+        "sfPct": 0.03,
+        "finPct": 0,
         "champPct": 0
       },
       {
@@ -4367,11 +4337,11 @@
         "confed": "OFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 1.07,
-        "grp2Pct": 7.99,
-        "r16Pct": 9.06,
-        "qfPct": 0.45,
-        "sfPct": 0.03,
+        "grp1Pct": 0.85,
+        "grp2Pct": 8.27,
+        "r16Pct": 9.12,
+        "qfPct": 0.5,
+        "sfPct": 0.05,
         "finPct": 0,
         "champPct": 0
       },
@@ -4393,36 +4363,62 @@
         "confed": "AFC",
         "qualPct": 100,
         "playoffPct": 0,
-        "grp1Pct": 0.42,
-        "grp2Pct": 5.3,
-        "r16Pct": 5.72,
-        "qfPct": 0.82,
-        "sfPct": 0.05,
+        "grp1Pct": 0.46,
+        "grp2Pct": 5.44,
+        "r16Pct": 5.9,
+        "qfPct": 0.77,
+        "sfPct": 0.07,
+        "finPct": 0.01,
+        "champPct": 0
+      },
+      {
+        "team": "Ghana",
+        "confed": "CAF",
+        "qualPct": 64.7,
+        "playoffPct": 100,
+        "grp1Pct": 0.32,
+        "grp2Pct": 3.62,
+        "r16Pct": 3.94,
+        "qfPct": 0.72,
+        "sfPct": 0.03,
+        "finPct": 0,
+        "champPct": 0
+      },
+      {
+        "team": "Venezuela",
+        "confed": "CONMEBOL",
+        "qualPct": 61.04,
+        "playoffPct": 100,
+        "grp1Pct": 1.97,
+        "grp2Pct": 7.31,
+        "r16Pct": 9.28,
+        "qfPct": 0.87,
+        "sfPct": 0.1,
         "finPct": 0.01,
         "champPct": 0
       },
       {
         "team": "South Africa",
         "confed": "CAF",
-        "qualPct": 39.21,
+        "qualPct": 38.96,
         "playoffPct": 100,
-        "grp1Pct": 0.68,
-        "grp2Pct": 3.05,
-        "r16Pct": 3.73,
-        "qfPct": 0.4,
-        "sfPct": 0.07,
-        "finPct": 0,
+        "grp1Pct": 0.66,
+        "grp2Pct": 3.11,
+        "r16Pct": 3.77,
+        "qfPct": 0.37,
+        "sfPct": 0.03,
+        "finPct": 0.01,
         "champPct": 0
       },
       {
         "team": "Haiti",
         "confed": "CONCACAF",
-        "qualPct": 35.08,
+        "qualPct": 35.3,
         "playoffPct": 100,
         "grp1Pct": 0,
-        "grp2Pct": 0.16,
-        "r16Pct": 0.16,
-        "qfPct": 0,
+        "grp2Pct": 0.2,
+        "r16Pct": 0.2,
+        "qfPct": 0.02,
         "sfPct": 0,
         "finPct": 0,
         "champPct": 0
@@ -4430,12 +4426,12 @@
       {
         "team": "El Salvador",
         "confed": "CONCACAF",
-        "qualPct": 19.72,
+        "qualPct": 19.4,
         "playoffPct": 100,
-        "grp1Pct": 0.05,
-        "grp2Pct": 1.62,
-        "r16Pct": 1.67,
-        "qfPct": 0.02,
+        "grp1Pct": 0.08,
+        "grp2Pct": 1.89,
+        "r16Pct": 1.97,
+        "qfPct": 0.01,
         "sfPct": 0,
         "finPct": 0,
         "champPct": 0
@@ -4497,8 +4493,8 @@
   "config": {
     "schema_version": 2,
     "tournament_title": "2027 Women's World Cup Simulator",
-    "as_of_label": "Live Sync · 2027-01-01 (29/32 Qualified · Groups Drawn)",
-    "last_results_sync_utc": "2027-01-01T07:15:29Z",
+    "as_of_label": "Live Sync · 2027-01-02 (29/32 Qualified · Groups Drawn)",
+    "last_results_sync_utc": "2027-01-02T07:16:20Z",
     "results_source": "FIFA API v3",
     "host_team": "Brazil",
     "fallback_lambda": 1.25,
